@@ -79,8 +79,9 @@ which is more than the particles cost. What can be said:
 - The boilers themselves make a frame 30 ms longer here. Most of that is in two places: drawing the blocks, and the step where Flywheel draws
   the engines, shafts and burners (`submitFeatures` in the profiler: under 1 ms without boilers, 17 ms with four). Flywheel runs its fastest way here
   (indirect drawing, not the fallback), so that is the software card drawing, not a sign of something broken. Of the Java time on the render thread,
-  Flywheel takes 20% and ticking Create's block entities 16 to 20%; all particle work together 6% with four boilers and 8% with nine
-  (700 to 900 samples each, so give or take 2).
+  Flywheel takes 13 to 15%, ticking Create's block entities 7% with four boilers and 9% with nine, and all particle work together, with Create's own
+  code for steam, about 8% and 12% (700 to 900 samples each, so give or take 2).
+- Among those block entities the tank blocks take the most (4.6% with nine boilers), then engines (2.6%), burners (1.1%) and shafts (0.9%).
 - Ticking the tanks, burners and engines on the client costs 0.25 ms a tick for each boiler.
 - With nine boilers the 162 engines ask for more sounds than the game has channels for (247). It then writes about 100 warnings a second to the log.
   On the render thread sounds and log together cost 1 to 2% here. What it costs the sound thread and a real sound card was not measured.
