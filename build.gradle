@@ -38,13 +38,23 @@ neoForge {
             systemProperty 'toomanybackports.selfcheck', 'true'
         }
         // Takes pictures in game: see tools/shots.sh. "rides" takes none, it measures the camera while riding.
-        ['studio', 'wild', 'camps', 'rides'].each { set ->
+        // "particles" measures what particles cost: see docs/fixes-and-performance.md.
+        ['studio', 'wild', 'camps', 'rides', 'particles'].each { set ->
             "shots${set.capitalize()}" {
                 client()
                 jvmArgument '-Xmx3G'
                 gameDirectory = file("build/shots/${set}")
                 systemProperty 'toomanybackports.shots', set
                 systemProperty 'toomanybackports.shots.only', providers.gradleProperty('only').getOrElse('')
+                ['setups', 'crowd', 'rounds', 'modes'].each { name ->
+                    if (providers.gradleProperty(name).isPresent()) {
+                        systemProperty "toomanybackports.particles.${name}", providers.gradleProperty(name).get()
+                    }
+                }
+                if (providers.gradleProperty('jfr').isPresent()) {
+                    jvmArgument '-XX:StartFlightRecording=settings=profile'
+                    systemProperty 'toomanybackports.particles.jfr', providers.gradleProperty('jfr').get()
+                }
                 programArguments.addAll('--width', '1920', '--height', '1080')
             }
         }

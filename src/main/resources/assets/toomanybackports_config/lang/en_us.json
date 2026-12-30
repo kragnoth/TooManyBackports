@@ -76,5 +76,8 @@
   "toomanybackports.configuration.villager_shearing": "Villager Shearing",
   "toomanybackports.configuration.button_highlight": "Button Highlight",
   "toomanybackports.configuration.riding_camera": "Riding Camera",
-  "toomanybackports.configuration.particle_limit": "Particle Limit"
+  "toomanybackports.configuration.particle_limit": "Particle Limit",
+  "toomanybackports.configuration.particles": "Particles",
+  "toomanybackports.configuration.level": "Saving Work on Particles",
+  "toomanybackports.configuration.never_reduced": "Particles Never Reduced"
 }

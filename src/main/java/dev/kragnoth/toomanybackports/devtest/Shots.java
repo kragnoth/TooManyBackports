@@ -58,7 +58,7 @@ public final class Shots {
             started = true;
             new File("shots").mkdirs();
             mc.options.pauseOnLostFocus = false;
-            boolean flat = set.equals("studio") || set.equals("rides");
+            boolean flat = set.equals("studio") || set.equals("rides") || set.equals("particles");
             mc.options.renderDistance().set(flat ? 8 : 14);
             var settings = new LevelSettings("shots", GameType.CREATIVE, new LevelSettings.DifficultySettings(Difficulty.NORMAL, false, false), true,
                 WorldDataConfiguration.DEFAULT);
@@ -79,6 +79,7 @@ public final class Shots {
                 case "studio" -> StudioShots.plan();
                 case "wild" -> WildShots.plan();
                 case "rides" -> ClientFixCheck.planRides();
+                case "particles" -> ParticleBench.plan();
                 default -> CampShots.plan();
             }
             step(() -> {
