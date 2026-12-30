@@ -6,6 +6,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.block.SoundType;
 import net.neoforged.neoforge.common.util.DeferredSoundType;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModSounds {
@@ -38,7 +39,7 @@ public final class ModSounds {
         return event("block." + block + "." + action);
     }
 
-    static Supplier<SoundEvent> event(String name) {
+    static DeferredHolder<SoundEvent, SoundEvent> event(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(TooManyBackports.MOD_ID, name)));
     }
 }

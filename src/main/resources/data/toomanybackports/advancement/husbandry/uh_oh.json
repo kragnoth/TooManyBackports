@@ -1,0 +1,57 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "toomanybackports:enabled",
+      "id": "toomanybackports:sulfur_cube"
+    }
+  ],
+  "parent": "minecraft:husbandry/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:tnt"
+    },
+    "title": {
+      "translate": "advancements.husbandry.uh_oh.title"
+    },
+    "description": {
+      "translate": "advancements.husbandry.uh_oh.description"
+    }
+  },
+  "criteria": {
+    "give_tnt_directly": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "item": {
+          "items": "#toomanybackports:sulfur_cube_archetype/explosive"
+        },
+        "entity": {
+          "type": "toomanybackports:sulfur_cube",
+          "flags": {
+            "is_baby": false
+          }
+        }
+      }
+    },
+    "pick_up_dropped_tnt": {
+      "trigger": "minecraft:thrown_item_picked_up_by_entity",
+      "conditions": {
+        "item": {
+          "items": "#toomanybackports:sulfur_cube_archetype/explosive"
+        },
+        "entity": {
+          "type": "toomanybackports:sulfur_cube",
+          "flags": {
+            "is_baby": false
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pick_up_dropped_tnt",
+      "give_tnt_directly"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

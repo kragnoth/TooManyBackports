@@ -74,7 +74,10 @@ final class ModCreativeTabs {
             insertAfter(event, Items.PALE_OAK_HANGING_SIGN, List.of(PoplarWood.SIGN, PoplarWood.HANGING_SIGN));
         } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             insertAfter(event, Items.PALE_OAK_CHEST_BOAT, List.of(PoplarWood.BOAT_ITEM, PoplarWood.CHEST_BOAT_ITEM));
+            insertAfter(event, Items.TADPOLE_BUCKET, List.of(SulfurCubes.BUCKET));
             insertAfter(event, Items.MUSIC_DISC_LAVA_CHICKEN, List.of(SmallItems.MUSIC_DISC_BOUNCE, SmallItems.MUSIC_DISC_FLURRY));
+        } else if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            insertAfter(event, Items.SNIFFER_SPAWN_EGG, List.of(SulfurCubes.SPAWN_EGG));
         }
     }
 

@@ -1,10 +1,12 @@
 package dev.kragnoth.toomanybackports.client;
 
 import dev.kragnoth.toomanybackports.SulfurContent;
+import dev.kragnoth.toomanybackports.SulfurCubes;
 import dev.kragnoth.toomanybackports.block.PotentSulfurBlockEntity;
 import dev.kragnoth.toomanybackports.particle.GeyserParticleOptions;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.BaseAshSmokeParticle;
+import net.minecraft.client.particle.BreakingItemParticle;
 import net.minecraft.client.particle.NoRenderParticle;
 import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.particle.SpriteSet;
@@ -26,6 +28,8 @@ final class SulfurParticles {
             new Bubble(level, x, y, z, sprites.get(random)));
         event.registerSpriteSet(SulfurContent.NOXIOUS_GAS.get(), sprites -> (options, level, x, y, z, dx, dy, dz, random) ->
             new Gas(level, x, y, z, dx, dy, dz, sprites));
+        event.registerSpriteSet(SulfurCubes.GOO.get(), sprites -> (options, level, x, y, z, dx, dy, dz, random) ->
+            new Goo(level, x, y, z, sprites.first()));
         event.registerSpecial(SulfurContent.NOXIOUS_GAS_CLOUD.get(), (options, level, x, y, z, dx, dy, dz, random) ->
             new GasCloud(level, x, y, z));
         event.registerSpecial(SulfurContent.GEYSER.get(), (options, level, x, y, z, dx, dy, dz, random) ->
@@ -83,6 +87,13 @@ final class SulfurParticles {
         @Override
         protected Layer getLayer() {
             return Layer.OPAQUE;
+        }
+    }
+
+    /** Splashes from under a Sulfur Cube that lands. */
+    private static class Goo extends BreakingItemParticle {
+        Goo(ClientLevel level, double x, double y, double z, TextureAtlasSprite sprite) {
+            super(level, x, y, z, sprite);
         }
     }
 

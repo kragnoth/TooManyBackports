@@ -3,6 +3,7 @@ package dev.kragnoth.toomanybackports.client;
 import dev.kragnoth.toomanybackports.DappledForest;
 import dev.kragnoth.toomanybackports.PoplarWood;
 import dev.kragnoth.toomanybackports.SmallItems;
+import dev.kragnoth.toomanybackports.SulfurCubes;
 import dev.kragnoth.toomanybackports.TooManyBackports;
 import java.util.List;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -24,6 +25,7 @@ public class ClientSetup {
     public ClientSetup(IEventBus modBus) {
         modBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) -> {
             event.registerLayerDefinition(CushionRenderer.LAYER, CushionRenderer::createLayer);
+            SulfurCubeRenderer.registerLayers(event);
             event.registerLayerDefinition(POPLAR_BOAT, BoatModel::createBoatModel);
             event.registerLayerDefinition(POPLAR_CHEST_BOAT, BoatModel::createChestBoatModel);
         });
@@ -32,6 +34,7 @@ public class ClientSetup {
         modBus.addListener(SulfurParticles::register);
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
             event.registerEntityRenderer(SmallItems.CUSHION.get(), CushionRenderer::new);
+            event.registerEntityRenderer(SulfurCubes.SULFUR_CUBE.get(), SulfurCubeRenderer::new);
             event.registerEntityRenderer(PoplarWood.BOAT.get(), context -> new BoatRenderer(context, POPLAR_BOAT));
             event.registerEntityRenderer(PoplarWood.CHEST_BOAT.get(), context -> new BoatRenderer(context, POPLAR_CHEST_BOAT));
         });

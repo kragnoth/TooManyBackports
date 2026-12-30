@@ -58,6 +58,7 @@ final class SulfurCheck {
         geysers(level, expect);
         springs(level, expect);
         caves(server, level, expect);
+        SulfurCubeCheck.run(server, expect);
     }
 
     static void clear(ServerLevel level) {

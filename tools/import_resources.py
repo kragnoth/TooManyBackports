@@ -55,14 +55,14 @@ IDS = BLOCKS | ITEMS | ENTITIES
 SOUND_GROUPS = ("block.sulfur.", "block.cinnabar.", "block.packed_ice.", "block.chiseled_soulshale.", "block.poplar_leaves.", "block.shelf_mushroom.", "block.red_shrub.", "block.straw_bed.", "entity.cushion.",
                 *(f"music_disc.{song}" for song in SONGS))
 # Tags for features that aren't backported yet.
-SKIP_TAGS = ("washed_away_by_fluids", "blocks_motion_no_leaves")
+SKIP_TAGS = ("no_wolf_retaliation", "washed_away_by_fluids", "blocks_motion_no_leaves")
 KEEP_TAGS = ()  # new tags we need although they only have vanilla members
 
 # ---- the sulfur content of 26.2
 BLOCKS |= {"potent_sulfur", "sulfur_spike"}
-# CUBE ITEMS |= {"sulfur_cube_bucket", "sulfur_cube_spawn_egg"}
-# CUBE ENTITIES |= {"sulfur_cube"}
-IDS = BLOCKS | ITEMS | ENTITIES
+ITEMS |= {"sulfur_cube_bucket", "sulfur_cube_spawn_egg"}
+ENTITIES |= {"sulfur_cube"}
+IDS = BLOCKS | ITEMS | ENTITIES | {"sulfur_cube_hot", "bounciness", "friction_modifier", "air_drag_modifier"}
 BIOMES += ["sulfur_caves"]
 TRADES["emerald_sulfur_spike"] = "sulfur_spike"
 PARTICLES += ["sulfur_bubbles", "noxious_gas", "geyser_base", "geyser_poof", "geyser_plume", "sulfur_cube_goo"]
@@ -71,7 +71,8 @@ SOUND_GROUPS += ("block.potent_sulfur.", "block.sulfur_spike.", "entity.sulfur_c
                  "item.bucket.empty_sulfur_cube", "item.bucket.fill_sulfur_cube", "music.overworld.sulfur_caves")
 OUR_TEXTS += ["entity.minecraft.sulfur_cube.content"]
 OTHER_TEXTS += ["advancements.husbandry.uh_oh.title", "advancements.husbandry.uh_oh.description",
-                *(f"death.attack.sulfurCubeHot{end}" for end in ("", ".item", ".player"))]
+                *(f"death.attack.sulfurCubeHot{end}" for end in ("", ".item", ".player")),
+                *(f"attribute.name.{name}" for name in ("bounciness", "friction_modifier", "air_drag_modifier"))]
 KEEP_TAGS += ("sulfur_cube_", "causes_periodic_geyser_eruptions", "causes_continuous_geyser_eruptions", "not_affected_by_geysers",
               "concrete", "concrete_powders", "glazed_terracotta")
 # Our placed features for the caves, and the blocks that have to be on for each.
@@ -287,7 +288,7 @@ def import_recipes():
     return len(recipes), count
 
 
-NEW_TAGS = {"block": set(), "item": set(), "entity_type": set()}
+NEW_TAGS = {"block": set(), "item": set(), "entity_type": set(), "damage_type": set()}
 
 
 def tag_or_id(ref, kind):
@@ -303,6 +304,7 @@ def import_tags(kind):
     tags = {n: v for n, v in tags.items() if not n.startswith(SKIP_TAGS)}
     old = {n for n in tags if (OLD / f"data/minecraft/tags/{kind}/{n}.json").exists()}
     known = {p.stem for p in (OLD / "assets/minecraft/items").glob("*.json")} | {p.stem for p in (OLD / "assets/minecraft/blockstates").glob("*.json")}
+    known |= {p.stem for folder in ("damage_type", "loot_table/entities") for p in (OLD / "data/minecraft" / folder).glob("*.json")}
 
     def ours(value):
         return strip(value[1:]) in NEW_TAGS[kind] if value.startswith("#") else strip(value) in IDS
@@ -370,8 +372,6 @@ def old_spawns(attribute):
     spawners = {c: [] for c in ("ambient", "axolotls", "creature", "misc", "monster", "underground_water_creature", "water_ambient", "water_creature")}
     for category, entries in attribute["spawns_by_category"].items():
         for entry in entries:
-            if entry["type"] == "minecraft:sulfur_cube" and "sulfur_cube" not in ENTITIES:
-                continue
             count = entry["count"]
             low, high = (count, count) if isinstance(count, int) else (count["min_inclusive"], count["max_inclusive"])
             spawners[category].append({"type": our_id(entry["type"]), "minCount": low, "maxCount": high, "weight": entry["weight"]})
@@ -443,6 +443,38 @@ def import_sulfur_caves():
         target = OUT / f"data/{MOD}/structure/spring/{path.name}"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(gzip.compress(old_structure(gzip.decompress(path.read_bytes()), version), mtime=0))
+
+
+def import_cube_archetypes():
+    """In 26.4 these are a registry of the game. Ours is one of the mod, so its files are one folder deeper."""
+    def convert(value):
+        name = strip(value)
+        ours = name.startswith(("sulfur_cube", "entity.sulfur_cube", "#minecraft:sulfur_cube")) or "_add_" in name or "_mul_" in name
+        return value.replace("minecraft:", f"{MOD}:") if ours else our_id(value)
+
+    for path in (NEW / "data/minecraft/sulfur_cube_archetype").glob("*.json"):
+        archetype = rewrite(load(path), convert)
+        for entry in archetype.get("location_based_effects", []):
+            effect = entry["effect"]
+            effect["block_state"] = old_provider(effect["block_state"])
+            for predicate in effect["predicate"]["predicates"]:
+                if predicate["type"] == "minecraft:matching_fluids":
+                    del predicate["state"]  # only still water counts as "water" in 26.1.2
+            entry["requirements"] = old_requirements(entry["requirements"])
+        save(f"data/{MOD}/{MOD}/sulfur_cube_archetype/{path.name}", archetype)
+    save(f"data/{MOD}/damage_type/sulfur_cube_hot.json", load(NEW / "data/minecraft/damage_type/sulfur_cube_hot.json"))
+    save(f"data/{MOD}/loot_table/entities/sulfur_cube.json", {"type": "minecraft:entity"})  # only the block inside drops
+
+
+def old_requirements(node):
+    out = {"condition": node["type"], **{k: v for k, v in node.items() if k != "type"}}
+    if "terms" in out:
+        out["terms"] = [old_requirements(term) for term in out["terms"]]
+    if "term" in out:
+        out["term"] = old_requirements(out["term"])
+    if "predicate" in out:
+        out["predicate"] = {strip(k): v for k, v in out["predicate"].items()}
+    return out
 
 
 def old_structure(nbt, version):
@@ -543,8 +575,10 @@ def main():
     import_tags("block")
     import_tags("item")
     import_tags("entity_type")
+    import_tags("damage_type")
     import_worldgen()
     import_sulfur_caves()
+    import_cube_archetypes()
     import_trades()
     import_particles()
     import_songs()
