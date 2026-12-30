@@ -14,7 +14,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -31,11 +30,8 @@ public class CushionItem extends Item {
     private static final TagKey<Block> USES_COLLISION_SHAPE =
         TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(TooManyBackports.MOD_ID, "cushion_uses_collision_shape"));
 
-    private final DyeColor color;
-
-    public CushionItem(DyeColor color, Properties properties) {
+    public CushionItem(Properties properties) {
         super(properties);
-        this.color = color;
     }
 
     @Override
@@ -60,7 +56,6 @@ public class CushionItem extends Item {
                 return InteractionResult.FAIL;
             }
             EntityType.<Cushion>createDefaultStackConfig(server, stack, player).accept(cushion);
-            cushion.setColor(color);
             cushion.snapTo(spot, Direction.fromYRot(place.getRotation()).toYRot(), 0.0F);
             server.addFreshEntity(cushion);
             cushion.burnIfInFire(server);

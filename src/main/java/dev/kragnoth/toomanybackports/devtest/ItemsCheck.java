@@ -24,6 +24,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.JukeboxSong;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Blocks;
@@ -47,6 +48,7 @@ final class ItemsCheck {
         ServerLevel level = server.overworld();
         load(server, level);
         cushions(level, player(level), expect);
+        cushionPlaces(level, player(level), expect);
         strawBed(server, level, expect);
         discs(level, expect);
         for (var item : List.<net.minecraft.world.level.ItemLike>of(ModBlocks.WOOL_STAIRS.get(DyeColor.RED), ModBlocks.WOOL_SLABS.get(DyeColor.RED), SmallItems.CUSHIONS.get(DyeColor.RED))) {
@@ -87,6 +89,63 @@ final class ItemsCheck {
             drops.forEach(ItemEntity::discard);
         }
         level.setBlockAndUpdate(SPOT.below(), Blocks.AIR.defaultBlockState());
+    }
+
+    private static void cushionPlaces(ServerLevel level, FakePlayer player, SelfCheck.Expect expect) {
+        BlockPos below = SPOT.below();
+        // Where it ends up on lower and hollow blocks. The player looks into the hopper from above.
+        player.snapTo(SPOT.getX() + 0.5, SPOT.getY() + 0.5, SPOT.getZ() + 0.5);
+        var places = java.util.Map.of(Blocks.STONE_SLAB, 0.5, Blocks.HOPPER, 0.6875, Blocks.CAULDRON, 0.25, Blocks.CYAN_CARPET, 0.0625);
+        places.forEach((block, height) -> {
+            level.setBlock(below, block.defaultBlockState(), 2 | 16);
+            // Aim like a player does, because hollow blocks have a different shape for clicking.
+            Vec3 eye = player.getEyePosition();
+            var hit = level.clip(new ClipContext(eye, eye.add(0.0, -5.0, 0.0), ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
+            Cushion cushion = place(level, player, hit.getLocation().y);
+            expect.that("cushion", "lies at height " + height + " on " + block + ", got " + (cushion == null ? "none" : cushion.getY() - below.getY()),
+                cushion != null && Math.abs(cushion.getY() - below.getY() - height) < 1.0E-4);
+            if (cushion != null) {
+                cushion.discard();
+            }
+        });
+        level.setBlock(below, Blocks.STONE.defaultBlockState(), 2 | 16);
+        level.setBlock(SPOT, Blocks.STONE.defaultBlockState(), 2 | 16);
+        expect.that("cushion", "doesn't fit inside a block", place(level, player, SPOT.getY()) == null);
+        level.setBlock(SPOT, Blocks.AIR.defaultBlockState(), 2 | 16);
+        for (var hazard : List.of(Blocks.FIRE, Blocks.LAVA)) {
+            Cushion cushion = place(level, player, SPOT.getY());
+            level.setBlock(SPOT, hazard.defaultBlockState(), 2 | 16);
+            for (int i = 0; i <= 100; i++) {
+                cushion.tick();
+                cushion.tickCount++;
+            }
+            expect.that("cushion", "burns in " + hazard, cushion.isRemoved());
+            level.setBlock(SPOT, Blocks.AIR.defaultBlockState(), 2 | 16);
+        }
+        Cushion pushed = place(level, player, SPOT.getY());
+        pushed.move(net.minecraft.world.entity.MoverType.PISTON, new Vec3(0.5, 0.0, 0.0));
+        expect.that("cushion", "breaks when a piston moves it", pushed.isRemoved());
+        ItemStack stack = new ItemStack(SmallItems.CUSHIONS.get(DyeColor.RED).get());
+        stack.set(SmallItems.CUSHION_COLOR.get(), DyeColor.LIME);
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        Cushion recolored = placeHeld(level, player, SPOT.getY());
+        expect.that("cushion", "takes the color its item's data says", recolored != null && recolored.get(SmallItems.CUSHION_COLOR.get()) == DyeColor.LIME);
+        if (recolored != null) {
+            recolored.discard();
+        }
+        level.getEntitiesOfClass(ItemEntity.class, new AABB(SPOT).inflate(3.0)).forEach(ItemEntity::discard);
+        level.setBlock(below, Blocks.AIR.defaultBlockState(), 2 | 16);
+    }
+
+    private static Cushion place(ServerLevel level, FakePlayer player, double y) {
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(SmallItems.CUSHIONS.get(DyeColor.RED).get()));
+        return placeHeld(level, player, y);
+    }
+
+    private static Cushion placeHeld(ServerLevel level, FakePlayer player, double y) {
+        Vec3 clicked = new Vec3(SPOT.getX() + 0.5, y, SPOT.getZ() + 0.5);
+        player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(clicked, Direction.UP, SPOT.below(), false)));
+        return level.getEntitiesOfClass(Cushion.class, new AABB(SPOT).inflate(1.0)).stream().findFirst().orElse(null);
     }
 
     private static void strawBed(MinecraftServer server, ServerLevel level, SelfCheck.Expect expect) {

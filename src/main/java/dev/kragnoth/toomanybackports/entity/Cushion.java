@@ -2,6 +2,8 @@ package dev.kragnoth.toomanybackports.entity;
 
 import dev.kragnoth.toomanybackports.SmallItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -67,6 +69,26 @@ public class Cushion extends BlockAttachedEntity {
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
         setColor(input.read("color", DyeColor.CODEC).orElse(DyeColor.WHITE));
+    }
+
+    @Override
+    public <T> @Nullable T get(DataComponentType<? extends T> type) {
+        return type == SmallItems.CUSHION_COLOR.get() ? castComponentValue(type, getColor()) : super.get(type);
+    }
+
+    @Override
+    protected void applyImplicitComponents(DataComponentGetter components) {
+        applyImplicitComponentIfPresent(components, SmallItems.CUSHION_COLOR.get());
+        super.applyImplicitComponents(components);
+    }
+
+    @Override
+    protected <T> boolean applyImplicitComponent(DataComponentType<T> type, T value) {
+        if (type == SmallItems.CUSHION_COLOR.get()) {
+            setColor(castComponentValue(SmallItems.CUSHION_COLOR.get(), value));
+            return true;
+        }
+        return super.applyImplicitComponent(type, value);
     }
 
     // ---- sitting

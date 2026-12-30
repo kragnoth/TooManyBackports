@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.function.Supplier;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -38,6 +39,12 @@ public final class SmallItems {
     private static final DeferredRegister<Identifier> STATS = DeferredRegister.create(Registries.CUSTOM_STAT, TooManyBackports.MOD_ID);
     public static final Supplier<Identifier> SLEEP_IN_STRAW_BED = STATS.register("sleep_in_straw_bed", id -> id);
 
+    private static final DeferredRegister<DataComponentType<?>> COMPONENTS =
+        DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, TooManyBackports.MOD_ID);
+    /** On cushion items and entities, so commands and data packs can read and set the color. */
+    public static final Supplier<DataComponentType<DyeColor>> CUSHION_COLOR = COMPONENTS.register("cushion/color",
+        () -> DataComponentType.<DyeColor>builder().persistent(DyeColor.CODEC).networkSynchronized(DyeColor.STREAM_CODEC).build());
+
     public static final Supplier<SoundEvent> CUSHION_PLACE = ModSounds.event("entity.cushion.place");
     public static final Supplier<SoundEvent> CUSHION_BREAK = ModSounds.event("entity.cushion.break");
     public static final Supplier<SoundEvent> CUSHION_SIT = ModSounds.event("entity.cushion.sit");
@@ -51,7 +58,7 @@ public final class SmallItems {
 
     static {
         for (DyeColor color : DyeColor.values()) {
-            CUSHIONS.put(color, item(Feature.CUSHIONS, color.getName() + "_cushion", p -> new CushionItem(color, p.stacksTo(16))));
+            CUSHIONS.put(color, item(Feature.CUSHIONS, color.getName() + "_cushion", p -> new CushionItem(p.stacksTo(16).component(CUSHION_COLOR.get(), color))));
         }
     }
 
@@ -73,6 +80,7 @@ public final class SmallItems {
 
     static void register(IEventBus modBus) {
         STATS.register(modBus);
+        COMPONENTS.register(modBus);
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(() -> ((FireBlock) Blocks.FIRE).setFlammable(STRAW_BED.get(), 30, 60)));
         NeoForge.EVENT_BUS.addListener((PlayerSetSpawnEvent event) -> {
             // Forced means a command chose the spot.
