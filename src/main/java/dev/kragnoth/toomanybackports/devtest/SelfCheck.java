@@ -89,6 +89,7 @@ public final class SelfCheck {
         }
         checkPoplarWood(server);
         ItemsCheck.run(server, SelfCheck::expect);
+        CommandCheck.run(server, SelfCheck::expect);
         ForestCheck.run(server, SelfCheck::expect);
         int recipes = recipes(server).size();
         int advancements = advancements(server).size();

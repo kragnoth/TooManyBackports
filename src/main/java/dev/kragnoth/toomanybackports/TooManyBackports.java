@@ -15,6 +15,7 @@ public class TooManyBackports {
         EnabledCondition.CONDITIONS.register(modBus);
         DappledForest.register(modBus);
         SmallItems.register(modBus);
+        dev.kragnoth.toomanybackports.command.ModCommands.register(modBus);
         PoplarWood.register(modBus);
         ModSounds.SOUNDS.register(modBus);
         ModBlocks.BLOCKS.register(modBus);

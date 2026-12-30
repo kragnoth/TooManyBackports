@@ -51,6 +51,8 @@ EXTRA_TEXTURES += tuple(f"entity/cushion/{c}_cushion" for c in COLORS)
 # Texts that aren't the name of a block, item or entity. Ours get our namespace, the rest keep their key.
 OUR_TEXTS = [f"jukebox_song.minecraft.{song}" for song in SONGS] + ["stat.minecraft.sleep_in_straw_bed"]
 OTHER_TEXTS = ["mount.sit"]
+OTHER_TEXTS += [key for key in json.loads((NEW / "assets/minecraft/lang/en_us.json").read_text("utf-8"))
+                if key.startswith(("commands.posteffect.", "commands.unpublish.", "commands.item."))]
 IDS = BLOCKS | ITEMS | ENTITIES
 SOUND_GROUPS = ("block.sulfur.", "block.cinnabar.", "block.packed_ice.", "block.chiseled_soulshale.", "block.poplar_leaves.", "block.shelf_mushroom.", "block.red_shrub.", "block.straw_bed.", "entity.cushion.",
                 *(f"music_disc.{song}" for song in SONGS))
@@ -435,7 +437,7 @@ def import_lang():
         ours = {f"{kind}.{MOD}.{name}": lang[f"{kind}.minecraft.{name}"] for kind, names in (("block", BLOCKS), ("item", ITEMS), ("entity", ENTITIES))
                 for name in sorted(names) if f"{kind}.minecraft.{name}" in lang}
         ours |= {f"biome.{MOD}.{b}": lang[f"biome.minecraft.{b}"] for b in BIOMES if f"biome.minecraft.{b}" in lang}
-        ours |= {key: lang[key] for key in subtitles + OTHER_TEXTS if key in lang}
+        ours |= {key: lang[key] for key in subtitles + OTHER_TEXTS if key in lang and key not in known}
         ours |= {key.replace(".minecraft.", f".{MOD}."): lang[key] for key in OUR_TEXTS if key in lang}
         if ours:
             save(f"assets/{MOD}/lang/{path.name}", ours)

@@ -4,6 +4,8 @@ import dev.kragnoth.toomanybackports.DappledForest;
 import dev.kragnoth.toomanybackports.PoplarWood;
 import dev.kragnoth.toomanybackports.SmallItems;
 import dev.kragnoth.toomanybackports.TooManyBackports;
+import dev.kragnoth.toomanybackports.command.ModCommands;
+import dev.kragnoth.toomanybackports.command.PostEffects;
 import java.util.List;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.object.boat.BoatModel;
@@ -22,6 +24,8 @@ public class ClientSetup {
     private static final ModelLayerLocation POPLAR_CHEST_BOAT = layer("chest_boat/poplar");
 
     public ClientSetup(IEventBus modBus) {
+        ModCommands.unpublisher = Unpublisher::unpublish;
+        PostEffects.available = PostEffectRenderer::available;
         modBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) -> {
             event.registerLayerDefinition(CushionRenderer.LAYER, CushionRenderer::createLayer);
             event.registerLayerDefinition(POPLAR_BOAT, BoatModel::createBoatModel);
