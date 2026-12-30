@@ -162,3 +162,32 @@ Sodium and Iris change how particles are drawn, not how they are added, ticked o
 
 Not tested: Iris (1.11.4, the newest for 26.1.2, doesn't start with Sodium 0.9.4 and crashes by itself with 0.8.9), a real graphics card, a real sound card,
 a server other than the built-in one, and frame rates above 12 a second other than by collecting twice in one frame.
+
+## Sculk
+
+Our own idea, not from a later Minecraft: 26.4 still does this as 26.1.2. One switch, `faster_sculk` under `[sculk]`, on by default, applied at once.
+Sculk reacts exactly as before. It saves work in three places:
+
+- **Quiet sculk doesn't tick.** A sensor, shrieker or catalyst that has nothing to do is passed over, before its chunk and block are looked up. It keeps its place in the order.
+- **Sculk that is too far away isn't asked.** Each step of each mob asked every sculk block in up to 27 parts of chunks how far away it is.
+  Now such a part remembers where its sculk is and how far it hears, and is passed over as a whole.
+- **A sound that can't win isn't followed.** A sensor keeps the closest sound of a tick. Sounds further away than that are no longer traced through the blocks in search of wool.
+
+Measured on a server with 14152 sculk blocks (74% sensors, 19% catalysts, 7% shriekers) in 64 chunks, medians, one run each. They differ by up to a third from run to run,
+some "too far" lines by more:
+
+| What | Without | With | Without, Lithium | With, Lithium |
+| --- | --- | --- | --- | --- |
+| Quiet sculk, each tick | 1.5 ms | 0.44 ms | 0.04 ms | 0.04 ms |
+| 100 steps right next to sculk | 2.0 ms | 0.82 ms | 3.0 ms | 0.88 ms |
+| 100 steps 10 blocks away, too far to hear | 2.0 ms | 0.21 ms | 2.4 ms | 0.08 ms |
+
+- **Lithium already lets quiet sculk sleep**, better than this does, but not the listening. So with Lithium only the last two help.
+- A mob that walks takes a step every several ticks, so 100 steps a tick is a very big crowd. With few mobs the first line matters most.
+- **What is left:** sensors that do hear something change their block, make their own sound and redstone signal. The tick after 100 steps next to sculk still takes 5 to 6 ms (8 to 10 without).
+  Less of that would mean sculk that behaves differently, so it was left alone.
+- Sculk blocks of other mods that build on these are asked as before, because their range may change.
+
+`./gradlew runSelfCheck -Ponly=sculk` (under a minute) measures this again and plays 100 ticks of the same sounds with wool in the way: twice without, to show that the test repeats itself, and once with.
+All 14152 blocks were the same at every tick. The same with Lithium 0.24.7, and with all the mods listed above and C2ME.
+Not tested: a real ancient city with players and wardens.
