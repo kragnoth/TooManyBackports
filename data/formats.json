@@ -1,0 +1,90 @@
+{
+ "from": "26.1.2",
+ "to": "26.4",
+ "about": "Renames in data packs and resource packs, written by hand and checked against both versions. All of them are confidence exact except those in *_manual, features_gone and hand_work.",
+ "folders": {
+  "data": {"worldgen/configured_feature": "worldgen/feature", "worldgen/configured_carver": "worldgen/carver", "tags/worldgen/configured_feature": "tags/worldgen/feature"},
+  "assets": {"textures/trims/color_palettes": "textures/palettes/trim"}
+ },
+ "tag_ids": {
+  "minecraft:concrete_powder": "minecraft:concrete_powders",
+  "minecraft:convertable_to_mud": "minecraft:convertible_to_mud",
+  "minecraft:freeze_immune_entity_types": "minecraft:immune_to_freezing",
+  "minecraft:on_jungle_explorer_maps": "minecraft:on_jungle_pyramid_maps",
+  "minecraft:on_ocean_explorer_maps": "minecraft:on_ocean_monument_maps",
+  "minecraft:on_swamp_explorer_maps": "minecraft:on_swamp_hut_maps",
+  "minecraft:on_trial_chambers_maps": "minecraft:on_buried_trial_chambers_maps",
+  "minecraft:on_woodland_explorer_maps": "minecraft:on_woodland_mansion_maps"
+ },
+ "tag_ids_manual": {
+  "minecraft:ignores_poison_and_regen": "use minecraft:immune_to_poison and minecraft:immune_to_regeneration",
+  "minecraft:overworld_carver_replaceables": "carvers now go by minecraft:uncarvable, the blocks they leave alone",
+  "minecraft:nether_carver_replaceables": "carvers now go by minecraft:uncarvable, the blocks they leave alone",
+  "minecraft:brewing_fuel": "no replacement as a tag"
+ },
+ "trigger_fields": {
+  "bee_nest_destroyed": {"block": "blocks"},
+  "enter_block": {"block": "blocks"},
+  "slide_down_block": {"block": "blocks"},
+  "player_generates_container_loot": {"loot_table": "loot_tables"},
+  "recipe_crafted": {"recipe_id": "recipes"},
+  "crafter_recipe_crafted": {"recipe_id": "recipes"},
+  "recipe_unlocked": {"recipe": "recipes"}
+ },
+ "loot_conditions": ["all_of", "any_of", "damage_source_properties", "enchantment_active_check", "entity_properties", "entity_scores", "environment_attribute_check", "float_value_check", "int_value_check", "inverted", "killed_by_player", "location_check", "match_block", "match_tool", "random_chance", "random_chance_with_enchanted_bonus", "survives_explosion", "table_bonus", "time_check", "weather_check"],
+ "condition_types": {"block_state_property": "match_block", "value_check": "int_value_check"},
+ "entity_predicate_fields": ["type", "distance", "movement", "location", "stepping_on", "movement_affected_by", "effects", "nbt", "flags", "equipment", "type_specific", "periodic_tick", "vehicle", "passenger", "targeted_entity", "team", "slots", "components", "predicates", "entity_tags"],
+ "number_providers": {"sum": "add"},
+ "new_number_providers": ["abs", "avg", "ceil", "conditional", "cos", "div", "floor", "floor_div", "floor_mod", "from_float", "from_int", "length", "max", "min", "mod", "mul", "negate", "number_dispatcher", "pow", "round", "sin", "sqrt", "sub", "truncate", "weighted_list"],
+ "whole_number_fields": ["rolls", "bonus_rolls", "count", "n", "min", "max", "max_uses", "xp", "weight", "quality", "limit"],
+ "state_providers": {
+  "weighted_state_provider": "weighted",
+  "noise_threshold_provider": "noise_threshold",
+  "noise_provider": "noise",
+  "dual_noise_provider": "dual_noise",
+  "rotated_block_provider": "rotated",
+  "randomized_int_state_provider": "randomized_int",
+  "rule_based_state_provider": "rule_based"
+ },
+ "provider_fields": ["_provider", "to_place", "provider", "then", "fallback", "source", "ground_state", "block_state", "barrier", "fluid"],
+ "named_state_providers": ["cave_vines_body", "cave_vines_head", "flower_flower_forest", "flower_meadow", "flower_plain", "mangrove_propagule", "podzol_beneath_tree", "soil_beneath_tree"],
+ "features_gone": {
+   "basalt_columns": "stepped_column_cluster",
+   "basalt_pillar": "single_block_pillar",
+   "coral_mushroom": "build it from general types, compare with the file of the same name in the game",
+   "desert_well": "build it from general types, compare with the file of the same name in the game",
+   "dripstone_cluster": "speleothem_cluster, with fields for the blocks",
+   "glowstone_blob": "build it from general types, compare with the file of the same name in the game",
+   "kelp": "build it from general types, compare with the file of the same name in the game",
+   "large_dripstone": "large_speleothem, with fields for the blocks",
+   "nether_forest_vegetation": "build it from general types, compare with the file of the same name in the game",
+   "pointed_dripstone": "speleothem, with fields for the blocks",
+   "sea_pickle": "build it from general types, compare with the file of the same name in the game",
+   "seagrass": "build it from general types, compare with the file of the same name in the game",
+   "twisting_vines": "build it from general types, compare with the file of the same name in the game",
+   "weeping_vines": "build it from general types, compare with the file of the same name in the game"
+ },
+ "features_changed": {
+  "coral_claw": "needs feature, the block to build from",
+  "coral_tree": "needs feature, the block to build from",
+  "lake": "needs can_place_feature, can_replace_with_air_or_fluid and can_replace_with_barrier",
+  "root_system": "level_test_distance and max_level_deviation are required, 0 is how it worked before",
+  "sculk_patch": "no catalyst_chance and extra_rare_growths, place the catalyst with a sequence"
+ },
+ "features_new": ["crevasse", "end_podium", "large_speleothem", "overlay", "projected_random_patchy_square", "random_neighbor_spread", "sequence", "single_block_pillar", "speleothem", "speleothem_cluster", "stepped_column_cluster", "template", "weighted_random_selector"],
+ "hand_work": [
+  {"direction": "forward", "path": "^data/data_maps/item/furnace_fuels", "message": "the data map furnace_fuels is gone: give the items the component cooking_fuel", "anchor": "fuel"},
+  {"direction": "forward", "path": "^data/data_maps/item/compostables", "message": "the data map compostables is gone: give the items the component compostable", "anchor": "compost"},
+  {"direction": "forward", "path": "^data/data_maps/block/strippables", "message": "the data map strippables is gone: use transformables or a block_transformer", "anchor": "strippable"},
+  {"direction": "forward", "path": "^assets/textures/entity/signs/", "message": "signs are block models with 32x32 textures in textures/block", "anchor": "sign-textures"},
+  {"direction": "forward", "path": "^assets/textures/entity/bed/", "message": "beds are block models with textures in textures/block", "anchor": "bed-models"},
+  {"direction": "forward", "path": "^assets/atlases/(beds|signs|armor_trims)", "message": "this atlas is gone", "anchor": "atlases"},
+  {"direction": "forward", "path": "^assets/shaders/", "message": "#moj_import is #include now, and some shaders were merged or renamed", "anchor": "shader-include"},
+  {"direction": "forward", "path": "^data/worldgen/(noise|noise_settings|density_function)/", "message": "not converted, only block states in it", "anchor": "worldgen-data"},
+  {"direction": "forward", "path": "^data/loot_modifiers/", "message": "check own fields of the modifier; condition is optional now, so a wrong name applies it everywhere", "anchor": "loot-modifiers"},
+  {"direction": "reverse", "path": "^data/(block_sound_set|block_transformer|dispense_behavior|decorated_pot_pattern|sulfur_cube_archetype|context_(int|float)_provider)/", "message": "26.1.2 has no such folder and ignores the file", "anchor": "new-registries"},
+  {"direction": "reverse", "path": "^data/worldgen/(material_rule|material_condition|block_state_provider)/", "message": "26.1.2 has no such folder and ignores the file", "anchor": "new-registries"},
+  {"direction": "reverse", "path": "^data/worldgen/(carver|noise|noise_settings|density_function)/", "message": "not converted, only block states in it", "anchor": "worldgen-data"},
+  {"direction": "reverse", "path": "^assets/textures/block/[a-z_]+_(hanging_)?sign\\.png", "message": "26.1.2 draws signs from 64x32 textures in textures/entity/signs", "anchor": "sign-textures"}
+ ]
+}

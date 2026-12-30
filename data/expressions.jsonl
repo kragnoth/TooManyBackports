@@ -1,0 +1,1029 @@
+{"from": "26.1.2", "to": "26.4", "about": "constants that are now part of a collection"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WHITE_BED", "new": "Blocks.BED.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "ORANGE_BED", "new": "Blocks.BED.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "MAGENTA_BED", "new": "Blocks.BED.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_BLUE_BED", "new": "Blocks.BED.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "YELLOW_BED", "new": "Blocks.BED.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIME_BED", "new": "Blocks.BED.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PINK_BED", "new": "Blocks.BED.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GRAY_BED", "new": "Blocks.BED.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_GRAY_BED", "new": "Blocks.BED.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "CYAN_BED", "new": "Blocks.BED.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PURPLE_BED", "new": "Blocks.BED.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLUE_BED", "new": "Blocks.BED.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BROWN_BED", "new": "Blocks.BED.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GREEN_BED", "new": "Blocks.BED.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "RED_BED", "new": "Blocks.BED.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLACK_BED", "new": "Blocks.BED.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WHITE_WOOL", "new": "Blocks.WOOL.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "ORANGE_WOOL", "new": "Blocks.WOOL.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "MAGENTA_WOOL", "new": "Blocks.WOOL.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_BLUE_WOOL", "new": "Blocks.WOOL.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "YELLOW_WOOL", "new": "Blocks.WOOL.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIME_WOOL", "new": "Blocks.WOOL.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PINK_WOOL", "new": "Blocks.WOOL.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GRAY_WOOL", "new": "Blocks.WOOL.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_GRAY_WOOL", "new": "Blocks.WOOL.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "CYAN_WOOL", "new": "Blocks.WOOL.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PURPLE_WOOL", "new": "Blocks.WOOL.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLUE_WOOL", "new": "Blocks.WOOL.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BROWN_WOOL", "new": "Blocks.WOOL.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GREEN_WOOL", "new": "Blocks.WOOL.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "RED_WOOL", "new": "Blocks.WOOL.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLACK_WOOL", "new": "Blocks.WOOL.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WHITE_STAINED_GLASS", "new": "Blocks.STAINED_GLASS.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "ORANGE_STAINED_GLASS", "new": "Blocks.STAINED_GLASS.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "MAGENTA_STAINED_GLASS", "new": "Blocks.STAINED_GLASS.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_BLUE_STAINED_GLASS", "new": "Blocks.STAINED_GLASS.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "YELLOW_STAINED_GLASS", "new": "Blocks.STAINED_GLASS.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIME_STAINED_GLASS", "new": "Blocks.STAINED_GLASS.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PINK_STAINED_GLASS", "new": "Blocks.STAINED_GLASS.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GRAY_STAINED_GLASS", "new": "Blocks.STAINED_GLASS.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_GRAY_STAINED_GLASS", "new": "Blocks.STAINED_GLASS.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "CYAN_STAINED_GLASS", "new": "Blocks.STAINED_GLASS.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PURPLE_STAINED_GLASS", "new": "Blocks.STAINED_GLASS.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLUE_STAINED_GLASS", "new": "Blocks.STAINED_GLASS.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BROWN_STAINED_GLASS", "new": "Blocks.STAINED_GLASS.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GREEN_STAINED_GLASS", "new": "Blocks.STAINED_GLASS.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "RED_STAINED_GLASS", "new": "Blocks.STAINED_GLASS.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLACK_STAINED_GLASS", "new": "Blocks.STAINED_GLASS.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "COPPER_BARS", "new": "Blocks.COPPER_BARS.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "COPPER_CHAIN", "new": "Blocks.COPPER_CHAIN.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WHITE_TERRACOTTA", "new": "Blocks.DYED_TERRACOTTA.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "ORANGE_TERRACOTTA", "new": "Blocks.DYED_TERRACOTTA.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "MAGENTA_TERRACOTTA", "new": "Blocks.DYED_TERRACOTTA.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_BLUE_TERRACOTTA", "new": "Blocks.DYED_TERRACOTTA.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "YELLOW_TERRACOTTA", "new": "Blocks.DYED_TERRACOTTA.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIME_TERRACOTTA", "new": "Blocks.DYED_TERRACOTTA.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PINK_TERRACOTTA", "new": "Blocks.DYED_TERRACOTTA.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GRAY_TERRACOTTA", "new": "Blocks.DYED_TERRACOTTA.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_GRAY_TERRACOTTA", "new": "Blocks.DYED_TERRACOTTA.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "CYAN_TERRACOTTA", "new": "Blocks.DYED_TERRACOTTA.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PURPLE_TERRACOTTA", "new": "Blocks.DYED_TERRACOTTA.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLUE_TERRACOTTA", "new": "Blocks.DYED_TERRACOTTA.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BROWN_TERRACOTTA", "new": "Blocks.DYED_TERRACOTTA.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GREEN_TERRACOTTA", "new": "Blocks.DYED_TERRACOTTA.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "RED_TERRACOTTA", "new": "Blocks.DYED_TERRACOTTA.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLACK_TERRACOTTA", "new": "Blocks.DYED_TERRACOTTA.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WHITE_STAINED_GLASS_PANE", "new": "Blocks.STAINED_GLASS_PANE.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "ORANGE_STAINED_GLASS_PANE", "new": "Blocks.STAINED_GLASS_PANE.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "MAGENTA_STAINED_GLASS_PANE", "new": "Blocks.STAINED_GLASS_PANE.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_BLUE_STAINED_GLASS_PANE", "new": "Blocks.STAINED_GLASS_PANE.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "YELLOW_STAINED_GLASS_PANE", "new": "Blocks.STAINED_GLASS_PANE.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIME_STAINED_GLASS_PANE", "new": "Blocks.STAINED_GLASS_PANE.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PINK_STAINED_GLASS_PANE", "new": "Blocks.STAINED_GLASS_PANE.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GRAY_STAINED_GLASS_PANE", "new": "Blocks.STAINED_GLASS_PANE.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_GRAY_STAINED_GLASS_PANE", "new": "Blocks.STAINED_GLASS_PANE.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "CYAN_STAINED_GLASS_PANE", "new": "Blocks.STAINED_GLASS_PANE.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PURPLE_STAINED_GLASS_PANE", "new": "Blocks.STAINED_GLASS_PANE.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLUE_STAINED_GLASS_PANE", "new": "Blocks.STAINED_GLASS_PANE.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BROWN_STAINED_GLASS_PANE", "new": "Blocks.STAINED_GLASS_PANE.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GREEN_STAINED_GLASS_PANE", "new": "Blocks.STAINED_GLASS_PANE.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "RED_STAINED_GLASS_PANE", "new": "Blocks.STAINED_GLASS_PANE.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLACK_STAINED_GLASS_PANE", "new": "Blocks.STAINED_GLASS_PANE.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WHITE_CARPET", "new": "Blocks.CARPET.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "ORANGE_CARPET", "new": "Blocks.CARPET.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "MAGENTA_CARPET", "new": "Blocks.CARPET.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_BLUE_CARPET", "new": "Blocks.CARPET.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "YELLOW_CARPET", "new": "Blocks.CARPET.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIME_CARPET", "new": "Blocks.CARPET.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PINK_CARPET", "new": "Blocks.CARPET.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GRAY_CARPET", "new": "Blocks.CARPET.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_GRAY_CARPET", "new": "Blocks.CARPET.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "CYAN_CARPET", "new": "Blocks.CARPET.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PURPLE_CARPET", "new": "Blocks.CARPET.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLUE_CARPET", "new": "Blocks.CARPET.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BROWN_CARPET", "new": "Blocks.CARPET.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GREEN_CARPET", "new": "Blocks.CARPET.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "RED_CARPET", "new": "Blocks.CARPET.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLACK_CARPET", "new": "Blocks.CARPET.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WHITE_BANNER", "new": "Blocks.BANNER.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "ORANGE_BANNER", "new": "Blocks.BANNER.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "MAGENTA_BANNER", "new": "Blocks.BANNER.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_BLUE_BANNER", "new": "Blocks.BANNER.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "YELLOW_BANNER", "new": "Blocks.BANNER.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIME_BANNER", "new": "Blocks.BANNER.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PINK_BANNER", "new": "Blocks.BANNER.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GRAY_BANNER", "new": "Blocks.BANNER.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_GRAY_BANNER", "new": "Blocks.BANNER.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "CYAN_BANNER", "new": "Blocks.BANNER.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PURPLE_BANNER", "new": "Blocks.BANNER.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLUE_BANNER", "new": "Blocks.BANNER.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BROWN_BANNER", "new": "Blocks.BANNER.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GREEN_BANNER", "new": "Blocks.BANNER.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "RED_BANNER", "new": "Blocks.BANNER.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLACK_BANNER", "new": "Blocks.BANNER.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WHITE_WALL_BANNER", "new": "Blocks.WALL_BANNER.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "ORANGE_WALL_BANNER", "new": "Blocks.WALL_BANNER.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "MAGENTA_WALL_BANNER", "new": "Blocks.WALL_BANNER.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_BLUE_WALL_BANNER", "new": "Blocks.WALL_BANNER.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "YELLOW_WALL_BANNER", "new": "Blocks.WALL_BANNER.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIME_WALL_BANNER", "new": "Blocks.WALL_BANNER.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PINK_WALL_BANNER", "new": "Blocks.WALL_BANNER.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GRAY_WALL_BANNER", "new": "Blocks.WALL_BANNER.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_GRAY_WALL_BANNER", "new": "Blocks.WALL_BANNER.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "CYAN_WALL_BANNER", "new": "Blocks.WALL_BANNER.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PURPLE_WALL_BANNER", "new": "Blocks.WALL_BANNER.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLUE_WALL_BANNER", "new": "Blocks.WALL_BANNER.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BROWN_WALL_BANNER", "new": "Blocks.WALL_BANNER.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GREEN_WALL_BANNER", "new": "Blocks.WALL_BANNER.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "RED_WALL_BANNER", "new": "Blocks.WALL_BANNER.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLACK_WALL_BANNER", "new": "Blocks.WALL_BANNER.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WHITE_SHULKER_BOX", "new": "Blocks.DYED_SHULKER_BOX.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "ORANGE_SHULKER_BOX", "new": "Blocks.DYED_SHULKER_BOX.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "MAGENTA_SHULKER_BOX", "new": "Blocks.DYED_SHULKER_BOX.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_BLUE_SHULKER_BOX", "new": "Blocks.DYED_SHULKER_BOX.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "YELLOW_SHULKER_BOX", "new": "Blocks.DYED_SHULKER_BOX.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIME_SHULKER_BOX", "new": "Blocks.DYED_SHULKER_BOX.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PINK_SHULKER_BOX", "new": "Blocks.DYED_SHULKER_BOX.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GRAY_SHULKER_BOX", "new": "Blocks.DYED_SHULKER_BOX.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_GRAY_SHULKER_BOX", "new": "Blocks.DYED_SHULKER_BOX.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "CYAN_SHULKER_BOX", "new": "Blocks.DYED_SHULKER_BOX.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PURPLE_SHULKER_BOX", "new": "Blocks.DYED_SHULKER_BOX.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLUE_SHULKER_BOX", "new": "Blocks.DYED_SHULKER_BOX.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BROWN_SHULKER_BOX", "new": "Blocks.DYED_SHULKER_BOX.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GREEN_SHULKER_BOX", "new": "Blocks.DYED_SHULKER_BOX.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "RED_SHULKER_BOX", "new": "Blocks.DYED_SHULKER_BOX.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLACK_SHULKER_BOX", "new": "Blocks.DYED_SHULKER_BOX.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WHITE_GLAZED_TERRACOTTA", "new": "Blocks.GLAZED_TERRACOTTA.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "ORANGE_GLAZED_TERRACOTTA", "new": "Blocks.GLAZED_TERRACOTTA.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "MAGENTA_GLAZED_TERRACOTTA", "new": "Blocks.GLAZED_TERRACOTTA.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_BLUE_GLAZED_TERRACOTTA", "new": "Blocks.GLAZED_TERRACOTTA.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "YELLOW_GLAZED_TERRACOTTA", "new": "Blocks.GLAZED_TERRACOTTA.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIME_GLAZED_TERRACOTTA", "new": "Blocks.GLAZED_TERRACOTTA.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PINK_GLAZED_TERRACOTTA", "new": "Blocks.GLAZED_TERRACOTTA.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GRAY_GLAZED_TERRACOTTA", "new": "Blocks.GLAZED_TERRACOTTA.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_GRAY_GLAZED_TERRACOTTA", "new": "Blocks.GLAZED_TERRACOTTA.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "CYAN_GLAZED_TERRACOTTA", "new": "Blocks.GLAZED_TERRACOTTA.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PURPLE_GLAZED_TERRACOTTA", "new": "Blocks.GLAZED_TERRACOTTA.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLUE_GLAZED_TERRACOTTA", "new": "Blocks.GLAZED_TERRACOTTA.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BROWN_GLAZED_TERRACOTTA", "new": "Blocks.GLAZED_TERRACOTTA.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GREEN_GLAZED_TERRACOTTA", "new": "Blocks.GLAZED_TERRACOTTA.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "RED_GLAZED_TERRACOTTA", "new": "Blocks.GLAZED_TERRACOTTA.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLACK_GLAZED_TERRACOTTA", "new": "Blocks.GLAZED_TERRACOTTA.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WHITE_CONCRETE", "new": "Blocks.CONCRETE.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "ORANGE_CONCRETE", "new": "Blocks.CONCRETE.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "MAGENTA_CONCRETE", "new": "Blocks.CONCRETE.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_BLUE_CONCRETE", "new": "Blocks.CONCRETE.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "YELLOW_CONCRETE", "new": "Blocks.CONCRETE.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIME_CONCRETE", "new": "Blocks.CONCRETE.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PINK_CONCRETE", "new": "Blocks.CONCRETE.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GRAY_CONCRETE", "new": "Blocks.CONCRETE.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_GRAY_CONCRETE", "new": "Blocks.CONCRETE.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "CYAN_CONCRETE", "new": "Blocks.CONCRETE.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PURPLE_CONCRETE", "new": "Blocks.CONCRETE.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLUE_CONCRETE", "new": "Blocks.CONCRETE.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BROWN_CONCRETE", "new": "Blocks.CONCRETE.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GREEN_CONCRETE", "new": "Blocks.CONCRETE.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "RED_CONCRETE", "new": "Blocks.CONCRETE.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLACK_CONCRETE", "new": "Blocks.CONCRETE.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WHITE_CONCRETE_POWDER", "new": "Blocks.CONCRETE_POWDER.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "ORANGE_CONCRETE_POWDER", "new": "Blocks.CONCRETE_POWDER.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "MAGENTA_CONCRETE_POWDER", "new": "Blocks.CONCRETE_POWDER.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_BLUE_CONCRETE_POWDER", "new": "Blocks.CONCRETE_POWDER.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "YELLOW_CONCRETE_POWDER", "new": "Blocks.CONCRETE_POWDER.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIME_CONCRETE_POWDER", "new": "Blocks.CONCRETE_POWDER.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PINK_CONCRETE_POWDER", "new": "Blocks.CONCRETE_POWDER.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GRAY_CONCRETE_POWDER", "new": "Blocks.CONCRETE_POWDER.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_GRAY_CONCRETE_POWDER", "new": "Blocks.CONCRETE_POWDER.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "CYAN_CONCRETE_POWDER", "new": "Blocks.CONCRETE_POWDER.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PURPLE_CONCRETE_POWDER", "new": "Blocks.CONCRETE_POWDER.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLUE_CONCRETE_POWDER", "new": "Blocks.CONCRETE_POWDER.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BROWN_CONCRETE_POWDER", "new": "Blocks.CONCRETE_POWDER.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GREEN_CONCRETE_POWDER", "new": "Blocks.CONCRETE_POWDER.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "RED_CONCRETE_POWDER", "new": "Blocks.CONCRETE_POWDER.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLACK_CONCRETE_POWDER", "new": "Blocks.CONCRETE_POWDER.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "COPPER_LANTERN", "new": "Blocks.COPPER_LANTERN.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WHITE_CANDLE", "new": "Blocks.DYED_CANDLE.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "ORANGE_CANDLE", "new": "Blocks.DYED_CANDLE.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "MAGENTA_CANDLE", "new": "Blocks.DYED_CANDLE.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_BLUE_CANDLE", "new": "Blocks.DYED_CANDLE.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "YELLOW_CANDLE", "new": "Blocks.DYED_CANDLE.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIME_CANDLE", "new": "Blocks.DYED_CANDLE.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PINK_CANDLE", "new": "Blocks.DYED_CANDLE.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GRAY_CANDLE", "new": "Blocks.DYED_CANDLE.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_GRAY_CANDLE", "new": "Blocks.DYED_CANDLE.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "CYAN_CANDLE", "new": "Blocks.DYED_CANDLE.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PURPLE_CANDLE", "new": "Blocks.DYED_CANDLE.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLUE_CANDLE", "new": "Blocks.DYED_CANDLE.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BROWN_CANDLE", "new": "Blocks.DYED_CANDLE.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GREEN_CANDLE", "new": "Blocks.DYED_CANDLE.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "RED_CANDLE", "new": "Blocks.DYED_CANDLE.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLACK_CANDLE", "new": "Blocks.DYED_CANDLE.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WHITE_CANDLE_CAKE", "new": "Blocks.DYED_CANDLE_CAKE.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "ORANGE_CANDLE_CAKE", "new": "Blocks.DYED_CANDLE_CAKE.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "MAGENTA_CANDLE_CAKE", "new": "Blocks.DYED_CANDLE_CAKE.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_BLUE_CANDLE_CAKE", "new": "Blocks.DYED_CANDLE_CAKE.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "YELLOW_CANDLE_CAKE", "new": "Blocks.DYED_CANDLE_CAKE.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIME_CANDLE_CAKE", "new": "Blocks.DYED_CANDLE_CAKE.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PINK_CANDLE_CAKE", "new": "Blocks.DYED_CANDLE_CAKE.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GRAY_CANDLE_CAKE", "new": "Blocks.DYED_CANDLE_CAKE.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHT_GRAY_CANDLE_CAKE", "new": "Blocks.DYED_CANDLE_CAKE.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "CYAN_CANDLE_CAKE", "new": "Blocks.DYED_CANDLE_CAKE.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "PURPLE_CANDLE_CAKE", "new": "Blocks.DYED_CANDLE_CAKE.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLUE_CANDLE_CAKE", "new": "Blocks.DYED_CANDLE_CAKE.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BROWN_CANDLE_CAKE", "new": "Blocks.DYED_CANDLE_CAKE.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "GREEN_CANDLE_CAKE", "new": "Blocks.DYED_CANDLE_CAKE.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "RED_CANDLE_CAKE", "new": "Blocks.DYED_CANDLE_CAKE.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "BLACK_CANDLE_CAKE", "new": "Blocks.DYED_CANDLE_CAKE.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "COPPER_BLOCK", "new": "Blocks.COPPER_BLOCK.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "EXPOSED_COPPER", "new": "Blocks.COPPER_BLOCK.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WEATHERED_COPPER", "new": "Blocks.COPPER_BLOCK.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "OXIDIZED_COPPER", "new": "Blocks.COPPER_BLOCK.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "OXIDIZED_CUT_COPPER", "new": "Blocks.CUT_COPPER.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WEATHERED_CUT_COPPER", "new": "Blocks.CUT_COPPER.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "EXPOSED_CUT_COPPER", "new": "Blocks.CUT_COPPER.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "CUT_COPPER", "new": "Blocks.CUT_COPPER.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "OXIDIZED_CHISELED_COPPER", "new": "Blocks.CHISELED_COPPER.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WEATHERED_CHISELED_COPPER", "new": "Blocks.CHISELED_COPPER.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "EXPOSED_CHISELED_COPPER", "new": "Blocks.CHISELED_COPPER.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "CHISELED_COPPER", "new": "Blocks.CHISELED_COPPER.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_OXIDIZED_CHISELED_COPPER", "new": "Blocks.CHISELED_COPPER.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_WEATHERED_CHISELED_COPPER", "new": "Blocks.CHISELED_COPPER.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_EXPOSED_CHISELED_COPPER", "new": "Blocks.CHISELED_COPPER.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_CHISELED_COPPER", "new": "Blocks.CHISELED_COPPER.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "OXIDIZED_CUT_COPPER_STAIRS", "new": "Blocks.CUT_COPPER_STAIRS.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WEATHERED_CUT_COPPER_STAIRS", "new": "Blocks.CUT_COPPER_STAIRS.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "EXPOSED_CUT_COPPER_STAIRS", "new": "Blocks.CUT_COPPER_STAIRS.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "CUT_COPPER_STAIRS", "new": "Blocks.CUT_COPPER_STAIRS.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "OXIDIZED_CUT_COPPER_SLAB", "new": "Blocks.CUT_COPPER_SLAB.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WEATHERED_CUT_COPPER_SLAB", "new": "Blocks.CUT_COPPER_SLAB.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "EXPOSED_CUT_COPPER_SLAB", "new": "Blocks.CUT_COPPER_SLAB.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "CUT_COPPER_SLAB", "new": "Blocks.CUT_COPPER_SLAB.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_COPPER_BLOCK", "new": "Blocks.COPPER_BLOCK.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_WEATHERED_COPPER", "new": "Blocks.COPPER_BLOCK.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_EXPOSED_COPPER", "new": "Blocks.COPPER_BLOCK.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_OXIDIZED_COPPER", "new": "Blocks.COPPER_BLOCK.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_OXIDIZED_CUT_COPPER", "new": "Blocks.CUT_COPPER.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_WEATHERED_CUT_COPPER", "new": "Blocks.CUT_COPPER.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_EXPOSED_CUT_COPPER", "new": "Blocks.CUT_COPPER.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_CUT_COPPER", "new": "Blocks.CUT_COPPER.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_OXIDIZED_CUT_COPPER_STAIRS", "new": "Blocks.CUT_COPPER_STAIRS.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_WEATHERED_CUT_COPPER_STAIRS", "new": "Blocks.CUT_COPPER_STAIRS.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_EXPOSED_CUT_COPPER_STAIRS", "new": "Blocks.CUT_COPPER_STAIRS.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_CUT_COPPER_STAIRS", "new": "Blocks.CUT_COPPER_STAIRS.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_OXIDIZED_CUT_COPPER_SLAB", "new": "Blocks.CUT_COPPER_SLAB.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_WEATHERED_CUT_COPPER_SLAB", "new": "Blocks.CUT_COPPER_SLAB.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_EXPOSED_CUT_COPPER_SLAB", "new": "Blocks.CUT_COPPER_SLAB.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_CUT_COPPER_SLAB", "new": "Blocks.CUT_COPPER_SLAB.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "COPPER_DOOR", "new": "Blocks.COPPER_DOOR.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "EXPOSED_COPPER_DOOR", "new": "Blocks.COPPER_DOOR.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "OXIDIZED_COPPER_DOOR", "new": "Blocks.COPPER_DOOR.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WEATHERED_COPPER_DOOR", "new": "Blocks.COPPER_DOOR.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_COPPER_DOOR", "new": "Blocks.COPPER_DOOR.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_EXPOSED_COPPER_DOOR", "new": "Blocks.COPPER_DOOR.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_OXIDIZED_COPPER_DOOR", "new": "Blocks.COPPER_DOOR.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_WEATHERED_COPPER_DOOR", "new": "Blocks.COPPER_DOOR.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "COPPER_TRAPDOOR", "new": "Blocks.COPPER_TRAPDOOR.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "EXPOSED_COPPER_TRAPDOOR", "new": "Blocks.COPPER_TRAPDOOR.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "OXIDIZED_COPPER_TRAPDOOR", "new": "Blocks.COPPER_TRAPDOOR.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WEATHERED_COPPER_TRAPDOOR", "new": "Blocks.COPPER_TRAPDOOR.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_COPPER_TRAPDOOR", "new": "Blocks.COPPER_TRAPDOOR.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_EXPOSED_COPPER_TRAPDOOR", "new": "Blocks.COPPER_TRAPDOOR.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_OXIDIZED_COPPER_TRAPDOOR", "new": "Blocks.COPPER_TRAPDOOR.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_WEATHERED_COPPER_TRAPDOOR", "new": "Blocks.COPPER_TRAPDOOR.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "COPPER_GRATE", "new": "Blocks.COPPER_GRATE.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "EXPOSED_COPPER_GRATE", "new": "Blocks.COPPER_GRATE.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WEATHERED_COPPER_GRATE", "new": "Blocks.COPPER_GRATE.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "OXIDIZED_COPPER_GRATE", "new": "Blocks.COPPER_GRATE.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_COPPER_GRATE", "new": "Blocks.COPPER_GRATE.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_EXPOSED_COPPER_GRATE", "new": "Blocks.COPPER_GRATE.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_WEATHERED_COPPER_GRATE", "new": "Blocks.COPPER_GRATE.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_OXIDIZED_COPPER_GRATE", "new": "Blocks.COPPER_GRATE.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "COPPER_BULB", "new": "Blocks.COPPER_BULB.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "EXPOSED_COPPER_BULB", "new": "Blocks.COPPER_BULB.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WEATHERED_COPPER_BULB", "new": "Blocks.COPPER_BULB.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "OXIDIZED_COPPER_BULB", "new": "Blocks.COPPER_BULB.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_COPPER_BULB", "new": "Blocks.COPPER_BULB.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_EXPOSED_COPPER_BULB", "new": "Blocks.COPPER_BULB.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_WEATHERED_COPPER_BULB", "new": "Blocks.COPPER_BULB.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_OXIDIZED_COPPER_BULB", "new": "Blocks.COPPER_BULB.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "COPPER_CHEST", "new": "Blocks.COPPER_CHEST.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "EXPOSED_COPPER_CHEST", "new": "Blocks.COPPER_CHEST.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WEATHERED_COPPER_CHEST", "new": "Blocks.COPPER_CHEST.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "OXIDIZED_COPPER_CHEST", "new": "Blocks.COPPER_CHEST.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_COPPER_CHEST", "new": "Blocks.COPPER_CHEST.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_EXPOSED_COPPER_CHEST", "new": "Blocks.COPPER_CHEST.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_WEATHERED_COPPER_CHEST", "new": "Blocks.COPPER_CHEST.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_OXIDIZED_COPPER_CHEST", "new": "Blocks.COPPER_CHEST.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "COPPER_GOLEM_STATUE", "new": "Blocks.COPPER_GOLEM_STATUE.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "EXPOSED_COPPER_GOLEM_STATUE", "new": "Blocks.COPPER_GOLEM_STATUE.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WEATHERED_COPPER_GOLEM_STATUE", "new": "Blocks.COPPER_GOLEM_STATUE.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "OXIDIZED_COPPER_GOLEM_STATUE", "new": "Blocks.COPPER_GOLEM_STATUE.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_COPPER_GOLEM_STATUE", "new": "Blocks.COPPER_GOLEM_STATUE.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_EXPOSED_COPPER_GOLEM_STATUE", "new": "Blocks.COPPER_GOLEM_STATUE.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_WEATHERED_COPPER_GOLEM_STATUE", "new": "Blocks.COPPER_GOLEM_STATUE.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_OXIDIZED_COPPER_GOLEM_STATUE", "new": "Blocks.COPPER_GOLEM_STATUE.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "LIGHTNING_ROD", "new": "Blocks.LIGHTNING_ROD.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "EXPOSED_LIGHTNING_ROD", "new": "Blocks.LIGHTNING_ROD.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WEATHERED_LIGHTNING_ROD", "new": "Blocks.LIGHTNING_ROD.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "OXIDIZED_LIGHTNING_ROD", "new": "Blocks.LIGHTNING_ROD.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_LIGHTNING_ROD", "new": "Blocks.LIGHTNING_ROD.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_EXPOSED_LIGHTNING_ROD", "new": "Blocks.LIGHTNING_ROD.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_WEATHERED_LIGHTNING_ROD", "new": "Blocks.LIGHTNING_ROD.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/Blocks", "old": "WAXED_OXIDIZED_LIGHTNING_ROD", "new": "Blocks.LIGHTNING_ROD.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "COPPER_BLOCK", "new": "Items.COPPER_BLOCK.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "EXPOSED_COPPER", "new": "Items.COPPER_BLOCK.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WEATHERED_COPPER", "new": "Items.COPPER_BLOCK.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "OXIDIZED_COPPER", "new": "Items.COPPER_BLOCK.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "CHISELED_COPPER", "new": "Items.CHISELED_COPPER.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "EXPOSED_CHISELED_COPPER", "new": "Items.CHISELED_COPPER.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WEATHERED_CHISELED_COPPER", "new": "Items.CHISELED_COPPER.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "OXIDIZED_CHISELED_COPPER", "new": "Items.CHISELED_COPPER.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "CUT_COPPER", "new": "Items.CUT_COPPER.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "EXPOSED_CUT_COPPER", "new": "Items.CUT_COPPER.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WEATHERED_CUT_COPPER", "new": "Items.CUT_COPPER.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "OXIDIZED_CUT_COPPER", "new": "Items.CUT_COPPER.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "CUT_COPPER_STAIRS", "new": "Items.CUT_COPPER_STAIRS.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "EXPOSED_CUT_COPPER_STAIRS", "new": "Items.CUT_COPPER_STAIRS.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WEATHERED_CUT_COPPER_STAIRS", "new": "Items.CUT_COPPER_STAIRS.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "OXIDIZED_CUT_COPPER_STAIRS", "new": "Items.CUT_COPPER_STAIRS.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "CUT_COPPER_SLAB", "new": "Items.CUT_COPPER_SLAB.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "EXPOSED_CUT_COPPER_SLAB", "new": "Items.CUT_COPPER_SLAB.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WEATHERED_CUT_COPPER_SLAB", "new": "Items.CUT_COPPER_SLAB.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "OXIDIZED_CUT_COPPER_SLAB", "new": "Items.CUT_COPPER_SLAB.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_COPPER_BLOCK", "new": "Items.COPPER_BLOCK.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_EXPOSED_COPPER", "new": "Items.COPPER_BLOCK.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_WEATHERED_COPPER", "new": "Items.COPPER_BLOCK.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_OXIDIZED_COPPER", "new": "Items.COPPER_BLOCK.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_CHISELED_COPPER", "new": "Items.CHISELED_COPPER.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_EXPOSED_CHISELED_COPPER", "new": "Items.CHISELED_COPPER.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_WEATHERED_CHISELED_COPPER", "new": "Items.CHISELED_COPPER.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_OXIDIZED_CHISELED_COPPER", "new": "Items.CHISELED_COPPER.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_CUT_COPPER", "new": "Items.CUT_COPPER.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_EXPOSED_CUT_COPPER", "new": "Items.CUT_COPPER.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_WEATHERED_CUT_COPPER", "new": "Items.CUT_COPPER.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_OXIDIZED_CUT_COPPER", "new": "Items.CUT_COPPER.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_CUT_COPPER_STAIRS", "new": "Items.CUT_COPPER_STAIRS.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_EXPOSED_CUT_COPPER_STAIRS", "new": "Items.CUT_COPPER_STAIRS.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_WEATHERED_CUT_COPPER_STAIRS", "new": "Items.CUT_COPPER_STAIRS.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_OXIDIZED_CUT_COPPER_STAIRS", "new": "Items.CUT_COPPER_STAIRS.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_CUT_COPPER_SLAB", "new": "Items.CUT_COPPER_SLAB.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_EXPOSED_CUT_COPPER_SLAB", "new": "Items.CUT_COPPER_SLAB.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_WEATHERED_CUT_COPPER_SLAB", "new": "Items.CUT_COPPER_SLAB.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_OXIDIZED_CUT_COPPER_SLAB", "new": "Items.CUT_COPPER_SLAB.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WHITE_WOOL", "new": "Items.WOOL.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "ORANGE_WOOL", "new": "Items.WOOL.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "MAGENTA_WOOL", "new": "Items.WOOL.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_BLUE_WOOL", "new": "Items.WOOL.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "YELLOW_WOOL", "new": "Items.WOOL.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIME_WOOL", "new": "Items.WOOL.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PINK_WOOL", "new": "Items.WOOL.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GRAY_WOOL", "new": "Items.WOOL.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_GRAY_WOOL", "new": "Items.WOOL.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "CYAN_WOOL", "new": "Items.WOOL.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PURPLE_WOOL", "new": "Items.WOOL.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLUE_WOOL", "new": "Items.WOOL.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BROWN_WOOL", "new": "Items.WOOL.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GREEN_WOOL", "new": "Items.WOOL.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "RED_WOOL", "new": "Items.WOOL.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLACK_WOOL", "new": "Items.WOOL.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "COPPER_BARS", "new": "Items.COPPER_BARS.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "COPPER_CHAIN", "new": "Items.COPPER_CHAIN.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WHITE_TERRACOTTA", "new": "Items.DYED_TERRACOTTA.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "ORANGE_TERRACOTTA", "new": "Items.DYED_TERRACOTTA.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "MAGENTA_TERRACOTTA", "new": "Items.DYED_TERRACOTTA.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_BLUE_TERRACOTTA", "new": "Items.DYED_TERRACOTTA.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "YELLOW_TERRACOTTA", "new": "Items.DYED_TERRACOTTA.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIME_TERRACOTTA", "new": "Items.DYED_TERRACOTTA.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PINK_TERRACOTTA", "new": "Items.DYED_TERRACOTTA.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GRAY_TERRACOTTA", "new": "Items.DYED_TERRACOTTA.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_GRAY_TERRACOTTA", "new": "Items.DYED_TERRACOTTA.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "CYAN_TERRACOTTA", "new": "Items.DYED_TERRACOTTA.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PURPLE_TERRACOTTA", "new": "Items.DYED_TERRACOTTA.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLUE_TERRACOTTA", "new": "Items.DYED_TERRACOTTA.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BROWN_TERRACOTTA", "new": "Items.DYED_TERRACOTTA.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GREEN_TERRACOTTA", "new": "Items.DYED_TERRACOTTA.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "RED_TERRACOTTA", "new": "Items.DYED_TERRACOTTA.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLACK_TERRACOTTA", "new": "Items.DYED_TERRACOTTA.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WHITE_CARPET", "new": "Items.CARPET.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "ORANGE_CARPET", "new": "Items.CARPET.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "MAGENTA_CARPET", "new": "Items.CARPET.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_BLUE_CARPET", "new": "Items.CARPET.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "YELLOW_CARPET", "new": "Items.CARPET.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIME_CARPET", "new": "Items.CARPET.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PINK_CARPET", "new": "Items.CARPET.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GRAY_CARPET", "new": "Items.CARPET.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_GRAY_CARPET", "new": "Items.CARPET.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "CYAN_CARPET", "new": "Items.CARPET.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PURPLE_CARPET", "new": "Items.CARPET.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLUE_CARPET", "new": "Items.CARPET.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BROWN_CARPET", "new": "Items.CARPET.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GREEN_CARPET", "new": "Items.CARPET.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "RED_CARPET", "new": "Items.CARPET.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLACK_CARPET", "new": "Items.CARPET.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WHITE_STAINED_GLASS", "new": "Items.STAINED_GLASS.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "ORANGE_STAINED_GLASS", "new": "Items.STAINED_GLASS.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "MAGENTA_STAINED_GLASS", "new": "Items.STAINED_GLASS.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_BLUE_STAINED_GLASS", "new": "Items.STAINED_GLASS.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "YELLOW_STAINED_GLASS", "new": "Items.STAINED_GLASS.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIME_STAINED_GLASS", "new": "Items.STAINED_GLASS.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PINK_STAINED_GLASS", "new": "Items.STAINED_GLASS.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GRAY_STAINED_GLASS", "new": "Items.STAINED_GLASS.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_GRAY_STAINED_GLASS", "new": "Items.STAINED_GLASS.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "CYAN_STAINED_GLASS", "new": "Items.STAINED_GLASS.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PURPLE_STAINED_GLASS", "new": "Items.STAINED_GLASS.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLUE_STAINED_GLASS", "new": "Items.STAINED_GLASS.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BROWN_STAINED_GLASS", "new": "Items.STAINED_GLASS.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GREEN_STAINED_GLASS", "new": "Items.STAINED_GLASS.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "RED_STAINED_GLASS", "new": "Items.STAINED_GLASS.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLACK_STAINED_GLASS", "new": "Items.STAINED_GLASS.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WHITE_STAINED_GLASS_PANE", "new": "Items.STAINED_GLASS_PANE.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "ORANGE_STAINED_GLASS_PANE", "new": "Items.STAINED_GLASS_PANE.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "MAGENTA_STAINED_GLASS_PANE", "new": "Items.STAINED_GLASS_PANE.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_BLUE_STAINED_GLASS_PANE", "new": "Items.STAINED_GLASS_PANE.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "YELLOW_STAINED_GLASS_PANE", "new": "Items.STAINED_GLASS_PANE.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIME_STAINED_GLASS_PANE", "new": "Items.STAINED_GLASS_PANE.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PINK_STAINED_GLASS_PANE", "new": "Items.STAINED_GLASS_PANE.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GRAY_STAINED_GLASS_PANE", "new": "Items.STAINED_GLASS_PANE.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_GRAY_STAINED_GLASS_PANE", "new": "Items.STAINED_GLASS_PANE.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "CYAN_STAINED_GLASS_PANE", "new": "Items.STAINED_GLASS_PANE.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PURPLE_STAINED_GLASS_PANE", "new": "Items.STAINED_GLASS_PANE.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLUE_STAINED_GLASS_PANE", "new": "Items.STAINED_GLASS_PANE.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BROWN_STAINED_GLASS_PANE", "new": "Items.STAINED_GLASS_PANE.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GREEN_STAINED_GLASS_PANE", "new": "Items.STAINED_GLASS_PANE.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "RED_STAINED_GLASS_PANE", "new": "Items.STAINED_GLASS_PANE.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLACK_STAINED_GLASS_PANE", "new": "Items.STAINED_GLASS_PANE.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WHITE_SHULKER_BOX", "new": "Items.DYED_SHULKER_BOX.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "ORANGE_SHULKER_BOX", "new": "Items.DYED_SHULKER_BOX.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "MAGENTA_SHULKER_BOX", "new": "Items.DYED_SHULKER_BOX.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_BLUE_SHULKER_BOX", "new": "Items.DYED_SHULKER_BOX.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "YELLOW_SHULKER_BOX", "new": "Items.DYED_SHULKER_BOX.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIME_SHULKER_BOX", "new": "Items.DYED_SHULKER_BOX.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PINK_SHULKER_BOX", "new": "Items.DYED_SHULKER_BOX.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GRAY_SHULKER_BOX", "new": "Items.DYED_SHULKER_BOX.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_GRAY_SHULKER_BOX", "new": "Items.DYED_SHULKER_BOX.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "CYAN_SHULKER_BOX", "new": "Items.DYED_SHULKER_BOX.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PURPLE_SHULKER_BOX", "new": "Items.DYED_SHULKER_BOX.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLUE_SHULKER_BOX", "new": "Items.DYED_SHULKER_BOX.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BROWN_SHULKER_BOX", "new": "Items.DYED_SHULKER_BOX.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GREEN_SHULKER_BOX", "new": "Items.DYED_SHULKER_BOX.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "RED_SHULKER_BOX", "new": "Items.DYED_SHULKER_BOX.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLACK_SHULKER_BOX", "new": "Items.DYED_SHULKER_BOX.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WHITE_GLAZED_TERRACOTTA", "new": "Items.GLAZED_TERRACOTTA.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "ORANGE_GLAZED_TERRACOTTA", "new": "Items.GLAZED_TERRACOTTA.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "MAGENTA_GLAZED_TERRACOTTA", "new": "Items.GLAZED_TERRACOTTA.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_BLUE_GLAZED_TERRACOTTA", "new": "Items.GLAZED_TERRACOTTA.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "YELLOW_GLAZED_TERRACOTTA", "new": "Items.GLAZED_TERRACOTTA.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIME_GLAZED_TERRACOTTA", "new": "Items.GLAZED_TERRACOTTA.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PINK_GLAZED_TERRACOTTA", "new": "Items.GLAZED_TERRACOTTA.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GRAY_GLAZED_TERRACOTTA", "new": "Items.GLAZED_TERRACOTTA.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_GRAY_GLAZED_TERRACOTTA", "new": "Items.GLAZED_TERRACOTTA.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "CYAN_GLAZED_TERRACOTTA", "new": "Items.GLAZED_TERRACOTTA.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PURPLE_GLAZED_TERRACOTTA", "new": "Items.GLAZED_TERRACOTTA.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLUE_GLAZED_TERRACOTTA", "new": "Items.GLAZED_TERRACOTTA.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BROWN_GLAZED_TERRACOTTA", "new": "Items.GLAZED_TERRACOTTA.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GREEN_GLAZED_TERRACOTTA", "new": "Items.GLAZED_TERRACOTTA.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "RED_GLAZED_TERRACOTTA", "new": "Items.GLAZED_TERRACOTTA.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLACK_GLAZED_TERRACOTTA", "new": "Items.GLAZED_TERRACOTTA.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WHITE_CONCRETE", "new": "Items.CONCRETE.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "ORANGE_CONCRETE", "new": "Items.CONCRETE.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "MAGENTA_CONCRETE", "new": "Items.CONCRETE.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_BLUE_CONCRETE", "new": "Items.CONCRETE.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "YELLOW_CONCRETE", "new": "Items.CONCRETE.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIME_CONCRETE", "new": "Items.CONCRETE.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PINK_CONCRETE", "new": "Items.CONCRETE.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GRAY_CONCRETE", "new": "Items.CONCRETE.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_GRAY_CONCRETE", "new": "Items.CONCRETE.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "CYAN_CONCRETE", "new": "Items.CONCRETE.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PURPLE_CONCRETE", "new": "Items.CONCRETE.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLUE_CONCRETE", "new": "Items.CONCRETE.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BROWN_CONCRETE", "new": "Items.CONCRETE.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GREEN_CONCRETE", "new": "Items.CONCRETE.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "RED_CONCRETE", "new": "Items.CONCRETE.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLACK_CONCRETE", "new": "Items.CONCRETE.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WHITE_CONCRETE_POWDER", "new": "Items.CONCRETE_POWDER.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "ORANGE_CONCRETE_POWDER", "new": "Items.CONCRETE_POWDER.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "MAGENTA_CONCRETE_POWDER", "new": "Items.CONCRETE_POWDER.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_BLUE_CONCRETE_POWDER", "new": "Items.CONCRETE_POWDER.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "YELLOW_CONCRETE_POWDER", "new": "Items.CONCRETE_POWDER.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIME_CONCRETE_POWDER", "new": "Items.CONCRETE_POWDER.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PINK_CONCRETE_POWDER", "new": "Items.CONCRETE_POWDER.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GRAY_CONCRETE_POWDER", "new": "Items.CONCRETE_POWDER.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_GRAY_CONCRETE_POWDER", "new": "Items.CONCRETE_POWDER.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "CYAN_CONCRETE_POWDER", "new": "Items.CONCRETE_POWDER.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PURPLE_CONCRETE_POWDER", "new": "Items.CONCRETE_POWDER.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLUE_CONCRETE_POWDER", "new": "Items.CONCRETE_POWDER.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BROWN_CONCRETE_POWDER", "new": "Items.CONCRETE_POWDER.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GREEN_CONCRETE_POWDER", "new": "Items.CONCRETE_POWDER.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "RED_CONCRETE_POWDER", "new": "Items.CONCRETE_POWDER.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLACK_CONCRETE_POWDER", "new": "Items.CONCRETE_POWDER.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHTNING_ROD", "new": "Items.LIGHTNING_ROD.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "EXPOSED_LIGHTNING_ROD", "new": "Items.LIGHTNING_ROD.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WEATHERED_LIGHTNING_ROD", "new": "Items.LIGHTNING_ROD.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "OXIDIZED_LIGHTNING_ROD", "new": "Items.LIGHTNING_ROD.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_LIGHTNING_ROD", "new": "Items.LIGHTNING_ROD.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_EXPOSED_LIGHTNING_ROD", "new": "Items.LIGHTNING_ROD.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_WEATHERED_LIGHTNING_ROD", "new": "Items.LIGHTNING_ROD.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_OXIDIZED_LIGHTNING_ROD", "new": "Items.LIGHTNING_ROD.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "COPPER_DOOR", "new": "Items.COPPER_DOOR.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "EXPOSED_COPPER_DOOR", "new": "Items.COPPER_DOOR.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WEATHERED_COPPER_DOOR", "new": "Items.COPPER_DOOR.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "OXIDIZED_COPPER_DOOR", "new": "Items.COPPER_DOOR.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_COPPER_DOOR", "new": "Items.COPPER_DOOR.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_EXPOSED_COPPER_DOOR", "new": "Items.COPPER_DOOR.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_WEATHERED_COPPER_DOOR", "new": "Items.COPPER_DOOR.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_OXIDIZED_COPPER_DOOR", "new": "Items.COPPER_DOOR.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "COPPER_TRAPDOOR", "new": "Items.COPPER_TRAPDOOR.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "EXPOSED_COPPER_TRAPDOOR", "new": "Items.COPPER_TRAPDOOR.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WEATHERED_COPPER_TRAPDOOR", "new": "Items.COPPER_TRAPDOOR.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "OXIDIZED_COPPER_TRAPDOOR", "new": "Items.COPPER_TRAPDOOR.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_COPPER_TRAPDOOR", "new": "Items.COPPER_TRAPDOOR.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_EXPOSED_COPPER_TRAPDOOR", "new": "Items.COPPER_TRAPDOOR.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_WEATHERED_COPPER_TRAPDOOR", "new": "Items.COPPER_TRAPDOOR.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_OXIDIZED_COPPER_TRAPDOOR", "new": "Items.COPPER_TRAPDOOR.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WHITE_HARNESS", "new": "Items.HARNESS.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "ORANGE_HARNESS", "new": "Items.HARNESS.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "MAGENTA_HARNESS", "new": "Items.HARNESS.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_BLUE_HARNESS", "new": "Items.HARNESS.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "YELLOW_HARNESS", "new": "Items.HARNESS.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIME_HARNESS", "new": "Items.HARNESS.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PINK_HARNESS", "new": "Items.HARNESS.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GRAY_HARNESS", "new": "Items.HARNESS.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_GRAY_HARNESS", "new": "Items.HARNESS.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "CYAN_HARNESS", "new": "Items.HARNESS.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PURPLE_HARNESS", "new": "Items.HARNESS.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLUE_HARNESS", "new": "Items.HARNESS.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BROWN_HARNESS", "new": "Items.HARNESS.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GREEN_HARNESS", "new": "Items.HARNESS.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "RED_HARNESS", "new": "Items.HARNESS.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLACK_HARNESS", "new": "Items.HARNESS.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WHITE_BUNDLE", "new": "Items.DYED_BUNDLE.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "ORANGE_BUNDLE", "new": "Items.DYED_BUNDLE.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "MAGENTA_BUNDLE", "new": "Items.DYED_BUNDLE.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_BLUE_BUNDLE", "new": "Items.DYED_BUNDLE.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "YELLOW_BUNDLE", "new": "Items.DYED_BUNDLE.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIME_BUNDLE", "new": "Items.DYED_BUNDLE.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PINK_BUNDLE", "new": "Items.DYED_BUNDLE.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GRAY_BUNDLE", "new": "Items.DYED_BUNDLE.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_GRAY_BUNDLE", "new": "Items.DYED_BUNDLE.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "CYAN_BUNDLE", "new": "Items.DYED_BUNDLE.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PURPLE_BUNDLE", "new": "Items.DYED_BUNDLE.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLUE_BUNDLE", "new": "Items.DYED_BUNDLE.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BROWN_BUNDLE", "new": "Items.DYED_BUNDLE.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GREEN_BUNDLE", "new": "Items.DYED_BUNDLE.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "RED_BUNDLE", "new": "Items.DYED_BUNDLE.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLACK_BUNDLE", "new": "Items.DYED_BUNDLE.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WHITE_DYE", "new": "Items.DYE.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "ORANGE_DYE", "new": "Items.DYE.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "MAGENTA_DYE", "new": "Items.DYE.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_BLUE_DYE", "new": "Items.DYE.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "YELLOW_DYE", "new": "Items.DYE.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIME_DYE", "new": "Items.DYE.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PINK_DYE", "new": "Items.DYE.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GRAY_DYE", "new": "Items.DYE.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_GRAY_DYE", "new": "Items.DYE.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "CYAN_DYE", "new": "Items.DYE.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PURPLE_DYE", "new": "Items.DYE.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLUE_DYE", "new": "Items.DYE.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BROWN_DYE", "new": "Items.DYE.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GREEN_DYE", "new": "Items.DYE.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "RED_DYE", "new": "Items.DYE.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLACK_DYE", "new": "Items.DYE.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WHITE_BED", "new": "Items.BED.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "ORANGE_BED", "new": "Items.BED.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "MAGENTA_BED", "new": "Items.BED.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_BLUE_BED", "new": "Items.BED.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "YELLOW_BED", "new": "Items.BED.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIME_BED", "new": "Items.BED.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PINK_BED", "new": "Items.BED.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GRAY_BED", "new": "Items.BED.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_GRAY_BED", "new": "Items.BED.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "CYAN_BED", "new": "Items.BED.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PURPLE_BED", "new": "Items.BED.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLUE_BED", "new": "Items.BED.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BROWN_BED", "new": "Items.BED.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GREEN_BED", "new": "Items.BED.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "RED_BED", "new": "Items.BED.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLACK_BED", "new": "Items.BED.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WHITE_BANNER", "new": "Items.BANNER.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "ORANGE_BANNER", "new": "Items.BANNER.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "MAGENTA_BANNER", "new": "Items.BANNER.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_BLUE_BANNER", "new": "Items.BANNER.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "YELLOW_BANNER", "new": "Items.BANNER.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIME_BANNER", "new": "Items.BANNER.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PINK_BANNER", "new": "Items.BANNER.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GRAY_BANNER", "new": "Items.BANNER.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_GRAY_BANNER", "new": "Items.BANNER.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "CYAN_BANNER", "new": "Items.BANNER.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PURPLE_BANNER", "new": "Items.BANNER.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLUE_BANNER", "new": "Items.BANNER.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BROWN_BANNER", "new": "Items.BANNER.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GREEN_BANNER", "new": "Items.BANNER.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "RED_BANNER", "new": "Items.BANNER.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLACK_BANNER", "new": "Items.BANNER.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "COPPER_LANTERN", "new": "Items.COPPER_LANTERN.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WHITE_CANDLE", "new": "Items.DYED_CANDLE.white()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "ORANGE_CANDLE", "new": "Items.DYED_CANDLE.orange()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "MAGENTA_CANDLE", "new": "Items.DYED_CANDLE.magenta()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_BLUE_CANDLE", "new": "Items.DYED_CANDLE.lightBlue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "YELLOW_CANDLE", "new": "Items.DYED_CANDLE.yellow()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIME_CANDLE", "new": "Items.DYED_CANDLE.lime()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PINK_CANDLE", "new": "Items.DYED_CANDLE.pink()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GRAY_CANDLE", "new": "Items.DYED_CANDLE.gray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "LIGHT_GRAY_CANDLE", "new": "Items.DYED_CANDLE.lightGray()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "CYAN_CANDLE", "new": "Items.DYED_CANDLE.cyan()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "PURPLE_CANDLE", "new": "Items.DYED_CANDLE.purple()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLUE_CANDLE", "new": "Items.DYED_CANDLE.blue()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BROWN_CANDLE", "new": "Items.DYED_CANDLE.brown()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "GREEN_CANDLE", "new": "Items.DYED_CANDLE.green()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "RED_CANDLE", "new": "Items.DYED_CANDLE.red()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "BLACK_CANDLE", "new": "Items.DYED_CANDLE.black()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "COPPER_GRATE", "new": "Items.COPPER_GRATE.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "EXPOSED_COPPER_GRATE", "new": "Items.COPPER_GRATE.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WEATHERED_COPPER_GRATE", "new": "Items.COPPER_GRATE.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "OXIDIZED_COPPER_GRATE", "new": "Items.COPPER_GRATE.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_COPPER_GRATE", "new": "Items.COPPER_GRATE.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_EXPOSED_COPPER_GRATE", "new": "Items.COPPER_GRATE.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_WEATHERED_COPPER_GRATE", "new": "Items.COPPER_GRATE.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_OXIDIZED_COPPER_GRATE", "new": "Items.COPPER_GRATE.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "COPPER_BULB", "new": "Items.COPPER_BULB.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "EXPOSED_COPPER_BULB", "new": "Items.COPPER_BULB.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WEATHERED_COPPER_BULB", "new": "Items.COPPER_BULB.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "OXIDIZED_COPPER_BULB", "new": "Items.COPPER_BULB.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_COPPER_BULB", "new": "Items.COPPER_BULB.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_EXPOSED_COPPER_BULB", "new": "Items.COPPER_BULB.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_WEATHERED_COPPER_BULB", "new": "Items.COPPER_BULB.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_OXIDIZED_COPPER_BULB", "new": "Items.COPPER_BULB.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "COPPER_CHEST", "new": "Items.COPPER_CHEST.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "EXPOSED_COPPER_CHEST", "new": "Items.COPPER_CHEST.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WEATHERED_COPPER_CHEST", "new": "Items.COPPER_CHEST.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "OXIDIZED_COPPER_CHEST", "new": "Items.COPPER_CHEST.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_COPPER_CHEST", "new": "Items.COPPER_CHEST.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_EXPOSED_COPPER_CHEST", "new": "Items.COPPER_CHEST.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_WEATHERED_COPPER_CHEST", "new": "Items.COPPER_CHEST.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_OXIDIZED_COPPER_CHEST", "new": "Items.COPPER_CHEST.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "COPPER_GOLEM_STATUE", "new": "Items.COPPER_GOLEM_STATUE.weathering().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "EXPOSED_COPPER_GOLEM_STATUE", "new": "Items.COPPER_GOLEM_STATUE.weathering().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WEATHERED_COPPER_GOLEM_STATUE", "new": "Items.COPPER_GOLEM_STATUE.weathering().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "OXIDIZED_COPPER_GOLEM_STATUE", "new": "Items.COPPER_GOLEM_STATUE.weathering().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_COPPER_GOLEM_STATUE", "new": "Items.COPPER_GOLEM_STATUE.waxed().unaffected()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_EXPOSED_COPPER_GOLEM_STATUE", "new": "Items.COPPER_GOLEM_STATUE.waxed().exposed()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_WEATHERED_COPPER_GOLEM_STATUE", "new": "Items.COPPER_GOLEM_STATUE.waxed().weathered()", "confidence": "exact"}
+{"class": "net/minecraft/world/item/Items", "old": "WAXED_OXIDIZED_COPPER_GOLEM_STATUE", "new": "Items.COPPER_GOLEM_STATUE.waxed().oxidized()", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "WOOD", "new": "BlockSoundSets.WOOD", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "GRAVEL", "new": "BlockSoundSets.GRAVEL", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "GRASS", "new": "BlockSoundSets.GRASS", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "LILY_PAD", "new": "BlockSoundSets.LILY_PAD", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "STONE", "new": "BlockSoundSets.STONE", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "METAL", "new": "BlockSoundSets.METAL", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "GLASS", "new": "BlockSoundSets.GLASS", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "WOOL", "new": "BlockSoundSets.WOOL", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "SAND", "new": "BlockSoundSets.SAND", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "SNOW", "new": "BlockSoundSets.SNOW", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "POWDER_SNOW", "new": "BlockSoundSets.POWDER_SNOW", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "LADDER", "new": "BlockSoundSets.LADDER", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "ANVIL", "new": "BlockSoundSets.ANVIL", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "SLIME_BLOCK", "new": "BlockSoundSets.SLIME_BLOCK", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "HONEY_BLOCK", "new": "BlockSoundSets.HONEY_BLOCK", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "WET_GRASS", "new": "BlockSoundSets.WET_GRASS", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "CORAL_BLOCK", "new": "BlockSoundSets.CORAL_BLOCK", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "BAMBOO", "new": "BlockSoundSets.BAMBOO", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "BAMBOO_SAPLING", "new": "BlockSoundSets.BAMBOO_SAPLING", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "SCAFFOLDING", "new": "BlockSoundSets.SCAFFOLDING", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "SWEET_BERRY_BUSH", "new": "BlockSoundSets.SWEET_BERRY_BUSH", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "CROP", "new": "BlockSoundSets.CROP", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "HARD_CROP", "new": "BlockSoundSets.HARD_CROP", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "VINE", "new": "BlockSoundSets.VINE", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "NETHER_WART", "new": "BlockSoundSets.NETHER_WART", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "LANTERN", "new": "BlockSoundSets.LANTERN", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "STEM", "new": "BlockSoundSets.STEM", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "NYLIUM", "new": "BlockSoundSets.NYLIUM", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "FUNGUS", "new": "BlockSoundSets.FUNGUS", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "ROOTS", "new": "BlockSoundSets.ROOTS", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "SHROOMLIGHT", "new": "BlockSoundSets.SHROOMLIGHT", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "WEEPING_VINES", "new": "BlockSoundSets.WEEPING_VINES", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "SOUL_SAND", "new": "BlockSoundSets.SOUL_SAND", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "SOUL_SOIL", "new": "BlockSoundSets.SOUL_SOIL", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "BASALT", "new": "BlockSoundSets.BASALT", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "WART_BLOCK", "new": "BlockSoundSets.WART_BLOCK", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "NETHERRACK", "new": "BlockSoundSets.NETHERRACK", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "NETHER_BRICKS", "new": "BlockSoundSets.NETHER_BRICKS", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "NETHER_SPROUTS", "new": "BlockSoundSets.NETHER_SPROUTS", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "NETHER_ORE", "new": "BlockSoundSets.NETHER_ORE", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "BONE_BLOCK", "new": "BlockSoundSets.BONE_BLOCK", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "NETHERITE_BLOCK", "new": "BlockSoundSets.NETHERITE_BLOCK", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "ANCIENT_DEBRIS", "new": "BlockSoundSets.ANCIENT_DEBRIS", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "LODESTONE", "new": "BlockSoundSets.LODESTONE", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "CHAIN", "new": "BlockSoundSets.CHAIN", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "NETHER_GOLD_ORE", "new": "BlockSoundSets.NETHER_GOLD_ORE", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "GILDED_BLACKSTONE", "new": "BlockSoundSets.GILDED_BLACKSTONE", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "CANDLE", "new": "BlockSoundSets.CANDLE", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "AMETHYST_CLUSTER", "new": "BlockSoundSets.AMETHYST_CLUSTER", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "SMALL_AMETHYST_BUD", "new": "BlockSoundSets.SMALL_AMETHYST_BUD", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "MEDIUM_AMETHYST_BUD", "new": "BlockSoundSets.MEDIUM_AMETHYST_BUD", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "LARGE_AMETHYST_BUD", "new": "BlockSoundSets.LARGE_AMETHYST_BUD", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "TUFF", "new": "BlockSoundSets.TUFF", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "TUFF_BRICKS", "new": "BlockSoundSets.TUFF_BRICKS", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "POLISHED_TUFF", "new": "BlockSoundSets.POLISHED_TUFF", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "CALCITE", "new": "BlockSoundSets.CALCITE", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "DRIPSTONE_BLOCK", "new": "BlockSoundSets.DRIPSTONE_BLOCK", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "POINTED_DRIPSTONE", "new": "BlockSoundSets.POINTED_DRIPSTONE", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "COPPER", "new": "BlockSoundSets.COPPER", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "COPPER_BULB", "new": "BlockSoundSets.COPPER_BULB", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "COPPER_GRATE", "new": "BlockSoundSets.COPPER_GRATE", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "COPPER_GOLEM_STATUE", "new": "BlockSoundSets.COPPER_GOLEM_STATUE", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "CAVE_VINES", "new": "BlockSoundSets.CAVE_VINES", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "SPORE_BLOSSOM", "new": "BlockSoundSets.SPORE_BLOSSOM", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "CACTUS_FLOWER", "new": "BlockSoundSets.CACTUS_FLOWER", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "AZALEA", "new": "BlockSoundSets.AZALEA", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "FLOWERING_AZALEA", "new": "BlockSoundSets.FLOWERING_AZALEA", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "MOSS_CARPET", "new": "BlockSoundSets.MOSS_CARPET", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "PINK_PETALS", "new": "BlockSoundSets.PINK_PETALS", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "LEAF_LITTER", "new": "BlockSoundSets.LEAF_LITTER", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "MOSS", "new": "BlockSoundSets.MOSS", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "BIG_DRIPLEAF", "new": "BlockSoundSets.BIG_DRIPLEAF", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "SMALL_DRIPLEAF", "new": "BlockSoundSets.SMALL_DRIPLEAF", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "ROOTED_DIRT", "new": "BlockSoundSets.ROOTED_DIRT", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "HANGING_ROOTS", "new": "BlockSoundSets.HANGING_ROOTS", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "AZALEA_LEAVES", "new": "BlockSoundSets.AZALEA_LEAVES", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "SCULK_SENSOR", "new": "BlockSoundSets.SCULK_SENSOR", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "SCULK_CATALYST", "new": "BlockSoundSets.SCULK_CATALYST", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "SCULK", "new": "BlockSoundSets.SCULK", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "SCULK_VEIN", "new": "BlockSoundSets.SCULK_VEIN", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "SCULK_SHRIEKER", "new": "BlockSoundSets.SCULK_SHRIEKER", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "GLOW_LICHEN", "new": "BlockSoundSets.GLOW_LICHEN", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "DEEPSLATE", "new": "BlockSoundSets.DEEPSLATE", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "DEEPSLATE_BRICKS", "new": "BlockSoundSets.DEEPSLATE_BRICKS", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "DEEPSLATE_TILES", "new": "BlockSoundSets.DEEPSLATE_TILES", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "POLISHED_DEEPSLATE", "new": "BlockSoundSets.POLISHED_DEEPSLATE", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "FROGLIGHT", "new": "BlockSoundSets.FROGLIGHT", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "FROGSPAWN", "new": "BlockSoundSets.FROGSPAWN", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "MANGROVE_ROOTS", "new": "BlockSoundSets.MANGROVE_ROOTS", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "MUDDY_MANGROVE_ROOTS", "new": "BlockSoundSets.MUDDY_MANGROVE_ROOTS", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "MUD", "new": "BlockSoundSets.MUD", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "MUD_BRICKS", "new": "BlockSoundSets.MUD_BRICKS", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "PACKED_MUD", "new": "BlockSoundSets.PACKED_MUD", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "HANGING_SIGN", "new": "BlockSoundSets.HANGING_SIGN", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "NETHER_WOOD_HANGING_SIGN", "new": "BlockSoundSets.NETHER_WOOD_HANGING_SIGN", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "BAMBOO_WOOD_HANGING_SIGN", "new": "BlockSoundSets.BAMBOO_WOOD_HANGING_SIGN", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "BAMBOO_WOOD", "new": "BlockSoundSets.BAMBOO_WOOD", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "NETHER_WOOD", "new": "BlockSoundSets.NETHER_WOOD", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "CHERRY_WOOD", "new": "BlockSoundSets.CHERRY_WOOD", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "CHERRY_SAPLING", "new": "BlockSoundSets.CHERRY_SAPLING", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "CHERRY_LEAVES", "new": "BlockSoundSets.CHERRY_LEAVES", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "CHERRY_WOOD_HANGING_SIGN", "new": "BlockSoundSets.CHERRY_WOOD_HANGING_SIGN", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "CHISELED_BOOKSHELF", "new": "BlockSoundSets.CHISELED_BOOKSHELF", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "SHELF", "new": "BlockSoundSets.SHELF", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "SUSPICIOUS_SAND", "new": "BlockSoundSets.SUSPICIOUS_SAND", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "SUSPICIOUS_GRAVEL", "new": "BlockSoundSets.SUSPICIOUS_GRAVEL", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "DECORATED_POT", "new": "BlockSoundSets.DECORATED_POT", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "DECORATED_POT_CRACKED", "new": "BlockSoundSets.DECORATED_POT_CRACKED", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "TRIAL_SPAWNER", "new": "BlockSoundSets.TRIAL_SPAWNER", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "SPONGE", "new": "BlockSoundSets.SPONGE", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "WET_SPONGE", "new": "BlockSoundSets.WET_SPONGE", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "VAULT", "new": "BlockSoundSets.VAULT", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "CREAKING_HEART", "new": "BlockSoundSets.CREAKING_HEART", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "HEAVY_CORE", "new": "BlockSoundSets.HEAVY_CORE", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "COBWEB", "new": "BlockSoundSets.COBWEB", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "SPAWNER", "new": "BlockSoundSets.SPAWNER", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "RESIN", "new": "BlockSoundSets.RESIN", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "RESIN_BRICKS", "new": "BlockSoundSets.RESIN_BRICKS", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "IRON", "new": "BlockSoundSets.IRON", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/minecraft/world/level/block/SoundType", "old": "DRIED_GHAST", "new": "BlockSoundSets.DRIED_GHAST", "import": "net/minecraft/world/level/block/sounds/BlockSoundSets", "after": ".sound(", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "BARRELS", "new": "Tags.BlockItems.BARRELS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "BARRELS_WOODEN", "new": "Tags.BlockItems.BARRELS_WOODEN.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "BARS", "new": "Tags.BlockItems.BARS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "BARS_COPPER", "new": "Tags.BlockItems.BARS_COPPER.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "BARS_IRON", "new": "Tags.BlockItems.BARS_IRON.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "BOOKSHELVES", "new": "Tags.BlockItems.BOOKSHELVES.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "BUDDING_BLOCKS", "new": "Tags.BlockItems.BUDDING_BLOCKS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "BUDS", "new": "Tags.BlockItems.BUDS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "CHAINS", "new": "Tags.BlockItems.CHAINS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "CHESTS", "new": "Tags.BlockItems.CHESTS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "CHESTS_ENDER", "new": "Tags.BlockItems.CHESTS_ENDER.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "CHESTS_TRAPPED", "new": "Tags.BlockItems.CHESTS_TRAPPED.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "CHESTS_WOODEN", "new": "Tags.BlockItems.CHESTS_WOODEN.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "CLUSTERS", "new": "Tags.BlockItems.CLUSTERS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "COBBLESTONES", "new": "Tags.BlockItems.COBBLESTONES.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "COBBLESTONES_NORMAL", "new": "Tags.BlockItems.COBBLESTONES_NORMAL.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "COBBLESTONES_INFESTED", "new": "Tags.BlockItems.COBBLESTONES_INFESTED.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "COBBLESTONES_MOSSY", "new": "Tags.BlockItems.COBBLESTONES_MOSSY.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "COBBLESTONES_DEEPSLATE", "new": "Tags.BlockItems.COBBLESTONES_DEEPSLATE.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "CONCRETES", "new": "Tags.BlockItems.CONCRETES.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "DYED", "new": "Tags.BlockItems.DYED.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "DYED_BLACK", "new": "Tags.BlockItems.DYED_BLACK.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "DYED_BLUE", "new": "Tags.BlockItems.DYED_BLUE.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "DYED_BROWN", "new": "Tags.BlockItems.DYED_BROWN.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "DYED_CYAN", "new": "Tags.BlockItems.DYED_CYAN.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "DYED_GRAY", "new": "Tags.BlockItems.DYED_GRAY.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "DYED_GREEN", "new": "Tags.BlockItems.DYED_GREEN.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "DYED_LIGHT_BLUE", "new": "Tags.BlockItems.DYED_LIGHT_BLUE.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "DYED_LIGHT_GRAY", "new": "Tags.BlockItems.DYED_LIGHT_GRAY.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "DYED_LIME", "new": "Tags.BlockItems.DYED_LIME.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "DYED_MAGENTA", "new": "Tags.BlockItems.DYED_MAGENTA.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "DYED_ORANGE", "new": "Tags.BlockItems.DYED_ORANGE.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "DYED_PINK", "new": "Tags.BlockItems.DYED_PINK.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "DYED_PURPLE", "new": "Tags.BlockItems.DYED_PURPLE.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "DYED_RED", "new": "Tags.BlockItems.DYED_RED.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "DYED_WHITE", "new": "Tags.BlockItems.DYED_WHITE.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "DYED_YELLOW", "new": "Tags.BlockItems.DYED_YELLOW.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "END_STONES", "new": "Tags.BlockItems.END_STONES.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "FENCE_GATES", "new": "Tags.BlockItems.FENCE_GATES.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "FENCE_GATES_WOODEN", "new": "Tags.BlockItems.FENCE_GATES_WOODEN.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "FENCES", "new": "Tags.BlockItems.FENCES.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "FENCES_NETHER_BRICK", "new": "Tags.BlockItems.FENCES_NETHER_BRICK.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "FENCES_WOODEN", "new": "Tags.BlockItems.FENCES_WOODEN.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "FLOWERS_SMALL", "new": "Tags.BlockItems.FLOWERS_SMALL.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "FLOWERS_TALL", "new": "Tags.BlockItems.FLOWERS_TALL.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "FLOWERS", "new": "Tags.BlockItems.FLOWERS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "FROGLIGHTS", "new": "Tags.BlockItems.FROGLIGHTS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "GLASS_BLOCKS", "new": "Tags.BlockItems.GLASS_BLOCKS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "GLASS_BLOCKS_COLORLESS", "new": "Tags.BlockItems.GLASS_BLOCKS_COLORLESS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "GLASS_BLOCKS_CHEAP", "new": "Tags.BlockItems.GLASS_BLOCKS_CHEAP.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "GLASS_BLOCKS_TINTED", "new": "Tags.BlockItems.GLASS_BLOCKS_TINTED.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "GLASS_PANES", "new": "Tags.BlockItems.GLASS_PANES.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "GLASS_PANES_COLORLESS", "new": "Tags.BlockItems.GLASS_PANES_COLORLESS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "GLAZED_TERRACOTTAS", "new": "Tags.BlockItems.GLAZED_TERRACOTTAS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "GRAVELS", "new": "Tags.BlockItems.GRAVELS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "NETHERRACKS", "new": "Tags.BlockItems.NETHERRACKS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "OBSIDIANS", "new": "Tags.BlockItems.OBSIDIANS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "OBSIDIANS_NORMAL", "new": "Tags.BlockItems.OBSIDIANS_NORMAL.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "OBSIDIANS_CRYING", "new": "Tags.BlockItems.OBSIDIANS_CRYING.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "ORE_BEARING_GROUND_DEEPSLATE", "new": "Tags.BlockItems.ORE_BEARING_GROUND_DEEPSLATE.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "ORE_BEARING_GROUND_NETHERRACK", "new": "Tags.BlockItems.ORE_BEARING_GROUND_NETHERRACK.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "ORE_BEARING_GROUND_STONE", "new": "Tags.BlockItems.ORE_BEARING_GROUND_STONE.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "ORE_RATES_DENSE", "new": "Tags.BlockItems.ORE_RATES_DENSE.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "ORE_RATES_SINGULAR", "new": "Tags.BlockItems.ORE_RATES_SINGULAR.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "ORE_RATES_SPARSE", "new": "Tags.BlockItems.ORE_RATES_SPARSE.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "ORES", "new": "Tags.BlockItems.ORES.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "ORES_COAL", "new": "Tags.BlockItems.ORES_COAL.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "ORES_COPPER", "new": "Tags.BlockItems.ORES_COPPER.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "ORES_DIAMOND", "new": "Tags.BlockItems.ORES_DIAMOND.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "ORES_EMERALD", "new": "Tags.BlockItems.ORES_EMERALD.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "ORES_GOLD", "new": "Tags.BlockItems.ORES_GOLD.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "ORES_IRON", "new": "Tags.BlockItems.ORES_IRON.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "ORES_LAPIS", "new": "Tags.BlockItems.ORES_LAPIS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "ORES_NETHERITE_SCRAP", "new": "Tags.BlockItems.ORES_NETHERITE_SCRAP.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "ORES_QUARTZ", "new": "Tags.BlockItems.ORES_QUARTZ.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "ORES_REDSTONE", "new": "Tags.BlockItems.ORES_REDSTONE.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "ORES_IN_GROUND_DEEPSLATE", "new": "Tags.BlockItems.ORES_IN_GROUND_DEEPSLATE.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "ORES_IN_GROUND_NETHERRACK", "new": "Tags.BlockItems.ORES_IN_GROUND_NETHERRACK.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "ORES_IN_GROUND_STONE", "new": "Tags.BlockItems.ORES_IN_GROUND_STONE.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "PUMPKINS", "new": "Tags.BlockItems.PUMPKINS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "PUMPKINS_NORMAL", "new": "Tags.BlockItems.PUMPKINS_NORMAL.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "PUMPKINS_CARVED", "new": "Tags.BlockItems.PUMPKINS_CARVED.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "PUMPKINS_JACK_O_LANTERNS", "new": "Tags.BlockItems.PUMPKINS_JACK_O_LANTERNS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "PLAYER_WORKSTATIONS_CRAFTING_TABLES", "new": "Tags.BlockItems.PLAYER_WORKSTATIONS_CRAFTING_TABLES.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "PLAYER_WORKSTATIONS_FURNACES", "new": "Tags.BlockItems.PLAYER_WORKSTATIONS_FURNACES.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "ROPES", "new": "Tags.BlockItems.ROPES.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "SANDS", "new": "Tags.BlockItems.SANDS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "SANDS_COLORLESS", "new": "Tags.BlockItems.SANDS_COLORLESS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "SANDS_RED", "new": "Tags.BlockItems.SANDS_RED.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "SANDSTONE_BLOCKS", "new": "Tags.BlockItems.SANDSTONE_BLOCKS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "SANDSTONE_SLABS", "new": "Tags.BlockItems.SANDSTONE_SLABS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "SANDSTONE_STAIRS", "new": "Tags.BlockItems.SANDSTONE_STAIRS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "SANDSTONE_RED_BLOCKS", "new": "Tags.BlockItems.SANDSTONE_RED_BLOCKS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "SANDSTONE_RED_SLABS", "new": "Tags.BlockItems.SANDSTONE_RED_SLABS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "SANDSTONE_RED_STAIRS", "new": "Tags.BlockItems.SANDSTONE_RED_STAIRS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "SANDSTONE_UNCOLORED_BLOCKS", "new": "Tags.BlockItems.SANDSTONE_UNCOLORED_BLOCKS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "SANDSTONE_UNCOLORED_SLABS", "new": "Tags.BlockItems.SANDSTONE_UNCOLORED_SLABS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "SANDSTONE_UNCOLORED_STAIRS", "new": "Tags.BlockItems.SANDSTONE_UNCOLORED_STAIRS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "STONES", "new": "Tags.BlockItems.STONES.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "STORAGE_BLOCKS", "new": "Tags.BlockItems.STORAGE_BLOCKS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "STORAGE_BLOCKS_BONE_MEAL", "new": "Tags.BlockItems.STORAGE_BLOCKS_BONE_MEAL.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "STORAGE_BLOCKS_COAL", "new": "Tags.BlockItems.STORAGE_BLOCKS_COAL.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "STORAGE_BLOCKS_COPPER", "new": "Tags.BlockItems.STORAGE_BLOCKS_COPPER.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "STORAGE_BLOCKS_DIAMOND", "new": "Tags.BlockItems.STORAGE_BLOCKS_DIAMOND.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "STORAGE_BLOCKS_DRIED_KELP", "new": "Tags.BlockItems.STORAGE_BLOCKS_DRIED_KELP.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "STORAGE_BLOCKS_EMERALD", "new": "Tags.BlockItems.STORAGE_BLOCKS_EMERALD.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "STORAGE_BLOCKS_GOLD", "new": "Tags.BlockItems.STORAGE_BLOCKS_GOLD.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "STORAGE_BLOCKS_IRON", "new": "Tags.BlockItems.STORAGE_BLOCKS_IRON.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "STORAGE_BLOCKS_LAPIS", "new": "Tags.BlockItems.STORAGE_BLOCKS_LAPIS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "STORAGE_BLOCKS_NETHERITE", "new": "Tags.BlockItems.STORAGE_BLOCKS_NETHERITE.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "STORAGE_BLOCKS_RAW_COPPER", "new": "Tags.BlockItems.STORAGE_BLOCKS_RAW_COPPER.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "STORAGE_BLOCKS_RAW_GOLD", "new": "Tags.BlockItems.STORAGE_BLOCKS_RAW_GOLD.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "STORAGE_BLOCKS_RAW_IRON", "new": "Tags.BlockItems.STORAGE_BLOCKS_RAW_IRON.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "STORAGE_BLOCKS_REDSTONE", "new": "Tags.BlockItems.STORAGE_BLOCKS_REDSTONE.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "STORAGE_BLOCKS_RESIN", "new": "Tags.BlockItems.STORAGE_BLOCKS_RESIN.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "STORAGE_BLOCKS_SLIME", "new": "Tags.BlockItems.STORAGE_BLOCKS_SLIME.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "STORAGE_BLOCKS_WHEAT", "new": "Tags.BlockItems.STORAGE_BLOCKS_WHEAT.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "OVERWORLD_NATURAL_LOGS", "new": "Tags.BlockItems.OVERWORLD_NATURAL_LOGS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "NETHER_NATURAL_LOGS", "new": "Tags.BlockItems.NETHER_NATURAL_LOGS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "NATURAL_LOGS", "new": "Tags.BlockItems.NATURAL_LOGS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "NATURAL_WOODS", "new": "Tags.BlockItems.NATURAL_WOODS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "STRIPPED_LOGS", "new": "Tags.BlockItems.STRIPPED_LOGS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Blocks", "old": "STRIPPED_WOODS", "new": "Tags.BlockItems.STRIPPED_WOODS.block()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "BARRELS", "new": "Tags.BlockItems.BARRELS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "BARRELS_WOODEN", "new": "Tags.BlockItems.BARRELS_WOODEN.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "BARS", "new": "Tags.BlockItems.BARS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "BARS_COPPER", "new": "Tags.BlockItems.BARS_COPPER.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "BARS_IRON", "new": "Tags.BlockItems.BARS_IRON.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "BOOKSHELVES", "new": "Tags.BlockItems.BOOKSHELVES.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "BUDDING_BLOCKS", "new": "Tags.BlockItems.BUDDING_BLOCKS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "BUDS", "new": "Tags.BlockItems.BUDS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "CHAINS", "new": "Tags.BlockItems.CHAINS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "CHESTS", "new": "Tags.BlockItems.CHESTS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "CHESTS_ENDER", "new": "Tags.BlockItems.CHESTS_ENDER.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "CHESTS_TRAPPED", "new": "Tags.BlockItems.CHESTS_TRAPPED.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "CHESTS_WOODEN", "new": "Tags.BlockItems.CHESTS_WOODEN.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "COBBLESTONES", "new": "Tags.BlockItems.COBBLESTONES.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "COBBLESTONES_NORMAL", "new": "Tags.BlockItems.COBBLESTONES_NORMAL.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "COBBLESTONES_INFESTED", "new": "Tags.BlockItems.COBBLESTONES_INFESTED.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "COBBLESTONES_MOSSY", "new": "Tags.BlockItems.COBBLESTONES_MOSSY.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "COBBLESTONES_DEEPSLATE", "new": "Tags.BlockItems.COBBLESTONES_DEEPSLATE.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "CONCRETES", "new": "Tags.BlockItems.CONCRETES.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "CLUSTERS", "new": "Tags.BlockItems.CLUSTERS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "DYED", "new": "Tags.BlockItems.DYED.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "DYED_BLACK", "new": "Tags.BlockItems.DYED_BLACK.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "DYED_BLUE", "new": "Tags.BlockItems.DYED_BLUE.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "DYED_BROWN", "new": "Tags.BlockItems.DYED_BROWN.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "DYED_CYAN", "new": "Tags.BlockItems.DYED_CYAN.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "DYED_GRAY", "new": "Tags.BlockItems.DYED_GRAY.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "DYED_GREEN", "new": "Tags.BlockItems.DYED_GREEN.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "DYED_LIGHT_BLUE", "new": "Tags.BlockItems.DYED_LIGHT_BLUE.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "DYED_LIGHT_GRAY", "new": "Tags.BlockItems.DYED_LIGHT_GRAY.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "DYED_LIME", "new": "Tags.BlockItems.DYED_LIME.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "DYED_MAGENTA", "new": "Tags.BlockItems.DYED_MAGENTA.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "DYED_ORANGE", "new": "Tags.BlockItems.DYED_ORANGE.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "DYED_PINK", "new": "Tags.BlockItems.DYED_PINK.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "DYED_PURPLE", "new": "Tags.BlockItems.DYED_PURPLE.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "DYED_RED", "new": "Tags.BlockItems.DYED_RED.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "DYED_WHITE", "new": "Tags.BlockItems.DYED_WHITE.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "DYED_YELLOW", "new": "Tags.BlockItems.DYED_YELLOW.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "END_STONES", "new": "Tags.BlockItems.END_STONES.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "FENCE_GATES", "new": "Tags.BlockItems.FENCE_GATES.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "FENCE_GATES_WOODEN", "new": "Tags.BlockItems.FENCE_GATES_WOODEN.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "FENCES", "new": "Tags.BlockItems.FENCES.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "FENCES_NETHER_BRICK", "new": "Tags.BlockItems.FENCES_NETHER_BRICK.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "FENCES_WOODEN", "new": "Tags.BlockItems.FENCES_WOODEN.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "FLOWERS_SMALL", "new": "Tags.BlockItems.FLOWERS_SMALL.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "FLOWERS_TALL", "new": "Tags.BlockItems.FLOWERS_TALL.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "FLOWERS", "new": "Tags.BlockItems.FLOWERS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "FROGLIGHTS", "new": "Tags.BlockItems.FROGLIGHTS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "GLASS_BLOCKS", "new": "Tags.BlockItems.GLASS_BLOCKS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "GLASS_BLOCKS_COLORLESS", "new": "Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "GLASS_BLOCKS_CHEAP", "new": "Tags.BlockItems.GLASS_BLOCKS_CHEAP.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "GLASS_BLOCKS_TINTED", "new": "Tags.BlockItems.GLASS_BLOCKS_TINTED.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "GLASS_PANES", "new": "Tags.BlockItems.GLASS_PANES.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "GLASS_PANES_COLORLESS", "new": "Tags.BlockItems.GLASS_PANES_COLORLESS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "GLAZED_TERRACOTTAS", "new": "Tags.BlockItems.GLAZED_TERRACOTTAS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "GRAVELS", "new": "Tags.BlockItems.GRAVELS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "NETHERRACKS", "new": "Tags.BlockItems.NETHERRACKS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "OBSIDIANS", "new": "Tags.BlockItems.OBSIDIANS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "OBSIDIANS_NORMAL", "new": "Tags.BlockItems.OBSIDIANS_NORMAL.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "OBSIDIANS_CRYING", "new": "Tags.BlockItems.OBSIDIANS_CRYING.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "ORE_BEARING_GROUND_DEEPSLATE", "new": "Tags.BlockItems.ORE_BEARING_GROUND_DEEPSLATE.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "ORE_BEARING_GROUND_NETHERRACK", "new": "Tags.BlockItems.ORE_BEARING_GROUND_NETHERRACK.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "ORE_BEARING_GROUND_STONE", "new": "Tags.BlockItems.ORE_BEARING_GROUND_STONE.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "ORE_RATES_DENSE", "new": "Tags.BlockItems.ORE_RATES_DENSE.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "ORE_RATES_SINGULAR", "new": "Tags.BlockItems.ORE_RATES_SINGULAR.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "ORE_RATES_SPARSE", "new": "Tags.BlockItems.ORE_RATES_SPARSE.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "ORES", "new": "Tags.BlockItems.ORES.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "ORES_COAL", "new": "Tags.BlockItems.ORES_COAL.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "ORES_COPPER", "new": "Tags.BlockItems.ORES_COPPER.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "ORES_DIAMOND", "new": "Tags.BlockItems.ORES_DIAMOND.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "ORES_EMERALD", "new": "Tags.BlockItems.ORES_EMERALD.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "ORES_GOLD", "new": "Tags.BlockItems.ORES_GOLD.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "ORES_IRON", "new": "Tags.BlockItems.ORES_IRON.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "ORES_LAPIS", "new": "Tags.BlockItems.ORES_LAPIS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "ORES_NETHERITE_SCRAP", "new": "Tags.BlockItems.ORES_NETHERITE_SCRAP.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "ORES_QUARTZ", "new": "Tags.BlockItems.ORES_QUARTZ.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "ORES_REDSTONE", "new": "Tags.BlockItems.ORES_REDSTONE.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "ORES_IN_GROUND_DEEPSLATE", "new": "Tags.BlockItems.ORES_IN_GROUND_DEEPSLATE.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "ORES_IN_GROUND_NETHERRACK", "new": "Tags.BlockItems.ORES_IN_GROUND_NETHERRACK.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "ORES_IN_GROUND_STONE", "new": "Tags.BlockItems.ORES_IN_GROUND_STONE.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "PLAYER_WORKSTATIONS_CRAFTING_TABLES", "new": "Tags.BlockItems.PLAYER_WORKSTATIONS_CRAFTING_TABLES.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "PLAYER_WORKSTATIONS_FURNACES", "new": "Tags.BlockItems.PLAYER_WORKSTATIONS_FURNACES.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "PUMPKINS", "new": "Tags.BlockItems.PUMPKINS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "PUMPKINS_NORMAL", "new": "Tags.BlockItems.PUMPKINS_NORMAL.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "PUMPKINS_CARVED", "new": "Tags.BlockItems.PUMPKINS_CARVED.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "PUMPKINS_JACK_O_LANTERNS", "new": "Tags.BlockItems.PUMPKINS_JACK_O_LANTERNS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "ROPES", "new": "Tags.BlockItems.ROPES.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "SANDS", "new": "Tags.BlockItems.SANDS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "SANDS_COLORLESS", "new": "Tags.BlockItems.SANDS_COLORLESS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "SANDS_RED", "new": "Tags.BlockItems.SANDS_RED.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "SANDSTONE_BLOCKS", "new": "Tags.BlockItems.SANDSTONE_BLOCKS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "SANDSTONE_SLABS", "new": "Tags.BlockItems.SANDSTONE_SLABS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "SANDSTONE_STAIRS", "new": "Tags.BlockItems.SANDSTONE_STAIRS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "SANDSTONE_RED_BLOCKS", "new": "Tags.BlockItems.SANDSTONE_RED_BLOCKS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "SANDSTONE_RED_SLABS", "new": "Tags.BlockItems.SANDSTONE_RED_SLABS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "SANDSTONE_RED_STAIRS", "new": "Tags.BlockItems.SANDSTONE_RED_STAIRS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "SANDSTONE_UNCOLORED_BLOCKS", "new": "Tags.BlockItems.SANDSTONE_UNCOLORED_BLOCKS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "SANDSTONE_UNCOLORED_SLABS", "new": "Tags.BlockItems.SANDSTONE_UNCOLORED_SLABS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "SANDSTONE_UNCOLORED_STAIRS", "new": "Tags.BlockItems.SANDSTONE_UNCOLORED_STAIRS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "STONES", "new": "Tags.BlockItems.STONES.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "STORAGE_BLOCKS", "new": "Tags.BlockItems.STORAGE_BLOCKS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "STORAGE_BLOCKS_BONE_MEAL", "new": "Tags.BlockItems.STORAGE_BLOCKS_BONE_MEAL.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "STORAGE_BLOCKS_COAL", "new": "Tags.BlockItems.STORAGE_BLOCKS_COAL.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "STORAGE_BLOCKS_COPPER", "new": "Tags.BlockItems.STORAGE_BLOCKS_COPPER.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "STORAGE_BLOCKS_DIAMOND", "new": "Tags.BlockItems.STORAGE_BLOCKS_DIAMOND.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "STORAGE_BLOCKS_DRIED_KELP", "new": "Tags.BlockItems.STORAGE_BLOCKS_DRIED_KELP.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "STORAGE_BLOCKS_EMERALD", "new": "Tags.BlockItems.STORAGE_BLOCKS_EMERALD.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "STORAGE_BLOCKS_GOLD", "new": "Tags.BlockItems.STORAGE_BLOCKS_GOLD.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "STORAGE_BLOCKS_IRON", "new": "Tags.BlockItems.STORAGE_BLOCKS_IRON.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "STORAGE_BLOCKS_LAPIS", "new": "Tags.BlockItems.STORAGE_BLOCKS_LAPIS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "STORAGE_BLOCKS_NETHERITE", "new": "Tags.BlockItems.STORAGE_BLOCKS_NETHERITE.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "STORAGE_BLOCKS_RAW_COPPER", "new": "Tags.BlockItems.STORAGE_BLOCKS_RAW_COPPER.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "STORAGE_BLOCKS_RAW_GOLD", "new": "Tags.BlockItems.STORAGE_BLOCKS_RAW_GOLD.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "STORAGE_BLOCKS_RAW_IRON", "new": "Tags.BlockItems.STORAGE_BLOCKS_RAW_IRON.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "STORAGE_BLOCKS_REDSTONE", "new": "Tags.BlockItems.STORAGE_BLOCKS_REDSTONE.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "STORAGE_BLOCKS_RESIN", "new": "Tags.BlockItems.STORAGE_BLOCKS_RESIN.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "STORAGE_BLOCKS_SLIME", "new": "Tags.BlockItems.STORAGE_BLOCKS_SLIME.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "STORAGE_BLOCKS_WHEAT", "new": "Tags.BlockItems.STORAGE_BLOCKS_WHEAT.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "OVERWORLD_NATURAL_LOGS", "new": "Tags.BlockItems.OVERWORLD_NATURAL_LOGS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "NETHER_NATURAL_LOGS", "new": "Tags.BlockItems.NETHER_NATURAL_LOGS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "NATURAL_LOGS", "new": "Tags.BlockItems.NATURAL_LOGS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "NATURAL_WOODS", "new": "Tags.BlockItems.NATURAL_WOODS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "STRIPPED_LOGS", "new": "Tags.BlockItems.STRIPPED_LOGS.item()", "confidence": "exact"}
+{"class": "net/neoforged/neoforge/common/Tags$Items", "old": "STRIPPED_WOODS", "new": "Tags.BlockItems.STRIPPED_WOODS.item()", "confidence": "exact"}
