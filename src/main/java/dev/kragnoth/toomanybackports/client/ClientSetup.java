@@ -26,9 +26,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
+import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(value = TooManyBackports.MOD_ID, dist = Dist.CLIENT)
 public class ClientSetup {
@@ -56,6 +58,7 @@ public class ClientSetup {
             event.registerEntityRenderer(PoplarWood.CHEST_BOAT.get(), context -> new BoatRenderer(context, POPLAR_CHEST_BOAT));
         });
         addIceContent(modBus);
+        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre event) -> ParticleWork.beforeTick());
     }
 
     private static void addIceContent(IEventBus modBus) {
