@@ -62,5 +62,22 @@
   "toomanybackports.configuration.snowball_knockback": "Snowball Knockback",
   "toomanybackports.configuration.shorter_steering_boosts": "Shorter Steering Boosts",
   "toomanybackports.configuration.no_bedrock_teleports": "No Bedrock Teleports",
-  "toomanybackports.configuration.riding_endermen": "Riding Endermen"
+  "toomanybackports.configuration.riding_endermen": "Riding Endermen",
+  "toomanybackports.configuration.bug_fixes": "Bug Fixes",
+  "toomanybackports.configuration.performance": "Performance",
+  "toomanybackports.configuration.faster_structure_search": "Faster Structure Search",
+  "toomanybackports.configuration.feature_order": "Feature Order",
+  "toomanybackports.configuration.furnace_recipes": "Furnace Recipes",
+  "toomanybackports.configuration.waypoint_updates": "Waypoint Updates",
+  "toomanybackports.configuration.inhabited_time": "Inhabited Time",
+  "toomanybackports.configuration.empty_region_files": "Empty Region Files",
+  "toomanybackports.configuration.lost_fireballs": "Lost Fireballs",
+  "toomanybackports.configuration.pets_and_portals": "Pets and Portals",
+  "toomanybackports.configuration.villager_shearing": "Villager Shearing",
+  "toomanybackports.configuration.button_highlight": "Button Highlight",
+  "toomanybackports.configuration.riding_camera": "Riding Camera",
+  "toomanybackports.configuration.particle_limit": "Particle Limit",
+  "toomanybackports.configuration.particles": "Particles",
+  "toomanybackports.configuration.level": "Saving Work on Particles",
+  "toomanybackports.configuration.never_reduced": "Particles Never Reduced"
 }

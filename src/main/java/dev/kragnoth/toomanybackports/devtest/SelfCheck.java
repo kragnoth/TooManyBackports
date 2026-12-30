@@ -58,6 +58,12 @@ public final class SelfCheck {
     }
 
     private static void run(MinecraftServer server) {
+        if (System.getProperty("toomanybackports.selfcheck.only", "").equals("fixes")) {
+            FixCheck.run(server, SelfCheck::expect);
+            LOGGER.info("SELFCHECK only fixes, failures={}", failures);
+            server.halt(false);
+            return;
+        }
         var level = server.overworld();
         var pick = new ItemStack(Items.NETHERITE_PICKAXE);
         var shovel = new ItemStack(Items.NETHERITE_SHOVEL);
@@ -100,6 +106,7 @@ public final class SelfCheck {
         SulfurCheck.run(server, SelfCheck::expect);
         IceCheck.run(server, SelfCheck::expect);
         TweakCheck.run(server, SelfCheck::expect);
+        FixCheck.run(server, SelfCheck::expect);
         int recipes = recipes(server).size();
         long advancements = advancements(server).stream().filter(id -> id.startsWith("recipes/")).count();
         expect("recipes", "all loaded", recipes == Integer.getInteger("toomanybackports.recipes") && advancements == recipes);
@@ -148,7 +155,7 @@ public final class SelfCheck {
             covers.put(kind.name(), feature -> feature.kind == kind);
         });
         Config.FEATURES.forEach((feature, value) -> {
-            if (feature.kind == Feature.Kind.VANILLA_TWEAKS) { // no items or recipes, see TweakCheck
+            if (!feature.hasContent()) { // see TweakCheck and FixCheck
                 return;
             }
             switches.put(feature.name() + " feature", value);

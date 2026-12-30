@@ -13,6 +13,10 @@ description = '''${mod_description}'''
 [[mixins]]
 config = "toomanybackports.mixins.json"
 
+# Left out one by one, instead of stopping the game, where another mod changed the same code.
+[[mixins]]
+config = "toomanybackports.fixes.mixins.json"
+
 [[dependencies.${mod_id}]]
 modId = "neoforge"
 type = "required"
