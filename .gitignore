@@ -1,0 +1,20 @@
+# Decompiled Minecraft/NeoForge source and assets. Local reference only: never publish.
+/reference-private/
+
+.gradle/
+build/
+run/
+runs/
+.idea/
+*.iml
+.vscode/
+.eclipse/
+bin/
+
+# Mojang-derived resources, produced locally by tools/import_resources.py. Never publish.
+/mojang-resources/
+*.png
+*.ogg
+*.nbt
+*.jar
+!/gradle/wrapper/gradle-wrapper.jar

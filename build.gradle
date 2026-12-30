@@ -1,0 +1,54 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.152'
+}
+
+version = mod_version
+group = 'dev.kragnoth.toomanybackports'
+base { archivesName = "${mod_id}-${minecraft_version}" }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+neoForge {
+    version = neo_version
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui' }
+        // Checks every backported block on a headless server, then stops: ./gradlew runSelfCheck
+        selfCheck {
+            server()
+            programArgument '--nogui'
+            gameDirectory = file('build/selfcheck')
+            systemProperty 'toomanybackports.selfcheck', 'true'
+        }
+        // Loads the client to the title screen, then stops: missing models and textures show up in its log.
+        clientCheck {
+            client()
+            gameDirectory = file('build/clientcheck')
+            systemProperty 'toomanybackports.selfcheck', 'true'
+        }
+    }
+    mods { "${mod_id}" { sourceSet(sourceSets.main) } }
+}
+
+// Mojang's 26.4 textures, models, sounds and data, converted by tools/import_resources.py.
+// Ignored by git: they are not ours to publish.
+def mojangResources = file('mojang-resources')
+if (!mojangResources.exists()) {
+    logger.warn('mojang-resources/ is missing: blocks will have no textures, recipes or drops. Run tools/import_resources.py.')
+}
+sourceSets.main.resources.srcDir mojangResources
+
+tasks.named('jar') { exclude 'dev/kragnoth/toomanybackports/devtest/**' }
+
+def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    def props = [mod_id: mod_id, mod_name: mod_name, mod_version: mod_version, mod_description: mod_description,
+                 minecraft_version: minecraft_version, neo_version: neo_version]
+    inputs.properties props
+    expand props
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
