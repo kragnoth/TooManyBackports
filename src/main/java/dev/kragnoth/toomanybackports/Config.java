@@ -18,6 +18,7 @@ public final class Config {
     public static final ModConfigSpec.EnumValue<ParticleLevel> PARTICLE_LEVEL;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> PARTICLES_NEVER_REDUCED;
     public static final BooleanValue FASTER_SCULK;
+    public static final BooleanValue PAINT_MAPS_IN_BACKGROUND;
     static final ModConfigSpec SPEC;
 
     static {
@@ -60,6 +61,10 @@ public final class Config {
             "A change applies at once, without a restart.").push("sculk");
         FASTER_SCULK = builder.comment("Sculk that hears nothing doesn't tick, and a sound isn't checked against sculk that is too far away to hear it.",
             "It reacts exactly as before.").define("faster_sculk", true);
+        builder.pop().comment("Explorer maps, which stop the whole server for a moment when they are made. Not from a later Minecraft.",
+            "A change applies at once, without a restart.").push("maps");
+        PAINT_MAPS_IN_BACKGROUND = builder.comment("The land on a new explorer map is painted while the game goes on. It looks the same, but can appear a moment later.")
+            .define("paint_in_background", true);
         builder.pop();
         SPEC = builder.build();
     }

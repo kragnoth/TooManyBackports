@@ -28,6 +28,7 @@ public class TooManyBackports {
         ModBlocks.BLOCKS.register(modBus);
         ModBlocks.ITEMS.register(modBus);
         modBus.addListener(ModCreativeTabs::addItems);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppingEvent event) -> MapPainter.finishAll());
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(ModBlocks::setFlammability));
         if (!net.neoforged.fml.loading.FMLEnvironment.isProduction() && Boolean.getBoolean("toomanybackports.selfcheck")) {
             dev.kragnoth.toomanybackports.devtest.SelfCheck.start();

@@ -81,5 +81,7 @@
   "toomanybackports.configuration.level": "Saving Work on Particles",
   "toomanybackports.configuration.never_reduced": "Particles Never Reduced",
   "toomanybackports.configuration.sculk": "Sculk",
-  "toomanybackports.configuration.faster_sculk": "Faster Sculk"
+  "toomanybackports.configuration.faster_sculk": "Faster Sculk",
+  "toomanybackports.configuration.maps": "Explorer Maps",
+  "toomanybackports.configuration.paint_in_background": "Paint in Background"
 }
