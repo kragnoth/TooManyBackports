@@ -50,7 +50,7 @@ ENTITIES |= {"cushion"}
 EXTRA_TEXTURES += tuple(f"entity/cushion/{c}_cushion" for c in COLORS)
 # Texts that aren't the name of a block, item or entity. Ours get our namespace, the rest keep their key.
 OUR_TEXTS = [f"jukebox_song.minecraft.{song}" for song in SONGS] + ["stat.minecraft.sleep_in_straw_bed"]
-OTHER_TEXTS = ["mount.sit"]
+OTHER_TEXTS = ["mount.sit", "record.playingNext"]
 OTHER_TEXTS += [key for key in json.loads((NEW / "assets/minecraft/lang/en_us.json").read_text("utf-8"))
                 if key.startswith(("commands.posteffect.", "commands.unpublish.", "commands.item."))]
 IDS = BLOCKS | ITEMS | ENTITIES

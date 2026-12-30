@@ -2,7 +2,8 @@
   "required": true,
   "package": "dev.kragnoth.toomanybackports.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["LivingEntityMixin", "OverworldBiomeBuilderMixin"],
+  "mixins": ["ChestBlockEntityMixin", "JukeboxBlockEntityMixin", "JukeboxBlockMixin", "JukeboxSongPlayerMixin", "LivingEntityMixin",
+    "OverworldBiomeBuilderMixin"],
   "client": ["ClientPacketListenerMixin", "GameRendererMixin"],
   "injectors": { "defaultRequire": 1 }
 }

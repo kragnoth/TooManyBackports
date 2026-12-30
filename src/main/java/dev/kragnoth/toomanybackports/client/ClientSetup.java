@@ -4,6 +4,7 @@ import dev.kragnoth.toomanybackports.DappledForest;
 import dev.kragnoth.toomanybackports.PoplarWood;
 import dev.kragnoth.toomanybackports.SmallItems;
 import dev.kragnoth.toomanybackports.TooManyBackports;
+import dev.kragnoth.toomanybackports.JukeboxPlaylist;
 import dev.kragnoth.toomanybackports.command.ModCommands;
 import dev.kragnoth.toomanybackports.command.PostEffects;
 import java.util.List;
@@ -24,6 +25,8 @@ public class ClientSetup {
     private static final ModelLayerLocation POPLAR_CHEST_BOAT = layer("chest_boat/poplar");
 
     public ClientSetup(IEventBus modBus) {
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) ->
+            event.register(JukeboxPlaylist.MENU.get(), PlaylistScreen::new));
         ModCommands.unpublisher = Unpublisher::unpublish;
         PostEffects.available = PostEffectRenderer::available;
         modBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) -> {

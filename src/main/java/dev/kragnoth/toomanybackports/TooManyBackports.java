@@ -1,5 +1,6 @@
 package dev.kragnoth.toomanybackports;
 
+import dev.kragnoth.toomanybackports.command.ModCommands;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -15,7 +16,8 @@ public class TooManyBackports {
         EnabledCondition.CONDITIONS.register(modBus);
         DappledForest.register(modBus);
         SmallItems.register(modBus);
-        dev.kragnoth.toomanybackports.command.ModCommands.register(modBus);
+        ModCommands.register(modBus);
+        JukeboxPlaylist.register(modBus);
         PoplarWood.register(modBus);
         ModSounds.SOUNDS.register(modBus);
         ModBlocks.BLOCKS.register(modBus);

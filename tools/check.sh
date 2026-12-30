@@ -4,7 +4,12 @@
 set -u
 cd "$(dirname "$0")/.."
 mkdir -p build/clientcheck build/selfcheck
-[ -f build/selfcheck/server.properties ] && sed -i "s|^level-type=.*|level-type=minecraft\\:normal|; s|^level-seed=.*|level-seed=26|" build/selfcheck/server.properties
+# Free ports, because other projects' test servers may be running.
+read -r port tb_port < <(python3 -c 'import socket
+a, b = socket.socket(), socket.socket()
+a.bind(("127.0.0.1", 0)); b.bind(("127.0.0.1", 0))
+print(a.getsockname()[1], b.getsockname()[1])')
+[ -f build/selfcheck/server.properties ] && sed -i "s|^level-type=.*|level-type=minecraft\\:normal|; s|^level-seed=.*|level-seed=26|; s|^server-port=.*|server-port=$port|" build/selfcheck/server.properties
 extra=""
 if [ "${1:-}" = --terrablender ]; then
     extra=runTerraBlenderCheck
@@ -12,7 +17,7 @@ if [ "${1:-}" = --terrablender ]; then
     mkdir -p $tb/mods
     [ -f $tb/mods/terrablender.jar ] || curl -sSfL -o $tb/mods/terrablender.jar https://cdn.modrinth.com/data/kkmrDlKT/versions/cWLGFrxw/TerraBlender-neoforge-26.1.2-26.1.2.0.3.jar || exit 1
     cp build/selfcheck/eula.txt $tb/
-    sed 's/^server-port=.*/server-port=25598/' build/selfcheck/server.properties > $tb/server.properties
+    sed "s/^server-port=.*/server-port=$tb_port/" build/selfcheck/server.properties > $tb/server.properties
     rm -rf $tb/world
 fi
 rm -rf build/selfcheck/world build/*check/logs/latest.log

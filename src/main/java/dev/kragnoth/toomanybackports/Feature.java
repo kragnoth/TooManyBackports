@@ -23,6 +23,7 @@ public enum Feature {
     UNPUBLISH_COMMAND(Drop.V26_2, Kind.COMMANDS, "/unpublish, which closes a world opened to LAN"),
     POSTEFFECT_COMMAND(Drop.V26_3, Kind.COMMANDS, "/posteffect, which puts resource pack shaders on a player's screen"),
     ITEM_COMMAND(Drop.V26_3, Kind.COMMANDS, "/item fill and /item override"),
+    JUKEBOX_PLAYLISTS(Drop.V26_4, Kind.MUSIC, "Jukeboxes play the discs in a chest on top of them"),
     CALCITE_BLOCKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Calcite stairs, slab, wall and pillar, polished calcite and its bricks"),
     PACKED_ICE_BRICKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Packed ice bricks and chiseled packed ice"),
     SNOW_BRICKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Snow bricks"),
@@ -49,7 +50,7 @@ public enum Feature {
         WOOD("Sets of wooden blocks, signs and boats"),
         PLANTS("Saplings, leaves, mushrooms and other plants"),
         FURNITURE("Things to sit and sleep on"),
-        MUSIC("Music discs"),
+        MUSIC("Music discs and jukebox playlists"),
         COMMANDS("New commands. Changes apply after /reload"),
         BIOMES("New biomes in the overworld");
 
