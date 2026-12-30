@@ -1,0 +1,918 @@
+{
+ "_doc": [
+  "Corrections and additions by hand. They beat what matching.py finds.",
+  "classes: old name to [new name, confidence], or null for 'removed, not renamed'.",
+  "members: 'package.Class.member' to [new member name, confidence] in the same class, or null.",
+  "successors: for removed classes, where the job is done now: [[classes], note]. Never applied by scripts."
+ ],
+ "classes": {
+  "net.minecraft.world.level.levelgen.SurfaceSystem": null,
+  "net.minecraft.world.level.levelgen.feature.configurations.SimpleRandomFeatureConfiguration": null,
+  "net.minecraft.world.level.levelgen.feature.configurations.BlockBlobConfiguration": null,
+  "net.minecraft.world.level.storage.loot.ValidationContext$MissingReferenceProblem": null,
+  "net.minecraft.world.level.storage.loot.ValidationContext$ReferenceNotAllowedProblem": null,
+  "net.minecraft.world.level.storage.loot.predicates.ConditionReference": null,
+  "net.minecraft.client.renderer.SubmitNodeStorage$TranslucentModelSubmit": null,
+  "net.minecraft.core.dispenser.DefaultDispenseItemBehavior": null,
+  "com.mojang.blaze3d.platform.SourceFactor": [
+   "com.mojang.renderpearl.api.pipeline.BlendFactor",
+   "exact"
+  ],
+  "net.minecraft.client.gui.components.debug.DebugEntryPostEffect": [
+   "net.minecraft.client.gui.components.debug.DebugEntryPostEffects",
+   "exact"
+  ],
+  "net.minecraft.client.renderer.ItemInHandRenderer": [
+   "net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer",
+   "exact"
+  ],
+  "net.minecraft.world.effect.InstantenousMobEffect": [
+   "net.minecraft.world.effect.InstantaneousMobEffect",
+   "exact"
+  ],
+  "net.minecraft.world.entity.ai.goal.TryFindWaterGoal": [
+   "net.minecraft.world.entity.ai.goal.TryFindLiquidGoal",
+   "exact"
+  ],
+  "net.minecraft.world.item.PlaceOnWaterBlockItem": [
+   "net.minecraft.world.item.PlaceOnFluidBlockItem",
+   "exact"
+  ],
+  "net.minecraft.world.level.validation.ForbiddenSymlinkInfo": [
+   "net.minecraft.world.level.validation.ForbiddenLinkInfo",
+   "exact"
+  ],
+  "net.neoforged.neoforge.client.event.RegisterMenuScreensEvent": null,
+  "net.neoforged.neoforge.client.gui.map.RegisterMapDecorationRenderersEvent": null,
+  "net.neoforged.neoforge.client.event.RegisterGuiLayersEvent": [
+   "net.neoforged.neoforge.client.event.RegisterHudLayersEvent",
+   "exact"
+  ],
+  "net.neoforged.neoforge.client.event.RenderGuiEvent": [
+   "net.neoforged.neoforge.client.event.RenderHudEvent",
+   "exact"
+  ],
+  "net.neoforged.neoforge.client.event.RenderGuiEvent$Pre": [
+   "net.neoforged.neoforge.client.event.RenderHudEvent$Pre",
+   "exact"
+  ],
+  "net.neoforged.neoforge.client.event.RenderGuiEvent$Post": [
+   "net.neoforged.neoforge.client.event.RenderHudEvent$Post",
+   "exact"
+  ],
+  "net.neoforged.neoforge.client.event.RenderGuiLayerEvent": [
+   "net.neoforged.neoforge.client.event.RenderHudLayerEvent",
+   "exact"
+  ],
+  "net.neoforged.neoforge.client.event.RenderGuiLayerEvent$Pre": [
+   "net.neoforged.neoforge.client.event.RenderHudLayerEvent$Pre",
+   "exact"
+  ],
+  "net.neoforged.neoforge.client.event.RenderGuiLayerEvent$Post": [
+   "net.neoforged.neoforge.client.event.RenderHudLayerEvent$Post",
+   "exact"
+  ],
+  "net.neoforged.neoforge.client.gui.GuiLayerManager": [
+   "net.neoforged.neoforge.client.gui.HudLayerManager",
+   "exact"
+  ],
+  "net.neoforged.neoforge.client.gui.GuiLayer": [
+   "net.neoforged.neoforge.client.gui.HudLayer",
+   "exact"
+  ],
+  "net.neoforged.neoforge.client.event.RegisterDebugEntriesEvent": null,
+  "net.neoforged.neoforge.registries.DataPackRegistryEvent$NewRegistry": [
+   "net.neoforged.neoforge.registries.NewDatapackRegistryEvent",
+   "likely"
+  ]
+ },
+ "members": {
+  "net.minecraft.network.protocol.game.GamePacketTypes.CLIENTBOUND_COMMANDS": null,
+  "net.minecraft.tags.BlockTags.REDSTONE_ORES": null,
+  "net.minecraft.tags.ItemTags.STAIRS": null,
+  "net.minecraft.world.attribute.modifier.ColorModifier.ALPHA_BLEND": null,
+  "net.minecraft.world.level.GameType.STREAM_CODEC": null,
+  "net.minecraft.world.level.block.state.properties.BlockSetType.SPRUCE": null,
+  "net.minecraft.world.level.block.state.properties.BlockStateProperties.FALLING": null,
+  "net.minecraft.world.level.material.FlowingFluid.FALLING": null,
+  "net.minecraft.world.level.chunk.status.ChunkStatus.NOISE": null,
+  "net.minecraft.world.level.chunk.status.ChunkStatus.SURFACE": null,
+  "net.minecraft.client.gui.screens.recipebook.RecipeButton.BACKGROUND_SIZE": null,
+  "net.minecraft.world.entity.animal.goat.Goat.LONG_JUMPING_DIMENSIONS": null,
+  "net.minecraft.world.level.storage.loot.LootTable.CONDITIONAL_DIRECT_CODEC": null,
+  "net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.load": null,
+  "net.minecraft.world.level.pathfinder.Path.STREAM_CODEC": null,
+  "net.minecraft.world.level.block.FarmlandBlock.turnToDirt": null,
+  "net.minecraft.client.gui.screens.inventory.SignEditScreen.MAGIC_SCALE_NUMBER": null,
+  "net.minecraft.world.level.block.entity.SignText.LINES_CODEC": null,
+  "net.neoforged.neoforge.registries.DeferredHolder.getKey": null,
+  "net.neoforged.neoforge.registries.DeferredHolder.key": null,
+  "net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps.COMPOSTABLES": null,
+  "net.minecraft.world.level.material.PushReaction.NORMAL": [
+   "PUSH_PULL",
+   "exact"
+  ],
+  "net.minecraft.world.level.material.PushReaction.BLOCK": [
+   "IMMOVEABLE",
+   "exact"
+  ],
+  "net.minecraft.world.level.material.PushReaction.PUSH_ONLY": [
+   "PUSH",
+   "exact"
+  ],
+  "net.minecraft.world.level.material.PushReaction.DESTROY": [
+   "POPPED",
+   "exact"
+  ],
+  "net.minecraft.world.level.material.PushReaction.IGNORE": [
+   "IGNORE_ENTITY",
+   "exact"
+  ],
+  "net.minecraft.world.InteractionResult$SwingSource.SERVER": [
+   "SERVER_ONLY",
+   "exact"
+  ],
+  "net.minecraft.world.InteractionResult$SwingSource.CLIENT": [
+   "PREDICTED",
+   "exact"
+  ],
+  "net.minecraft.world.entity.Entity.setInvulnerable": [
+   "setPermanentlyInvulnerable",
+   "exact"
+  ],
+  "net.minecraft.world.effect.MobEffect.isInstantenous": [
+   "isInstantaneous",
+   "exact"
+  ],
+  "net.minecraft.world.effect.InstantaneousMobEffect.isInstantenous": [
+   "isInstantaneous",
+   "exact"
+  ],
+  "net.minecraft.client.renderer.rendertype.RenderTypes.entityTranslucentCullItemTarget": [
+   "entityTranslucentCull",
+   "exact"
+  ],
+  "net.minecraft.world.level.block.entity.SignText.setColor": [
+   "withColor",
+   "exact"
+  ],
+  "net.minecraft.world.level.block.entity.SignText.setHasGlowingText": [
+   "withGlowingText",
+   "exact"
+  ],
+  "net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider.simple": [
+   "of",
+   "exact"
+  ],
+  "net.minecraft.client.gui.Hud$HeartType.POISIONED": [
+   "POISONED",
+   "exact"
+  ],
+  "net.minecraft.tags.BlockTags.CONVERTABLE_TO_MUD": [
+   "CONVERTIBLE_TO_MUD",
+   "exact"
+  ],
+  "net.minecraft.util.ExtraCodecs.relaiveNormalizedSubPathCodec": [
+   "relativeNormalizedSubPathCodec",
+   "exact"
+  ],
+  "net.minecraft.client.Camera.getFluidInCamera": [
+   "getFogType",
+   "exact"
+  ],
+  "net.minecraft.core.Holder$Reference.getKey": [
+   "keyOrNull",
+   "exact"
+  ],
+  "net.minecraft.client.Options.keySocialInteractions": [
+   "keyOtherPlayers",
+   "exact"
+  ],
+  "net.minecraft.world.level.chunk.ChunkAccess.getNoiseBiome": null,
+  "net.minecraft.world.level.chunk.EmptyLevelChunk.getNoiseBiome": null,
+  "net.minecraft.world.level.chunk.ImposterProtoChunk.getNoiseBiome": null,
+  "net.minecraft.world.level.chunk.ProtoChunk.getNoiseBiome": null,
+  "net.minecraft.world.level.chunk.LevelChunkSection.getNoiseBiome": null,
+  "net.minecraft.server.level.ServerLevel.getUncachedNoiseBiome": null,
+  "net.minecraft.server.level.WorldGenRegion.getUncachedNoiseBiome": null,
+  "net.minecraft.client.multiplayer.ClientLevel.getUncachedNoiseBiome": null,
+  "net.minecraft.util.ProblemReporter$Collector.isEmpty": null
+ },
+ "successors": {
+  "com.mojang.blaze3d.platform.DestFactor": [
+   [
+    "com.mojang.renderpearl.api.pipeline.BlendFactor"
+   ],
+   "merged with SourceFactor"
+  ],
+  "com.mojang.blaze3d.platform.ScreenManager": [
+   [
+    "com.mojang.blaze3d.platform.MonitorManager"
+   ],
+   ""
+  ],
+  "net.minecraft.client.renderer.MultiBufferSource": [
+   [
+    "net.minecraft.client.renderer.SubmitNodeCollector"
+   ],
+   "drawing goes through submit calls"
+  ],
+  "net.minecraft.client.renderer.blockentity.BedRenderer": [
+   [],
+   "beds are plain block models"
+  ],
+  "net.minecraft.client.renderer.texture.AbstractTexture": [
+   [
+    "net.minecraft.client.renderer.texture.TextureProvider"
+   ],
+   "not a drop-in replacement"
+  ],
+  "net.minecraft.client.renderer.texture.CubeMapTexture": [
+   [
+    "net.minecraft.client.renderer.texture.CubemapTextureProvider"
+   ],
+   "not a drop-in replacement"
+  ],
+  "net.minecraft.client.renderer.texture.DynamicTexture": [
+   [
+    "net.minecraft.client.renderer.texture.TextureProvider2d"
+   ],
+   "not a drop-in replacement"
+  ],
+  "net.minecraft.client.renderer.texture.SimpleTexture": [
+   [
+    "net.minecraft.client.renderer.texture.VanillaTextureProvider2d"
+   ],
+   "not a drop-in replacement"
+  ],
+  "net.minecraft.commands.synchronization.ArgumentTypeInfo": [
+   [
+    "net.minecraft.commands.arguments.SerializableArgument"
+   ],
+   ""
+  ],
+  "net.minecraft.commands.synchronization.ArgumentTypeInfos": [
+   [
+    "net.minecraft.commands.arguments.SerializableArgumentTypes"
+   ],
+   ""
+  ],
+  "net.minecraft.core.dispenser.BoatDispenseItemBehavior": [
+   [
+    "net.minecraft.core.dispenser.PlaceBoatDispenseBehavior"
+   ],
+   ""
+  ],
+  "net.minecraft.core.dispenser.DefaultDispenseItemBehavior": [
+   [
+    "net.minecraft.core.dispenser.DropItemDispenseBehavior"
+   ],
+   ""
+  ],
+  "net.minecraft.core.dispenser.DispenseItemBehavior": [
+   [
+    "net.minecraft.core.dispenser.DispenseBehavior"
+   ],
+   "data: registry dispense_behavior and the item component of the same name"
+  ],
+  "net.minecraft.core.dispenser.EquipmentDispenseItemBehavior": [
+   [
+    "net.minecraft.core.dispenser.EquipDispenseBehavior"
+   ],
+   ""
+  ],
+  "net.minecraft.core.dispenser.MinecartDispenseItemBehavior": [
+   [
+    "net.minecraft.core.dispenser.PlaceMinecartDispenseBehavior"
+   ],
+   ""
+  ],
+  "net.minecraft.core.dispenser.ProjectileDispenseBehavior": [
+   [
+    "net.minecraft.core.dispenser.ShootProjectileDispenseBehavior"
+   ],
+   ""
+  ],
+  "net.minecraft.core.dispenser.SpawnEggItemBehavior": [
+   [
+    "net.minecraft.core.dispenser.SpawnMobDispenseBehavior"
+   ],
+   ""
+  ],
+  "net.minecraft.data.worldgen.SurfaceRuleData": [
+   [],
+   "data: data/minecraft/worldgen/material_rule"
+  ],
+  "net.minecraft.world.item.AxeItem": [
+   [
+    "net.minecraft.core.component.BlockTransformer",
+    "net.minecraft.world.item.component.BlockTransformers"
+   ],
+   "Item.Properties plus the block_transformer component"
+  ],
+  "net.minecraft.world.item.BedItem": [
+   [
+    "net.minecraft.world.item.BlockItem"
+   ],
+   ""
+  ],
+  "net.minecraft.world.item.HoeItem": [
+   [
+    "net.minecraft.core.component.BlockTransformer",
+    "net.minecraft.world.item.component.BlockTransformers"
+   ],
+   "Item.Properties plus the block_transformer component"
+  ],
+  "net.minecraft.world.item.ShovelItem": [
+   [
+    "net.minecraft.core.component.BlockTransformer",
+    "net.minecraft.world.item.component.BlockTransformers"
+   ],
+   "Item.Properties plus the block_transformer component"
+  ],
+  "net.minecraft.world.item.SignItem": [
+   [
+    "net.minecraft.world.item.StandingAndWallBlockItem"
+   ],
+   ""
+  ],
+  "net.minecraft.world.item.WeatheringCopperItems": [
+   [
+    "net.minecraft.world.level.block.WeatheringCopperCollection"
+   ],
+   ""
+  ],
+  "net.minecraft.world.item.alchemy.PotionBrewing": [
+   [
+    "net.minecraft.world.item.crafting.BrewingRecipe"
+   ],
+   "recipes of the type minecraft:brewing"
+  ],
+  "net.minecraft.world.level.block.SoundType": [
+   [
+    "net.minecraft.world.level.block.sounds.BlockSoundSet",
+    "net.minecraft.world.level.block.sounds.BlockSoundSets"
+   ],
+   "a data pack registry; blocks hold a ResourceKey"
+  ],
+  "net.minecraft.world.level.block.WeatheringCopperBlocks": [
+   [
+    "net.minecraft.world.level.block.WeatheringCopperCollection"
+   ],
+   ""
+  ],
+  "net.minecraft.world.level.block.entity.BedBlockEntity": [
+   [],
+   "beds are plain block models"
+  ],
+  "net.minecraft.world.level.block.entity.FuelValues": [
+   [
+    "net.minecraft.world.item.component.CookingFuel"
+   ],
+   "an item component"
+  ],
+  "net.minecraft.world.level.levelgen.BelowZeroRetrogen": [
+   [
+    "net.minecraft.world.level.levelgen.RetroGen"
+   ],
+   ""
+  ],
+  "net.minecraft.world.level.levelgen.SurfaceRules": [
+   [
+    "net.minecraft.world.level.levelgen.material.rule.MaterialRule",
+    "net.minecraft.world.level.levelgen.material.condition.MaterialCondition"
+   ],
+   "rules and conditions are data pack registries, worldgen/material_rule and worldgen/material_condition"
+  ],
+  "net.minecraft.world.level.levelgen.SurfaceSystem": [
+   [
+    "net.minecraft.world.level.levelgen.material.MaterialRuleContext"
+   ],
+   ""
+  ],
+  "net.minecraft.world.level.levelgen.carver.ConfiguredWorldCarver": [
+   [
+    "net.minecraft.world.level.levelgen.carver.WorldCarver"
+   ],
+   "settings are inside the carver, registry worldgen/carver"
+  ],
+  "net.minecraft.world.level.levelgen.feature.BasaltColumnsFeature": [
+   [
+    "net.minecraft.world.level.levelgen.feature.SteppedColumnClusterFeature"
+   ],
+   ""
+  ],
+  "net.minecraft.world.level.levelgen.feature.BasaltPillarFeature": [
+   [
+    "net.minecraft.world.level.levelgen.feature.SingleBlockPillarFeature"
+   ],
+   ""
+  ],
+  "net.minecraft.world.level.levelgen.feature.ConfiguredFeature": [
+   [
+    "net.minecraft.world.level.levelgen.feature.Feature"
+   ],
+   "a Feature is now a configured instance; its registry is worldgen/feature"
+  ],
+  "net.minecraft.world.level.levelgen.feature.CoralMushroomFeature": [
+   [],
+   "now built in data from general feature types"
+  ],
+  "net.minecraft.world.level.levelgen.feature.DesertWellFeature": [
+   [],
+   "now built in data from general feature types"
+  ],
+  "net.minecraft.world.level.levelgen.feature.DripstoneUtils": [
+   [
+    "net.minecraft.world.level.levelgen.feature.SpeleothemUtils"
+   ],
+   ""
+  ],
+  "net.minecraft.world.level.levelgen.feature.GlowstoneFeature": [
+   [
+    "net.minecraft.world.level.levelgen.feature.RandomNeighborSpreadFeature"
+   ],
+   ""
+  ],
+  "net.minecraft.world.level.levelgen.feature.KelpFeature": [
+   [],
+   "now built in data from general feature types"
+  ],
+  "net.minecraft.world.level.levelgen.feature.NetherForestVegetationFeature": [
+   [],
+   "now built in data from general feature types"
+  ],
+  "net.minecraft.world.level.levelgen.feature.PointedDripstoneFeature": [
+   [
+    "net.minecraft.world.level.levelgen.feature.SpeleothemFeature"
+   ],
+   ""
+  ],
+  "net.minecraft.world.level.levelgen.feature.SeaPickleFeature": [
+   [],
+   "now built in data from general feature types"
+  ],
+  "net.minecraft.world.level.levelgen.feature.SeagrassFeature": [
+   [],
+   "now built in data from general feature types"
+  ],
+  "net.minecraft.world.level.levelgen.feature.TwistingVinesFeature": [
+   [],
+   "now built in data from general feature types"
+  ],
+  "net.minecraft.world.level.levelgen.feature.WeepingVinesFeature": [
+   [],
+   "now built in data from general feature types"
+  ],
+  "net.minecraft.world.level.levelgen.feature.configurations.BlockColumnConfiguration": [
+   [
+    "net.minecraft.world.level.levelgen.feature.BlockColumnFeature"
+   ],
+   "settings are now the record parts of the feature itself"
+  ],
+  "net.minecraft.world.level.levelgen.feature.configurations.BlockPileConfiguration": [
+   [
+    "net.minecraft.world.level.levelgen.feature.BlockPileFeature"
+   ],
+   "settings are now the record parts of the feature itself"
+  ],
+  "net.minecraft.world.level.levelgen.feature.configurations.DeltaFeatureConfiguration": [
+   [
+    "net.minecraft.world.level.levelgen.feature.DeltaFeature"
+   ],
+   "settings are now the record parts of the feature itself"
+  ],
+  "net.minecraft.world.level.levelgen.feature.configurations.DiskConfiguration": [
+   [
+    "net.minecraft.world.level.levelgen.feature.DiskFeature"
+   ],
+   "settings are now the record parts of the feature itself"
+  ],
+  "net.minecraft.world.level.levelgen.feature.configurations.EndGatewayConfiguration": [
+   [
+    "net.minecraft.world.level.levelgen.feature.EndGatewayFeature"
+   ],
+   "settings are now the record parts of the feature itself"
+  ],
+  "net.minecraft.world.level.levelgen.feature.configurations.EndSpikeConfiguration": [
+   [
+    "net.minecraft.world.level.levelgen.feature.EndSpikeFeature"
+   ],
+   "settings are now the record parts of the feature itself"
+  ],
+  "net.minecraft.world.level.levelgen.feature.configurations.FallenTreeConfiguration": [
+   [
+    "net.minecraft.world.level.levelgen.feature.FallenTreeFeature"
+   ],
+   "settings are now the record parts of the feature itself"
+  ],
+  "net.minecraft.world.level.levelgen.feature.configurations.GeodeConfiguration": [
+   [
+    "net.minecraft.world.level.levelgen.feature.GeodeFeature"
+   ],
+   "settings are now the record parts of the feature itself"
+  ],
+  "net.minecraft.world.level.levelgen.feature.configurations.MultifaceGrowthConfiguration": [
+   [
+    "net.minecraft.world.level.levelgen.feature.MultifaceGrowthFeature"
+   ],
+   "settings are now the record parts of the feature itself"
+  ],
+  "net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration": [
+   [
+    "net.minecraft.world.level.levelgen.feature.OreFeature"
+   ],
+   "settings are now the record parts of the feature itself"
+  ],
+  "net.minecraft.world.level.levelgen.feature.configurations.RandomBooleanFeatureConfiguration": [
+   [
+    "net.minecraft.world.level.levelgen.feature.RandomBooleanSelectorFeature"
+   ],
+   "settings are now the record parts of the feature itself"
+  ],
+  "net.minecraft.world.level.levelgen.feature.configurations.RandomFeatureConfiguration": [
+   [
+    "net.minecraft.world.level.levelgen.feature.RandomSelectorFeature"
+   ],
+   "settings are now the record parts of the feature itself"
+  ],
+  "net.minecraft.world.level.levelgen.feature.configurations.ReplaceSphereConfiguration": [
+   [
+    "net.minecraft.world.level.levelgen.feature.ReplaceBlobsFeature"
+   ],
+   "settings are now the record parts of the feature itself"
+  ],
+  "net.minecraft.world.level.levelgen.feature.configurations.RootSystemConfiguration": [
+   [
+    "net.minecraft.world.level.levelgen.feature.RootSystemFeature"
+   ],
+   "settings are now the record parts of the feature itself"
+  ],
+  "net.minecraft.world.level.levelgen.feature.configurations.SculkPatchConfiguration": [
+   [
+    "net.minecraft.world.level.levelgen.feature.SculkPatchFeature"
+   ],
+   "settings are now the record parts of the feature itself"
+  ],
+  "net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration": [
+   [
+    "net.minecraft.world.level.levelgen.feature.SimpleBlockFeature"
+   ],
+   "settings are now the record parts of the feature itself"
+  ],
+  "net.minecraft.world.level.levelgen.feature.configurations.SimpleRandomFeatureConfiguration": [
+   [
+    "net.minecraft.world.level.levelgen.feature.SimpleRandomSelectorFeature"
+   ],
+   "settings are now the record parts of the feature itself"
+  ],
+  "net.minecraft.world.level.levelgen.feature.configurations.SpringConfiguration": [
+   [
+    "net.minecraft.world.level.levelgen.feature.SpringFeature"
+   ],
+   "settings are now the record parts of the feature itself"
+  ],
+  "net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration": [
+   [
+    "net.minecraft.world.level.levelgen.feature.TreeFeature"
+   ],
+   "settings are now the record parts of the feature itself"
+  ],
+  "net.minecraft.world.level.levelgen.feature.configurations.UnderwaterMagmaConfiguration": [
+   [
+    "net.minecraft.world.level.levelgen.feature.UnderwaterMagmaFeature"
+   ],
+   "settings are now the record parts of the feature itself"
+  ],
+  "net.minecraft.world.level.levelgen.feature.configurations.VegetationPatchConfiguration": [
+   [
+    "net.minecraft.world.level.levelgen.feature.VegetationPatchFeature"
+   ],
+   "settings are now the record parts of the feature itself"
+  ],
+  "net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProviderType": [
+   [
+    "net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProviderTypes"
+   ],
+   ""
+  ],
+  "net.minecraft.world.level.levelgen.placement.PlacementModifierType": [
+   [
+    "net.minecraft.world.level.levelgen.placement.PlacementModifierTypes"
+   ],
+   "the registry holds MapCodecs"
+  ],
+  "net.minecraft.world.level.levelgen.placement.RandomOffsetPlacement": [
+   [
+    "net.minecraft.world.level.levelgen.placement.OffsetPlacement"
+   ],
+   "x, y and z each have an int provider"
+  ],
+  "net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType": [
+   [],
+   "the registry holds MapCodecs"
+  ],
+  "net.minecraft.world.level.levelgen.structure.templatesystem.RuleTestType": [
+   [],
+   "the registry holds MapCodecs"
+  ],
+  "net.minecraft.world.level.levelgen.synth.ImprovedNoise": [
+   [
+    "net.minecraft.world.level.levelgen.synth.PerlinNoise"
+   ],
+   ""
+  ],
+  "net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer": [
+   [
+    "net.minecraft.world.level.storage.loot.entries.UniformContainerBase"
+   ],
+   ""
+  ],
+  "net.minecraft.world.level.storage.loot.functions.FunctionReference": [
+   [],
+   "a field that takes a function also takes its ID"
+  ],
+  "net.minecraft.world.level.storage.loot.predicates.ConditionReference": [
+   [],
+   "a field that takes a condition also takes its ID"
+  ],
+  "net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition": [
+   [
+    "net.minecraft.world.level.storage.loot.predicates.MatchBlock"
+   ],
+   ""
+  ],
+  "net.minecraft.world.level.storage.loot.providers.number.NumberProvider": [
+   [
+    "net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider",
+    "net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider"
+   ],
+   "split into whole numbers and fractions"
+  ],
+  "net.minecraft.world.level.storage.loot.providers.number.NumberProviders": [
+   [],
+   "split, see NumberProvider"
+  ],
+  "net.neoforged.neoforge.client.event.RegisterBlockStateModels": [
+   [
+    "net.neoforged.neoforge.client.registries.NeoForgeClientRegistries"
+   ],
+   "client registries: register with DeferredRegister for the key in NeoForgeClientRegistries.Keys"
+  ],
+  "net.neoforged.neoforge.client.event.RegisterConditionalItemModelPropertyEvent": [
+   [
+    "net.minecraft.client.core.registries.ClientRegistries"
+   ],
+   "client registries: register with DeferredRegister for the key in net.minecraft.client.core.registries.ClientRegistries"
+  ],
+  "net.neoforged.neoforge.client.event.RegisterCustomEnvironmentEffectRendererEvent": [
+   [
+    "net.neoforged.neoforge.client.registries.NeoForgeClientRegistries"
+   ],
+   "client registries: register with DeferredRegister for the key in NeoForgeClientRegistries.Keys"
+  ],
+  "net.neoforged.neoforge.client.event.RegisterDebugEntriesEvent": [
+   [
+    "net.minecraft.client.core.registries.ClientRegistries"
+   ],
+   "client registries: register with DeferredRegister for the key in net.minecraft.client.core.registries.ClientRegistries"
+  ],
+  "net.neoforged.neoforge.client.event.RegisterItemModelsEvent": [
+   [
+    "net.minecraft.client.core.registries.ClientRegistries"
+   ],
+   "client registries: register with DeferredRegister for the key in net.minecraft.client.core.registries.ClientRegistries"
+  ],
+  "net.neoforged.neoforge.client.event.RegisterJsonAnimationTypesEvent": [
+   [
+    "net.neoforged.neoforge.client.registries.NeoForgeClientRegistries"
+   ],
+   "client registries: register with DeferredRegister for the key in NeoForgeClientRegistries.Keys"
+  ],
+  "net.neoforged.neoforge.client.event.RegisterMenuScreensEvent": [
+   [
+    "net.neoforged.neoforge.client.registries.DependentDeferredRegister"
+   ],
+   "createMenuScreens(modId)"
+  ],
+  "net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent": [
+   [
+    "net.neoforged.neoforge.client.registries.DependentDeferredRegister"
+   ],
+   "createParticleProviders(modId)"
+  ],
+  "net.neoforged.neoforge.client.event.RegisterPresetEditorsEvent": [
+   [
+    "net.neoforged.neoforge.client.registries.NeoForgeClientRegistries"
+   ],
+   "client registries: register with DeferredRegister for the key in NeoForgeClientRegistries.Keys"
+  ],
+  "net.neoforged.neoforge.client.event.RegisterRangeSelectItemModelPropertyEvent": [
+   [
+    "net.minecraft.client.core.registries.ClientRegistries"
+   ],
+   "client registries: register with DeferredRegister for the key in net.minecraft.client.core.registries.ClientRegistries"
+  ],
+  "net.neoforged.neoforge.client.event.RegisterRenderBuffersEvent": [
+   [
+    "net.neoforged.neoforge.client.event.PrepareRenderBuffersEvent"
+   ],
+   "not checked in detail"
+  ],
+  "net.neoforged.neoforge.client.event.RegisterSelectItemModelPropertyEvent": [
+   [
+    "net.minecraft.client.core.registries.ClientRegistries"
+   ],
+   "client registries: register with DeferredRegister for the key in net.minecraft.client.core.registries.ClientRegistries"
+  ],
+  "net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent": [
+   [
+    "net.minecraft.client.core.registries.ClientRegistries"
+   ],
+   "client registries: register with DeferredRegister for the key in net.minecraft.client.core.registries.ClientRegistries"
+  ],
+  "net.neoforged.neoforge.client.event.RegisterSpriteSourcesEvent": [
+   [
+    "net.minecraft.client.core.registries.ClientRegistries"
+   ],
+   "client registries: register with DeferredRegister for the key in net.minecraft.client.core.registries.ClientRegistries"
+  ],
+  "net.neoforged.neoforge.client.event.RenderBlockScreenEffectEvent": [
+   [
+    "net.neoforged.neoforge.client.event.ExtractBlockScreenEffectEvent"
+   ],
+   ""
+  ],
+  "net.neoforged.neoforge.client.gui.CreativeTabsScreenPage": [
+   [
+    "net.neoforged.neoforge.client.gui.CreativeModeTabPageManager"
+   ],
+   ""
+  ],
+  "net.neoforged.neoforge.client.gui.map.RegisterMapDecorationRenderersEvent": [
+   [
+    "net.neoforged.neoforge.client.registries.NeoForgeClientRegistries"
+   ],
+   "client registries: register with DeferredRegister for the key in NeoForgeClientRegistries.Keys"
+  ],
+  "net.neoforged.neoforge.client.pipeline.RegisterPipelineModifiersEvent": [
+   [
+    "net.neoforged.neoforge.client.registries.NeoForgeClientRegistries"
+   ],
+   "client registries: register with DeferredRegister for the key in NeoForgeClientRegistries.Keys"
+  ],
+  "net.neoforged.neoforge.common.brewing.BrewingRecipe": [
+   [
+    "net.minecraft.world.item.crafting.BrewingRecipe"
+   ],
+   "recipes in data"
+  ],
+  "net.neoforged.neoforge.common.brewing.IBrewingRecipe": [
+   [
+    "net.minecraft.world.item.crafting.BrewingRecipe"
+   ],
+   "recipes in data"
+  ],
+  "net.neoforged.neoforge.common.crafting.ConditionalRecipeOutput": [
+   [
+    "net.neoforged.neoforge.common.data.RecipeOutputWrapper"
+   ],
+   ""
+  ],
+  "net.neoforged.neoforge.common.data.BlockTagCopyingItemTagProvider": [
+   [
+    "net.minecraft.data.tags.BlockItemTagsProvider"
+   ],
+   ""
+  ],
+  "net.neoforged.neoforge.common.util.DeferredSoundType": [
+   [
+    "net.minecraft.world.level.block.sounds.BlockSoundSet"
+   ],
+   "a JSON file in block_sound_set"
+  ],
+  "net.neoforged.neoforge.energy.EnergyStorage": [
+   [
+    "net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler"
+   ],
+   "exists in both versions, so move first"
+  ],
+  "net.neoforged.neoforge.energy.IEnergyStorage": [
+   [
+    "net.neoforged.neoforge.transfer.energy.EnergyHandler"
+   ],
+   "exists in both versions, so move first"
+  ],
+  "net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent": [
+   [
+    "net.minecraft.world.item.crafting.BrewingRecipe"
+   ],
+   "recipes in data"
+  ],
+  "net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent": [
+   [
+    "net.minecraft.world.item.component.CookingFuel"
+   ],
+   "the cooking_fuel item component"
+  ],
+  "net.neoforged.neoforge.fluids.FluidType": [
+   [
+    "net.minecraft.world.level.material.Fluid$Properties",
+    "net.neoforged.neoforge.common.extensions.FluidPropertiesExtension"
+   ],
+   "no fluid type registry any more, fluids have their own properties"
+  ],
+  "net.neoforged.neoforge.fluids.FluidUtil": [
+   [
+    "net.neoforged.neoforge.transfer.fluid.FluidUtil"
+   ],
+   "see IFluidHandler"
+  ],
+  "net.neoforged.neoforge.fluids.IFluidTank": [
+   [
+    "net.neoforged.neoforge.transfer.ResourceHandler"
+   ],
+   "see IFluidHandler"
+  ],
+  "net.neoforged.neoforge.fluids.capability.IFluidHandler": [
+   [
+    "net.neoforged.neoforge.transfer.ResourceHandler"
+   ],
+   "with FluidResource; exists in both versions, so move first"
+  ],
+  "net.neoforged.neoforge.fluids.capability.templates.FluidTank": [
+   [
+    "net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler"
+   ],
+   "see IFluidHandler"
+  ],
+  "net.neoforged.neoforge.items.ComponentItemHandler": [
+   [
+    "net.neoforged.neoforge.transfer.item.ItemAccessItemHandler"
+   ],
+   "see IItemHandler"
+  ],
+  "net.neoforged.neoforge.items.IItemHandler": [
+   [
+    "net.neoforged.neoforge.transfer.ResourceHandler"
+   ],
+   "with ItemResource; was deprecated for removal in 26.1.2 and exists in both versions, so move first"
+  ],
+  "net.neoforged.neoforge.items.IItemHandlerModifiable": [
+   [
+    "net.neoforged.neoforge.transfer.ResourceHandler"
+   ],
+   "see IItemHandler"
+  ],
+  "net.neoforged.neoforge.items.ItemHandlerCopySlot": [
+   [
+    "net.neoforged.neoforge.transfer.ResourceHandler"
+   ],
+   "see IItemHandler"
+  ],
+  "net.neoforged.neoforge.items.ItemHandlerHelper": [
+   [
+    "net.neoforged.neoforge.transfer.ResourceHandlerUtil",
+    "net.neoforged.neoforge.transfer.item.ItemUtil"
+   ],
+   "see IItemHandler"
+  ],
+  "net.neoforged.neoforge.items.ItemStackHandler": [
+   [
+    "net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler"
+   ],
+   "see IItemHandler"
+  ],
+  "net.neoforged.neoforge.items.SlotItemHandler": [
+   [
+    "net.neoforged.neoforge.transfer.item.ResourceHandlerSlot"
+   ],
+   "see IItemHandler"
+  ],
+  "net.neoforged.neoforge.network.IContainerFactory": [
+   [
+    "net.neoforged.neoforge.network.ExtendedMenuSupplier"
+   ],
+   ""
+  ],
+  "net.neoforged.neoforge.registries.DataPackRegistryEvent": [
+   [
+    "net.neoforged.neoforge.registries.NewDatapackRegistryEvent"
+   ],
+   "worldRegistry(...) or reloadableRegistry(...)"
+  ],
+  "net.neoforged.neoforge.registries.datamaps.builtin.FurnaceFuel": [
+   [
+    "net.minecraft.world.item.component.CookingFuel"
+   ],
+   "the cooking_fuel item component"
+  ],
+  "net.neoforged.neoforge.registries.datamaps.builtin.Strippable": [
+   [
+    "net.neoforged.neoforge.registries.datamaps.builtin.Transformable",
+    "net.neoforged.neoforge.registries.datamaps.builtin.BlockTransformAppender"
+   ],
+   ""
+  ]
+ }
+}
