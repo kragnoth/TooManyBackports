@@ -4,7 +4,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": ["AbstractFurnaceBlockEntityMixin", "AbstractHurtingProjectileMixin", "FeatureSorterMixin", "InhabitedTimeMixin", "JigsawPlacementMixin",
     "MansionAndEndCityMixin", "MobMixin", "OceanMonumentStructureMixin", "RegionFileStorageMixin", "SinglePieceStructureMixin", "StructureMixin",
-    "TamableAnimalMixin"],
+    "TamableAnimalMixin", "LevelMixin", "BoundTickerMixin", "RebindableTickerMixin", "SculkSensorBlockEntityMixin", "SculkShriekerBlockEntityMixin",
+    "SculkCatalystBlockEntityMixin", "ListenerRegistryMixin", "VibrationListenerAccess", "VibrationListenerMixin", "VibrationSelectorAccess"],
   "client": ["AbstractBoatMixin", "AbstractSliderButtonMixin", "AbstractWidgetMixin", "ClientLevelMixin", "ClientWaypointManagerMixin", "LocalPlayerMixin",
     "ParticleEngineAccess", "ParticleEngineMixin", "ParticleGroupMixin", "ParticleMixin", "ParticlePacketMixin"],
   "injectors": { "defaultRequire": 0 }
