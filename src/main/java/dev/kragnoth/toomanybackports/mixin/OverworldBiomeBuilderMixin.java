@@ -5,6 +5,7 @@ import dev.kragnoth.toomanybackports.Config;
 import dev.kragnoth.toomanybackports.DappledForest;
 import dev.kragnoth.toomanybackports.Feature;
 import dev.kragnoth.toomanybackports.SulfurContent;
+import dev.kragnoth.toomanybackports.worldgen.BuiltinLookup;
 import dev.kragnoth.toomanybackports.worldgen.IceCaves;
 import java.util.function.Consumer;
 import net.minecraft.resources.ResourceKey;
@@ -14,6 +15,7 @@ import net.minecraft.world.level.biome.OverworldBiomeBuilder;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
@@ -26,12 +28,17 @@ abstract class OverworldBiomeBuilderMixin {
     @Final
     private ResourceKey<Biome>[][] MIDDLE_BIOMES_VARIANT;
 
+    /** The game also builds this before configs load, and for lookups that only know vanilla biomes. */
+    @Unique
+    private static boolean toomanybackports$adds(Feature feature) {
+        return Config.isLoaded() && !BuiltinLookup.isBuilding() && feature.isEnabled();
+    }
+
     @Inject(method = "<init>", at = @At("TAIL"))
     private void toomanybackports$addBiomes(CallbackInfo info) {
-        // The game also builds this before configs load, for lookups that only know vanilla biomes.
         int cool = 1;
         int driest = 0;
-        if (Config.isLoaded() && Feature.DAPPLED_FOREST.isEnabled() && MIDDLE_BIOMES_VARIANT[cool][driest] == null) {
+        if (toomanybackports$adds(Feature.DAPPLED_FOREST) && MIDDLE_BIOMES_VARIANT[cool][driest] == null) {
             MIDDLE_BIOMES_VARIANT[cool][driest] = DappledForest.BIOME;
         }
     }
@@ -65,7 +72,7 @@ abstract class OverworldBiomeBuilderMixin {
 
     @Inject(method = "addUndergroundBiomes", at = @At("TAIL"))
     private void toomanybackports$addSulfurCaves(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes, CallbackInfo info) {
-        if (Config.isLoaded() && Feature.SULFUR_CAVES.isEnabled()) {
+        if (toomanybackports$adds(Feature.SULFUR_CAVES)) {
             addUndergroundBiome(biomes, FULL_RANGE, Climate.Parameter.span(-1.0F, 0.7F), Climate.Parameter.span(coastContinentalness, inlandContinentalness),
                 Climate.Parameter.span(erosions[5], erosions[6]), Climate.Parameter.span(-1.1F, -0.85F), 0.0F, SulfurContent.CAVES);
         }
@@ -74,13 +81,13 @@ abstract class OverworldBiomeBuilderMixin {
     @ModifyArg(method = "addUndergroundBiomes", index = 2, at = @At(value = "INVOKE", ordinal = 0, target =
         "Lnet/minecraft/world/level/biome/OverworldBiomeBuilder;addUndergroundBiome(Ljava/util/function/Consumer;Lnet/minecraft/world/level/biome/Climate$Parameter;Lnet/minecraft/world/level/biome/Climate$Parameter;Lnet/minecraft/world/level/biome/Climate$Parameter;Lnet/minecraft/world/level/biome/Climate$Parameter;Lnet/minecraft/world/level/biome/Climate$Parameter;FLnet/minecraft/resources/ResourceKey;)V"))
     private Climate.Parameter toomanybackports$narrowDripstoneCaves(Climate.Parameter humidity) {
-        return Config.isLoaded() && Feature.SULFUR_CAVES.isEnabled() ? Climate.Parameter.span(-1.0F, 0.7F) : humidity;
+        return toomanybackports$adds(Feature.SULFUR_CAVES) ? Climate.Parameter.span(-1.0F, 0.7F) : humidity;
     }
 
     /** Below the coldest oceans. None of the vanilla cave biomes reaches there, so their ranges stay as they are. */
     @Inject(method = "addUndergroundBiomes", at = @At("TAIL"))
     private void toomanybackports$addIceCaves(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes, CallbackInfo info) {
-        if (Config.isLoaded() && Feature.ICE_CAVES.isEnabled()) {
+        if (toomanybackports$adds(Feature.ICE_CAVES)) {
             addUndergroundBiome(biomes, Climate.Parameter.span(-1.0F, -0.8F), Climate.Parameter.span(-1.0F, 0.7F),
                 Climate.Parameter.span(deepOceanContinentalness, oceanContinentalness), FULL_RANGE, Climate.Parameter.span(0.5F, 1.1F), 0.0F, IceCaves.BIOME);
         }

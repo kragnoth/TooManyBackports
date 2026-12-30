@@ -4,7 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": ["ArmadilloBallUpMixin", "BedBlockMixin", "ChestBlockEntityMixin", "DispenserBlockMixin", "EnderManMixin", "FreezingMixin", "HalfTransparentBlockMixin",
     "ItemBasedSteeringMixin", "JukeboxBlockEntityMixin", "JukeboxBlockMixin", "JukeboxSongPlayerMixin", "LivingEntityMixin",
-    "MushroomBlockMixin", "NaturalSpawnerMixin", "NoiseBasedChunkGeneratorMixin", "OverworldBiomeBuilderMixin", "ServerChunkCacheMixin", "ShulkerMixin",
+    "MushroomBlockMixin", "NaturalSpawnerMixin", "NoiseBasedChunkGeneratorMixin", "OverworldBiomeBuilderMixin", "RegistrySetBuilderMixin", "ServerChunkCacheMixin", "ShulkerMixin",
     "SkeletonMixin", "SnowballMixin", "SnowLayerBlockMixin", "ThrownEnderpearlMixin"],
   "client": ["ClientPacketListenerMixin", "GameRendererMixin"],
   "injectors": { "defaultRequire": 1 }

@@ -14,6 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -30,8 +31,18 @@ final class ForestCheck {
     private ForestCheck() {
     }
 
+    private static boolean builtinLookupWorks() {
+        try {
+            VanillaRegistries.createLookup();
+            return true;
+        } catch (IllegalStateException e) {
+            return false;
+        }
+    }
+
     static void run(MinecraftServer server, SelfCheck.Expect expect) {
         ServerLevel level = server.overworld();
+        expect.that("biomes", "leave the built-in registries alone", builtinLookupWorks());
         expect.that("dappled_forest", "is in the overworld", inBiomeTable(server));
         Config.FEATURES.get(Feature.DAPPLED_FOREST).set(false);
         expect.that("dappled_forest", "is left out when off", !inBiomeTable(server));
