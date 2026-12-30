@@ -14,6 +14,7 @@ public class TooManyBackports {
         container.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
         EnabledCondition.CONDITIONS.register(modBus);
         DappledForest.register(modBus);
+        SmallItems.register(modBus);
         PoplarWood.register(modBus);
         ModSounds.SOUNDS.register(modBus);
         ModBlocks.BLOCKS.register(modBus);

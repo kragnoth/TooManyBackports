@@ -16,6 +16,10 @@ public enum Feature {
     RED_SHRUB(Drop.V26_3, Kind.PLANTS, "Red shrubs, also where they generate"),
     SHELF_MUSHROOM(Drop.V26_3, Kind.PLANTS, "Shelf mushrooms, their stews, and where they generate"),
     DAPPLED_FOREST(Drop.V26_3, Kind.BIOMES, "The Dappled Forest biome. Affects chunks generated after the change"),
+    CUSHIONS(Drop.V26_3, Kind.FURNITURE, "Cushions to sit on, in every color"),
+    STRAW_BED(Drop.V26_3, Kind.FURNITURE, "Straw beds, which last one night"),
+    MUSIC_DISC_BOUNCE(Drop.V26_2, Kind.MUSIC, "The music disc Bounce"),
+    MUSIC_DISC_FLURRY(Drop.V26_4, Kind.MUSIC, "The music disc Flurry, also in igloo chests"),
     CALCITE_BLOCKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Calcite stairs, slab, wall and pillar, polished calcite and its bricks"),
     PACKED_ICE_BRICKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Packed ice bricks and chiseled packed ice"),
     SNOW_BRICKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Snow bricks"),
@@ -41,6 +45,8 @@ public enum Feature {
         BUILDING_BLOCKS("Decorative blocks and their stairs, slabs and walls"),
         WOOD("Sets of wooden blocks, signs and boats"),
         PLANTS("Saplings, leaves, mushrooms and other plants"),
+        FURNITURE("Things to sit and sleep on"),
+        MUSIC("Music discs"),
         BIOMES("New biomes in the overworld");
 
         public final String description;

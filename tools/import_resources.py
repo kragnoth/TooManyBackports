@@ -43,10 +43,19 @@ SIGNS = {"poplar": "poplar_planks"}  # wood: block its signs' particles come fro
 ITEMS = {"poplar_boat", "poplar_chest_boat"}  # items that aren't blocks
 ENTITIES = {"poplar_boat", "poplar_chest_boat"}
 EXTRA_TEXTURES = ("entity/boat/poplar", "entity/chest_boat/poplar", "gui/hanging_signs/poplar")
+SONGS = ["bounce", "flurry"]
+BLOCKS.add("straw_bed")
+ITEMS |= {f"{c}_cushion" for c in COLORS} | {f"music_disc_{song}" for song in SONGS}
+ENTITIES |= {"cushion"}
+EXTRA_TEXTURES += tuple(f"entity/cushion/{c}_cushion" for c in COLORS)
+# Texts that aren't the name of a block, item or entity. Ours get our namespace, the rest keep their key.
+OUR_TEXTS = [f"jukebox_song.minecraft.{song}" for song in SONGS] + ["stat.minecraft.sleep_in_straw_bed"]
+OTHER_TEXTS = ["mount.sit"]
 IDS = BLOCKS | ITEMS | ENTITIES
-SOUND_GROUPS = ("block.sulfur.", "block.cinnabar.", "block.packed_ice.", "block.chiseled_soulshale.", "block.poplar_leaves.", "block.shelf_mushroom.", "block.red_shrub.")
+SOUND_GROUPS = ("block.sulfur.", "block.cinnabar.", "block.packed_ice.", "block.chiseled_soulshale.", "block.poplar_leaves.", "block.shelf_mushroom.", "block.red_shrub.", "block.straw_bed.", "entity.cushion.",
+                *(f"music_disc.{song}" for song in SONGS))
 # Tags for features that aren't backported yet.
-SKIP_TAGS = ("sulfur_cube_archetype/", "sulfur_spike_replaceable_blocks")
+SKIP_TAGS = ("sulfur_cube_archetype/", "sulfur_spike_replaceable_blocks", "washed_away_by_fluids", "blocks_motion_no_leaves")
 
 skipped = []  # recipes that need something not backported yet
 
@@ -390,6 +399,14 @@ def import_particles():
         save(f"assets/{MOD}/particles/{name}.json", {"textures": [f"{MOD}:{t}" for t in textures]})
 
 
+def import_songs():
+    for name in SONGS:
+        song = load(NEW / f"data/minecraft/jukebox_song/{name}.json")
+        song["sound_event"] = f"{MOD}:{strip(song['sound_event'])}"
+        song["description"]["translate"] = f"jukebox_song.{MOD}.{name}"
+        save(f"data/{MOD}/jukebox_song/{name}.json", song)
+
+
 def import_sounds():
     result = {}
     for event, spec in load(NEW_DL / "minecraft/sounds.json").items():
@@ -418,7 +435,8 @@ def import_lang():
         ours = {f"{kind}.{MOD}.{name}": lang[f"{kind}.minecraft.{name}"] for kind, names in (("block", BLOCKS), ("item", ITEMS), ("entity", ENTITIES))
                 for name in sorted(names) if f"{kind}.minecraft.{name}" in lang}
         ours |= {f"biome.{MOD}.{b}": lang[f"biome.minecraft.{b}"] for b in BIOMES if f"biome.minecraft.{b}" in lang}
-        ours |= {key: lang[key] for key in subtitles if key in lang}
+        ours |= {key: lang[key] for key in subtitles + OTHER_TEXTS if key in lang}
+        ours |= {key.replace(".minecraft.", f".{MOD}."): lang[key] for key in OUR_TEXTS if key in lang}
         if ours:
             save(f"assets/{MOD}/lang/{path.name}", ours)
 
@@ -447,6 +465,7 @@ def main():
     import_worldgen()
     import_trades()
     import_particles()
+    import_songs()
     recipes, advancements = import_recipes()
     sounds = import_sounds()
     import_lang()

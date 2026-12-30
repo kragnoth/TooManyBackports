@@ -2,6 +2,7 @@
   "required": true,
   "package": "dev.kragnoth.toomanybackports.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["OverworldBiomeBuilderMixin"],
+  "mixins": ["LivingEntityMixin", "OverworldBiomeBuilderMixin"],
+  "client": ["ClientPacketListenerMixin"],
   "injectors": { "defaultRequire": 1 }
 }

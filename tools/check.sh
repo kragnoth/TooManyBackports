@@ -23,7 +23,19 @@ R
 chmod +x build/check-run.sh
 ./gradlew compileJava -q --console=plain > build/compile.log 2>&1 || { grep -A3 "error:" build/compile.log; echo "does not compile"; exit 1; }
 timeout 240 dbus-run-session kwin_wayland --virtual --width 1280 --height 720 --no-lockscreen --xwayland \
-    -s "wayland-tmb-$$" --exit-with-session "$PWD/build/check-run.sh" > build/check.log 2>&1
+    -s "wayland-tmb-$$" --exit-with-session "$PWD/build/check-run.sh" > build/check.log 2>&1 &
+run=$!
+# A crash can leave the display open, so stop soon after one instead of waiting for the timeout.
+while kill -0 $run 2>/dev/null; do
+    if grep -q "Game crashed!" build/check.log; then
+        echo "crashed: see build/check.log"
+        sleep 5
+        kill $run 2>/dev/null
+        break
+    fi
+    sleep 1
+done
+wait $run
 status=0
 grep -h SELFCHECK build/*check/logs/latest.log | cut -c1-240
 grep -q 'SELFCHECK blocks=.* failures=0' build/selfcheck/logs/latest.log || { echo "server check FAILED"; status=1; }

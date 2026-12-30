@@ -1,0 +1,148 @@
+{
+  "values": {
+    "toomanybackports:white_wool_stairs": {
+      "burn_time": 100
+    },
+    "toomanybackports:orange_wool_stairs": {
+      "burn_time": 100
+    },
+    "toomanybackports:magenta_wool_stairs": {
+      "burn_time": 100
+    },
+    "toomanybackports:light_blue_wool_stairs": {
+      "burn_time": 100
+    },
+    "toomanybackports:yellow_wool_stairs": {
+      "burn_time": 100
+    },
+    "toomanybackports:lime_wool_stairs": {
+      "burn_time": 100
+    },
+    "toomanybackports:pink_wool_stairs": {
+      "burn_time": 100
+    },
+    "toomanybackports:gray_wool_stairs": {
+      "burn_time": 100
+    },
+    "toomanybackports:light_gray_wool_stairs": {
+      "burn_time": 100
+    },
+    "toomanybackports:cyan_wool_stairs": {
+      "burn_time": 100
+    },
+    "toomanybackports:purple_wool_stairs": {
+      "burn_time": 100
+    },
+    "toomanybackports:blue_wool_stairs": {
+      "burn_time": 100
+    },
+    "toomanybackports:brown_wool_stairs": {
+      "burn_time": 100
+    },
+    "toomanybackports:green_wool_stairs": {
+      "burn_time": 100
+    },
+    "toomanybackports:red_wool_stairs": {
+      "burn_time": 100
+    },
+    "toomanybackports:black_wool_stairs": {
+      "burn_time": 100
+    },
+    "toomanybackports:white_wool_slab": {
+      "burn_time": 50
+    },
+    "toomanybackports:orange_wool_slab": {
+      "burn_time": 50
+    },
+    "toomanybackports:magenta_wool_slab": {
+      "burn_time": 50
+    },
+    "toomanybackports:light_blue_wool_slab": {
+      "burn_time": 50
+    },
+    "toomanybackports:yellow_wool_slab": {
+      "burn_time": 50
+    },
+    "toomanybackports:lime_wool_slab": {
+      "burn_time": 50
+    },
+    "toomanybackports:pink_wool_slab": {
+      "burn_time": 50
+    },
+    "toomanybackports:gray_wool_slab": {
+      "burn_time": 50
+    },
+    "toomanybackports:light_gray_wool_slab": {
+      "burn_time": 50
+    },
+    "toomanybackports:cyan_wool_slab": {
+      "burn_time": 50
+    },
+    "toomanybackports:purple_wool_slab": {
+      "burn_time": 50
+    },
+    "toomanybackports:blue_wool_slab": {
+      "burn_time": 50
+    },
+    "toomanybackports:brown_wool_slab": {
+      "burn_time": 50
+    },
+    "toomanybackports:green_wool_slab": {
+      "burn_time": 50
+    },
+    "toomanybackports:red_wool_slab": {
+      "burn_time": 50
+    },
+    "toomanybackports:black_wool_slab": {
+      "burn_time": 50
+    },
+    "toomanybackports:white_cushion": {
+      "burn_time": 50
+    },
+    "toomanybackports:orange_cushion": {
+      "burn_time": 50
+    },
+    "toomanybackports:magenta_cushion": {
+      "burn_time": 50
+    },
+    "toomanybackports:light_blue_cushion": {
+      "burn_time": 50
+    },
+    "toomanybackports:yellow_cushion": {
+      "burn_time": 50
+    },
+    "toomanybackports:lime_cushion": {
+      "burn_time": 50
+    },
+    "toomanybackports:pink_cushion": {
+      "burn_time": 50
+    },
+    "toomanybackports:gray_cushion": {
+      "burn_time": 50
+    },
+    "toomanybackports:light_gray_cushion": {
+      "burn_time": 50
+    },
+    "toomanybackports:cyan_cushion": {
+      "burn_time": 50
+    },
+    "toomanybackports:purple_cushion": {
+      "burn_time": 50
+    },
+    "toomanybackports:blue_cushion": {
+      "burn_time": 50
+    },
+    "toomanybackports:brown_cushion": {
+      "burn_time": 50
+    },
+    "toomanybackports:green_cushion": {
+      "burn_time": 50
+    },
+    "toomanybackports:red_cushion": {
+      "burn_time": 50
+    },
+    "toomanybackports:black_cushion": {
+      "burn_time": 50
+    }
+  }
+}

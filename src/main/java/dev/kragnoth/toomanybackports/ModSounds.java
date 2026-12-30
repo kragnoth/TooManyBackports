@@ -35,7 +35,10 @@ public final class ModSounds {
     }
 
     static Supplier<SoundEvent> sound(String block, String action) {
-        String name = "block." + block + "." + action;
+        return event("block." + block + "." + action);
+    }
+
+    static Supplier<SoundEvent> event(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(TooManyBackports.MOD_ID, name)));
     }
 }

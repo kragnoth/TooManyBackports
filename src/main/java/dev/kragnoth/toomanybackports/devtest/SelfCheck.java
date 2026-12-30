@@ -26,6 +26,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -33,6 +34,7 @@ import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.neoforged.neoforge.common.ModConfigSpec.BooleanValue;
 import net.neoforged.neoforge.common.NeoForge;
@@ -71,6 +73,10 @@ public final class SelfCheck {
                     ? drops.size() == 2 && drops.stream().anyMatch(d -> d.is(DappledForest.SAPLING.get().asItem())) : dropsItself(drops, block, 1));
                 continue;
             }
+            if (block instanceof BedBlock) { // only the head drops anything
+                expect(name, "foot drops nothing", Block.getDrops(state, level, BlockPos.ZERO, null, null, tool).isEmpty());
+                state = state.setValue(BedBlock.PART, BedPart.HEAD);
+            }
             expect(name, "drops itself once", dropsItself(Block.getDrops(state, level, BlockPos.ZERO, null, null, tool), block, 1));
             expect(name, "right tool works", !state.requiresCorrectToolForDrops() || tool.isCorrectToolForDrops(state));
             if (block instanceof SlabBlock) {
@@ -82,6 +88,7 @@ public final class SelfCheck {
             expect(name, "in walls tag", !(block instanceof WallBlock) || state.is(BlockTags.WALLS));
         }
         checkPoplarWood(server);
+        ItemsCheck.run(server, SelfCheck::expect);
         ForestCheck.run(server, SelfCheck::expect);
         int recipes = recipes(server).size();
         int advancements = advancements(server).size();

@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "toomanybackports:enabled",
+      "id": "toomanybackports:music_disc_flurry"
+    }
+  ],
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:chests/igloo_chest"
+    }
+  ],
+  "table": "toomanybackports:inject/igloo_chest"
+}
