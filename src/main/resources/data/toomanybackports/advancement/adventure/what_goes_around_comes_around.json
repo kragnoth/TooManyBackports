@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "toomanybackports:enabled",
+      "id": "toomanybackports:frostbite"
+    }
+  ],
+  "parent": "minecraft:adventure/kill_a_mob",
+  "criteria": {
+    "kill_frostbite_with_ice_ball": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "toomanybackports:frostbite"
+            }
+          }
+        ],
+        "killing_blow": {
+          "direct_entity": {
+            "type": "toomanybackports:ice_ball"
+          },
+          "tags": [
+            {
+              "expected": true,
+              "id": "minecraft:is_projectile"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "toomanybackports:ice_ball"
+    },
+    "title": {
+      "translate": "advancements.adventure.what_goes_around_comes_around.title"
+    },
+    "description": {
+      "translate": "advancements.adventure.what_goes_around_comes_around.description"
+    }
+  },
+  "sends_telemetry_event": true
+}

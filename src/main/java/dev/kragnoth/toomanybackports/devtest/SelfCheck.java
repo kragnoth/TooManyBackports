@@ -6,6 +6,7 @@ import dev.kragnoth.toomanybackports.DappledForest;
 import dev.kragnoth.toomanybackports.Feature;
 import dev.kragnoth.toomanybackports.ModBlocks;
 import dev.kragnoth.toomanybackports.PoplarWood;
+import dev.kragnoth.toomanybackports.block.BrittleIceBlock;
 import dev.kragnoth.toomanybackports.block.PoplarLeavesBlock;
 import dev.kragnoth.toomanybackports.TooManyBackports;
 import java.util.LinkedHashMap;
@@ -67,6 +68,9 @@ public final class SelfCheck {
             BlockState state = block.defaultBlockState();
             blocks++;
             ItemStack tool = state.is(BlockTags.MINEABLE_WITH_SHOVEL) ? shovel : pick;
+            if (block instanceof BrittleIceBlock) { // needs silk touch, see IceCheck
+                continue;
+            }
             if (block instanceof PoplarLeavesBlock || block instanceof FlowerPotBlock) {
                 var drops = Block.getDrops(state, level, BlockPos.ZERO, null, null, new ItemStack(Items.SHEARS));
                 expect(name, "right special drops", block instanceof FlowerPotBlock
@@ -90,6 +94,7 @@ public final class SelfCheck {
         checkPoplarWood(server);
         ItemsCheck.run(server, SelfCheck::expect);
         ForestCheck.run(server, SelfCheck::expect);
+        IceCheck.run(server, SelfCheck::expect);
         int recipes = recipes(server).size();
         int advancements = advancements(server).size();
         expect("recipes", "all loaded", recipes == Integer.getInteger("toomanybackports.recipes") && advancements == recipes);
@@ -192,7 +197,8 @@ public final class SelfCheck {
 
     private static Set<String> advancements(MinecraftServer server) {
         return server.getAdvancements().getAllAdvancements().stream().map(a -> a.id())
-            .filter(id -> id.getNamespace().equals(TooManyBackports.MOD_ID)).map(Identifier::getPath).collect(Collectors.toSet());
+            .filter(id -> id.getNamespace().equals(TooManyBackports.MOD_ID)).map(Identifier::getPath).filter(path -> path.startsWith("recipes/"))
+            .collect(Collectors.toSet());
     }
 
     private static boolean dropsItself(List<ItemStack> drops, Block block, int count) {

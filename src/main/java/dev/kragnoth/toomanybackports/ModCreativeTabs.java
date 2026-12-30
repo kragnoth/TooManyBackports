@@ -67,6 +67,7 @@ final class ModCreativeTabs {
             insertAfter(event, Items.PALE_OAK_SAPLING, List.of(DappledForest.SAPLING));
             insertAfter(event, Items.RED_MUSHROOM, List.of(DappledForest.SHELF_MUSHROOM));
             insertAfter(event, Items.BUSH, List.of(DappledForest.RED_SHRUB));
+            insertAfter(event, Items.BLUE_ICE, List.of(IceContent.BRITTLE_ICE, IceContent.ICICLE, IceContent.ICE_CRYSTAL));
         } else if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             insertAfter(event, Items.PINK_BED, List.of(SmallItems.STRAW_BED));
             insertAfter(event, Items.PALE_OAK_SHELF, List.of(PoplarWood.SHELF));
@@ -74,6 +75,13 @@ final class ModCreativeTabs {
         } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             insertAfter(event, Items.PALE_OAK_CHEST_BOAT, List.of(PoplarWood.BOAT_ITEM, PoplarWood.CHEST_BOAT_ITEM));
             insertAfter(event, Items.MUSIC_DISC_LAVA_CHICKEN, List.of(SmallItems.MUSIC_DISC_BOUNCE, SmallItems.MUSIC_DISC_FLURRY));
+        } else if (event.getTabKey() == CreativeModeTabs.COMBAT || event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            insertAfter(event, Items.SNOWBALL, List.of(IceContent.ICE_BALL_ITEM));
+        } else if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            insertAfter(event, Items.DROWNED_SPAWN_EGG, List.of(IceContent.FROSTBITE_SPAWN_EGG));
+        }
+        if (!Feature.FREEZING_POTIONS.isEnabled()) { // the game adds every potion there is
+            event.removeIf(IceContent::isFreezingPotion, TabVisibility.PARENT_AND_SEARCH_TABS);
         }
     }
 

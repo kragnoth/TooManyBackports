@@ -23,7 +23,13 @@ public enum Feature {
     CALCITE_BLOCKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Calcite stairs, slab, wall and pillar, polished calcite and its bricks"),
     PACKED_ICE_BRICKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Packed ice bricks and chiseled packed ice"),
     SNOW_BRICKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Snow bricks"),
-    CHISELED_SOULSHALE(Drop.V26_4, Kind.BUILDING_BLOCKS, "Chiseled soulshale");
+    CHISELED_SOULSHALE(Drop.V26_4, Kind.BUILDING_BLOCKS, "Chiseled soulshale"),
+    BRITTLE_ICE(Drop.V26_4, Kind.NATURAL_BLOCKS, "Brittle ice, also where water touches blue ice"),
+    ICE_CRYSTAL(Drop.V26_4, Kind.NATURAL_BLOCKS, "Ice crystals, also where they generate"),
+    ICICLE(Drop.V26_4, Kind.NATURAL_BLOCKS, "Icicles, also where they generate"),
+    FROSTBITE(Drop.V26_4, Kind.MOBS, "The Frostbite, a freezing zombie, and its ice balls. Zombies turn into it in powder snow"),
+    FREEZING_POTIONS(Drop.V26_4, Kind.POTIONS, "Brewing potions and arrows of Freezing"),
+    ICE_CAVES(Drop.V26_4, Kind.BIOMES, "The Ice Caves biome below frozen oceans. Affects chunks generated after the change");
 
     /** The Minecraft version that added the content. */
     public enum Drop {
@@ -47,7 +53,10 @@ public enum Feature {
         PLANTS("Saplings, leaves, mushrooms and other plants"),
         FURNITURE("Things to sit and sleep on"),
         MUSIC("Music discs"),
-        BIOMES("New biomes in the overworld");
+        BIOMES("New biomes in the overworld"),
+        NATURAL_BLOCKS("Ice and other blocks found in the world"),
+        MOBS("Creatures, where they spawn and what they drop"),
+        POTIONS("Potions and tipped arrows");
 
         public final String description;
 

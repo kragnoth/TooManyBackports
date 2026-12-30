@@ -1,0 +1,7 @@
+{
+  "values": {
+    "toomanybackports:frostbite": {
+      "acceptable_villager_distance": 8.0
+    }
+  }
+}
