@@ -18,6 +18,18 @@ NeoForge for 26.4 was still a beta: its API may have moved since.
 | [pitfalls.md](pitfalls.md) | **Read this first.** What breaks, how you notice, what to do forward and back |
 | [data-and-assets.md](data-and-assets.md) | Folders and formats of data packs and resource packs |
 | [classes/](classes/README.md) | Every class that was added, removed, moved or changed, with the changed members, one file for each area |
+| [data/](data/README.md) | The same as JSON for scripts, with a confidence for every entry |
+| [automation.md](automation.md) | What scripts can do in a port, what not, in which order, and how the ones in `tools/` did in tests |
+
+## Porting a mod
+
+```sh
+python3 tools/port_data.py  <mod folder>                  # data packs and resource packs; add --apply to write
+python3 tools/port_java.py  <mod folder> --report open.md # Java sources; add --apply to write
+python3 tools/api_report.py <mod jar> --out changes.md    # what a finished jar uses of the changed API
+```
+
+All of them only show what they would do unless told otherwise. [automation.md](automation.md) has the order of work.
 
 Looking something up:
 
@@ -39,7 +51,9 @@ The scripts need Python 3.10 or newer and nothing else. They read **class files*
 2. ```sh
    python3 tools/diff_classes.py --ref <folder>     # classes/, about a minute and a half
    python3 tools/diff_files.py --ref <folder>       # the tables in data-and-assets.md
+   python3 tools/build_data.py --ref <folder>       # data/, another one and a half minutes
    ```
+   `--cache <file>` keeps the comparison for the next script. Optional for the list of sounds: `sounds/26.1.2.json` and `sounds/26.4.json`, the game's `sounds.json`.
 3. `tools/overrides.json` holds corrections by hand: wrong matches, confirmed ones, and what replaced a removed class.
 
 For another pair of versions change the version names at the top of `compare.py` and `diff_files.py`, and empty `overrides.json`.
