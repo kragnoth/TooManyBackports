@@ -43,7 +43,18 @@ To take something out, revert its commit. The searches, the fixes, the particle 
 - `./gradlew runShotsRides` measures how far the view trails the mouse. Look for `SELFCHECK ride` in its log.
   Riding a pig it was 6.2 degrees without the fix and 0 with it, in a boat 1.3 and 0.
 
-Not tested: a real server with players, and other mods in the same game (for the particle levels see below).
+### With other mods
+
+Both checks above were also run with Create 6.0.11.11, Lithium 0.24.7, ModernFix 5.29.2, FerriteCore 9.0.0, C2ME 0.4.0-alpha.0.103, TerraBlender 26.1.2.0.3,
+Structure Layout Optimizer 1.1.7, Kreno 26.3.2, Clumps 26.1.2.1 and spark, the client also with Sodium 0.9.4, ImmediatelyFast 1.15.5, Entity Culling 1.12.3
+and More Culling 1.7.4. The game starts, and all fixes work but one:
+
+- **`empty_region_files` does nothing with C2ME**, which reads chunk files in its own way. Harmless: it is as without the fix. Without C2ME it works.
+
+Structure searches found the same structures there too, in 1.3 seconds instead of 2.2 with C2ME and 2.5 instead of 4.7 without.
+To repeat it, put the jars in `build/selfcheck/mods` and `build/clientcheck/mods`, and take them out again after.
+
+Not tested: a real server with players, Iris (see below), and the riding camera together with other mods.
 
 ## Particle levels
 
