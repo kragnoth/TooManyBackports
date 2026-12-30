@@ -7,6 +7,7 @@ modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "${mod_name}"
 authors = "Kragnoth"
+credits = "Not affiliated with or endorsed by Mojang or Microsoft. The textures, sounds, structures and other game content from Minecraft 26.2 to 26.4 belong to Mojang Studios and Microsoft."
 description = '''${mod_description}'''
 
 [[mixins]]
