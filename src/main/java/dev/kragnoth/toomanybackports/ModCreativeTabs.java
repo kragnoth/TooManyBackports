@@ -61,7 +61,8 @@ final class ModCreativeTabs {
             insertAfter(event, Items.PINK_CONCRETE, inOrder(ModBlocks.CONCRETE_STAIRS, ModBlocks.CONCRETE_SLABS));
             insertAfter(event, Items.PINK_BED, inOrder(SmallItems.CUSHIONS));
         } else if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
-            insertAfter(event, Items.CALCITE, List.of(ModBlocks.CINNABAR, ModBlocks.SULFUR));
+            insertAfter(event, Items.CALCITE, List.of(ModBlocks.CINNABAR, ModBlocks.SULFUR, SulfurContent.SULFUR_SPIKE,
+                SulfurContent.POTENT_SULFUR));
             insertAfter(event, Items.PALE_OAK_LOG, List.of(PoplarWood.LOG));
             insertAfter(event, Items.PALE_OAK_LEAVES, List.of(DappledForest.RED_LEAVES, DappledForest.ORANGE_LEAVES, DappledForest.YELLOW_LEAVES));
             insertAfter(event, Items.PALE_OAK_SAPLING, List.of(DappledForest.SAPLING));
@@ -73,7 +74,10 @@ final class ModCreativeTabs {
             insertAfter(event, Items.PALE_OAK_HANGING_SIGN, List.of(PoplarWood.SIGN, PoplarWood.HANGING_SIGN));
         } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             insertAfter(event, Items.PALE_OAK_CHEST_BOAT, List.of(PoplarWood.BOAT_ITEM, PoplarWood.CHEST_BOAT_ITEM));
+            insertAfter(event, Items.TADPOLE_BUCKET, List.of(SulfurCubes.BUCKET));
             insertAfter(event, Items.MUSIC_DISC_LAVA_CHICKEN, List.of(SmallItems.MUSIC_DISC_BOUNCE, SmallItems.MUSIC_DISC_FLURRY));
+        } else if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+            insertAfter(event, Items.SNIFFER_SPAWN_EGG, List.of(SulfurCubes.SPAWN_EGG));
         }
     }
 

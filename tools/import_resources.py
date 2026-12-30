@@ -3,7 +3,7 @@
 
 Reads the private decompile in reference-private/. Run from anywhere: python3 tools/import_resources.py
 """
-import fnmatch, json, shutil, sys
+import fnmatch, gzip, json, shutil, struct, sys
 from pathlib import Path
 
 from PIL import Image
@@ -62,8 +62,29 @@ IDS = BLOCKS | ITEMS | ENTITIES
 SOUND_GROUPS = ("block.sulfur.", "block.cinnabar.", "block.packed_ice.", "block.chiseled_soulshale.", "block.poplar_leaves.", "block.shelf_mushroom.", "block.red_shrub.", "block.straw_bed.", "entity.cushion.",
                 *(f"music_disc.{song}" for song in SONGS))
 # Tags for features that aren't backported yet.
-SKIP_TAGS = ("sulfur_cube_archetype/", "sulfur_spike_replaceable_blocks", "washed_away_by_fluids", "blocks_motion_no_leaves",
-             "clonable_maps", "extendable_maps")
+SKIP_TAGS = ("no_wolf_retaliation", "washed_away_by_fluids", "blocks_motion_no_leaves", "clonable_maps", "extendable_maps")
+KEEP_TAGS = ()  # new tags we need although they only have vanilla members
+
+# ---- the sulfur content of 26.2
+BLOCKS |= {"potent_sulfur", "sulfur_spike"}
+ITEMS |= {"sulfur_cube_bucket", "sulfur_cube_spawn_egg"}
+ENTITIES |= {"sulfur_cube"}
+IDS = BLOCKS | ITEMS | ENTITIES | {"sulfur_cube_hot", "bounciness", "friction_modifier", "air_drag_modifier"}
+BIOMES += ["sulfur_caves"]
+TRADES["emerald_sulfur_spike"] = "sulfur_spike"
+PARTICLES += ["sulfur_bubbles", "noxious_gas", "geyser_base", "geyser_poof", "geyser_plume", "sulfur_cube_goo"]
+EXTRA_TEXTURES += tuple(f"entity/sulfur_cube/sulfur_cube_{layer}" for layer in ("outer", "outer_small", "inner", "inner_small"))
+SOUND_GROUPS += ("block.potent_sulfur.", "block.sulfur_spike.", "entity.sulfur_cube.", "entity.small_sulfur_cube.",
+                 "item.bucket.empty_sulfur_cube", "item.bucket.fill_sulfur_cube", "music.overworld.sulfur_caves")
+OUR_TEXTS += ["entity.minecraft.sulfur_cube.content"]
+OTHER_TEXTS += ["advancements.husbandry.uh_oh.title", "advancements.husbandry.uh_oh.description",
+                *(f"death.attack.sulfurCubeHot{end}" for end in ("", ".item", ".player")),
+                *(f"attribute.name.{name}" for name in ("bounciness", "friction_modifier", "air_drag_modifier"))]
+KEEP_TAGS += ("sulfur_cube_", "causes_periodic_geyser_eruptions", "causes_continuous_geyser_eruptions", "not_affected_by_geysers",
+              "concrete", "concrete_powders", "glazed_terracotta")
+# Our placed features for the caves, and the blocks that have to be on for each.
+SULFUR_FEATURES = {"rooted_sulfur_spring": ["sulfur", "potent_sulfur"], "sulfur_pool": ["sulfur", "potent_sulfur"],
+                   "sulfur_spike_cluster": ["sulfur", "sulfur_spike"], "sulfur_spike": ["sulfur", "sulfur_spike"], "glow_lichen": []}
 
 skipped = []  # recipes that need something not backported yet
 
@@ -274,7 +295,7 @@ def import_recipes():
     return len(recipes), count
 
 
-NEW_TAGS = {"block": set(), "item": set(), "entity_type": set()}
+NEW_TAGS = {"block": set(), "item": set(), "entity_type": set(), "damage_type": set()}
 
 
 def tag_or_id(ref, kind):
@@ -290,12 +311,13 @@ def import_tags(kind):
     tags = {n: v for n, v in tags.items() if not n.startswith(SKIP_TAGS)}
     old = {n for n in tags if (OLD / f"data/minecraft/tags/{kind}/{n}.json").exists()}
     known = {p.stem for p in (OLD / "assets/minecraft/items").glob("*.json")} | {p.stem for p in (OLD / "assets/minecraft/blockstates").glob("*.json")}
+    known |= {p.stem for folder in ("damage_type", "loot_table/entities") for p in (OLD / "data/minecraft" / folder).glob("*.json")}
 
     def ours(value):
         return strip(value[1:]) in NEW_TAGS[kind] if value.startswith("#") else strip(value) in IDS
 
     while True:
-        found = {n for n, v in tags.items() if n not in old and any(map(ours, v))}
+        found = {n for n, v in tags.items() if n not in old and (n.startswith(KEEP_TAGS) or any(map(ours, v)))}
         if found == NEW_TAGS[kind]:
             break
         NEW_TAGS[kind] = found
@@ -359,7 +381,7 @@ def old_spawns(attribute):
         for entry in entries:
             count = entry["count"]
             low, high = (count, count) if isinstance(count, int) else (count["min_inclusive"], count["max_inclusive"])
-            spawners[category].append({"type": entry["type"], "minCount": low, "maxCount": high, "weight": entry["weight"]})
+            spawners[category].append({"type": our_id(entry["type"]), "minCount": low, "maxCount": high, "weight": entry["weight"]})
     return spawners
 
 
@@ -367,7 +389,7 @@ def import_worldgen():
     base = f"data/{MOD}/worldgen"
     for name in TREES:
         save(f"{base}/configured_feature/{name}.json", convert_tree(name))
-    ours = {p.stem for p in (ROOT / f"src/main/resources/{base}/placed_feature").glob("*.json")}
+    ours = {p.stem for p in (ROOT / f"src/main/resources/{base}/placed_feature").glob("*.json")} | SULFUR_FEATURES.keys()
     for name in BIOMES:
         biome = load(NEW / f"data/minecraft/worldgen/biome/{name}.json")
         biome["spawners"] = old_spawns(biome["attributes"].pop("minecraft:gameplay/natural_mob_spawns")["argument"])
@@ -380,11 +402,101 @@ def import_worldgen():
                     sys.exit(f"biome {name} needs placed feature {feature}")
         if name == "dappled_forest":  # a surface rule in 26.4, see CoarseDirtFeature
             biome["features"][0].append(f"{MOD}:dappled_forest_coarse_dirt")
+        if name == "sulfur_caves":  # also a surface rule in 26.4, see SulfurBandsFeature
+            biome["features"][0].insert(0, f"{MOD}:sulfur_cave_bands")
+            biome["attributes"]["minecraft:audio/background_music"]["default"]["sound"] = f"{MOD}:music.overworld.sulfur_caves"
         save(f"{base}/biome/{name}.json", biome)
         for path in (NEW / "data/minecraft/tags/worldgen/biome").rglob("*.json"):
             rel = path.relative_to(NEW)
             if f"minecraft:{name}" in load(path)["values"] and (OLD / rel).exists():
                 save(rel, {"values": [f"{MOD}:{b}" for b in BIOMES if f"minecraft:{b}" in load(path)["values"]]})
+
+
+# ---- sulfur: caves, springs and the cube
+
+def old_placement(node):
+    if node["type"] == "minecraft:offset":
+        assert node["x"] == node["z"]
+        return {"type": "minecraft:random_offset", "xz_spread": node["x"], "y_spread": node["y"]}
+    return rewrite(node, our_id)
+
+
+def import_sulfur_caves():
+    base, new = f"data/{MOD}/worldgen", NEW / "data/minecraft/worldgen"
+    noise = load(new / "noise/sulfur_cave_gradient.json")
+    save(f"{base}/noise/sulfur_cave_gradient.json", {"firstOctave": noise["base_octave"], "amplitudes": noise["amplitude_modifiers"]})
+
+    cluster = load(new / "feature/sulfur_spike_cluster.json")
+    cluster = {k.replace("speleothem_block", "dripstone_block").replace("_of_speleothem", "_of_dripstone_column"): v for k, v in cluster.items()
+               if k not in ("type", "base_block", "pointed_block", "replaceable_blocks")}
+    spikes = [{"feature": {"type": f"{MOD}:sulfur_spike", "config": {}}, "placement": [old_placement(p) for p in choice["placement"]]}
+              for choice in load(new / "feature/sulfur_spike.json")["features"]]
+    lichen = load(new / "feature/glow_lichen.json")
+    del lichen["type"]
+    for name, feature in {
+        "sulfur_spike_cluster": {"type": f"{MOD}:sulfur_spike_cluster", "config": cluster},
+        "sulfur_spike": {"type": "minecraft:simple_random_selector", "config": {"features": spikes}},
+        "glow_lichen": {"type": "minecraft:multiface_growth", "config": rewrite(lichen, our_id)},
+        "sulfur_pool": {"type": f"{MOD}:sulfur_pool", "config": {}},
+        "rooted_sulfur_spring": {"type": f"{MOD}:sulfur_spring", "config": {}},
+    }.items():
+        save(f"{base}/configured_feature/{name}.json", feature)
+        placement = [old_placement(p) for p in load(new / f"placed_feature/{name}.json")["placement"]]
+        enabled_only = [{"type": f"{MOD}:enabled", "id": f"{MOD}:{block}"} for block in SULFUR_FEATURES[name]]
+        save(f"{base}/placed_feature/{name}.json", {"feature": f"{MOD}:{name}", "placement": enabled_only + placement})
+
+    version = json.loads((OLD / "version.json").read_text("utf-8"))["world_version"]
+    for path in (NEW / "data/minecraft/structure/spring").glob("*.nbt"):
+        target = OUT / f"data/{MOD}/structure/spring/{path.name}"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(gzip.compress(old_structure(gzip.decompress(path.read_bytes()), version), mtime=0))
+
+
+def import_cube_archetypes():
+    """In 26.4 these are a registry of the game. Ours is one of the mod, so its files are one folder deeper."""
+    def convert(value):
+        name = strip(value)
+        ours = name.startswith(("sulfur_cube", "entity.sulfur_cube", "#minecraft:sulfur_cube")) or "_add_" in name or "_mul_" in name
+        return value.replace("minecraft:", f"{MOD}:") if ours else our_id(value)
+
+    for path in (NEW / "data/minecraft/sulfur_cube_archetype").glob("*.json"):
+        archetype = rewrite(load(path), convert)
+        for entry in archetype.get("location_based_effects", []):
+            effect = entry["effect"]
+            effect["block_state"] = old_provider(effect["block_state"])
+            for predicate in effect["predicate"]["predicates"]:
+                if predicate["type"] == "minecraft:matching_fluids":
+                    del predicate["state"]  # only still water counts as "water" in 26.1.2
+            entry["requirements"] = old_requirements(entry["requirements"])
+        save(f"data/{MOD}/{MOD}/sulfur_cube_archetype/{path.name}", archetype)
+    save(f"data/{MOD}/damage_type/sulfur_cube_hot.json", load(NEW / "data/minecraft/damage_type/sulfur_cube_hot.json"))
+    save(f"data/{MOD}/loot_table/entities/sulfur_cube.json", {"type": "minecraft:entity"})  # only the block inside drops
+
+
+def old_requirements(node):
+    out = {"condition": node["type"], **{k: v for k, v in node.items() if k != "type"}}
+    if "terms" in out:
+        out["terms"] = [old_requirements(term) for term in out["terms"]]
+    if "term" in out:
+        out["term"] = old_requirements(out["term"])
+    if "predicate" in out:
+        out["predicate"] = {strip(k): v for k, v in out["predicate"].items()}
+    return out
+
+
+def old_structure(nbt, version):
+    """Renames our blocks and the palette's keys, which NBT stores as a length and the text, and says which version the file is for."""
+    for block in BLOCKS:
+        old, new = f"minecraft:{block}".encode(), f"{MOD}:{block}".encode()
+        nbt = nbt.replace(struct.pack(">H", len(old)) + old, struct.pack(">H", len(new)) + new)
+    start = nbt.index(b"\x09\x00\x07palette\x0a")
+    later = [nbt.find(key, start + 1) for key in (b"\x09\x00\x06blocks\x0a", b"\x09\x00\x04size\x03", b"\x09\x00\x08entities", b"\x03\x00\x0bDataVersion")]
+    end = min([at for at in later if at > 0], default=len(nbt))
+    palette = nbt[start:end].replace(b"\x08\x00\x02id", b"\x08\x00\x04Name").replace(b"\x0a\x00\x0aproperties", b"\x0a\x00\x0aProperties")
+    nbt = nbt[:start] + palette + nbt[end:]
+    key = b"\x03\x00\x0bDataVersion"
+    at = nbt.index(key) + len(key)
+    return nbt[:at] + struct.pack(">i", version) + nbt[at + 4:]
 
 
 def import_trades():
@@ -470,7 +582,10 @@ def main():
     import_tags("block")
     import_tags("item")
     import_tags("entity_type")
+    import_tags("damage_type")
     import_worldgen()
+    import_sulfur_caves()
+    import_cube_archetypes()
     import_trades()
     import_particles()
     import_songs()

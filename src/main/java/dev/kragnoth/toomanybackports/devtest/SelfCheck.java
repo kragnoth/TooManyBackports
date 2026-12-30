@@ -93,8 +93,9 @@ public final class SelfCheck {
         CommandCheck.run(server, SelfCheck::expect);
         ForestCheck.run(server, SelfCheck::expect);
         CampCheck.run(server, SelfCheck::expect);
+        SulfurCheck.run(server, SelfCheck::expect);
         int recipes = recipes(server).size();
-        int advancements = advancements(server).size();
+        long advancements = advancements(server).stream().filter(id -> id.startsWith("recipes/")).count();
         expect("recipes", "all loaded", recipes == Integer.getInteger("toomanybackports.recipes") && advancements == recipes);
         checkSwitches(server);
         LOGGER.info("SELFCHECK blocks={} recipes={} advancements={} failures={}", blocks, recipes, advancements, failures);
@@ -179,6 +180,9 @@ public final class SelfCheck {
     private static Feature ownerOf(String name) {
         if (name.contains("stew")) {
             return Feature.SHELF_MUSHROOM;
+        }
+        if (name.endsWith("uh_oh")) {
+            return Feature.SULFUR_CUBE;
         }
         String block = name.substring(name.lastIndexOf('/') + 1).replaceFirst("^dye_", "").replaceFirst("_from_.*", "");
         return Feature.of(Identifier.fromNamespaceAndPath(TooManyBackports.MOD_ID, block));

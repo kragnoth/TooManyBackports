@@ -10,6 +10,8 @@ a, b = socket.socket(), socket.socket()
 a.bind(("127.0.0.1", 0)); b.bind(("127.0.0.1", 0))
 print(a.getsockname()[1], b.getsockname()[1])')
 [ -f build/selfcheck/server.properties ] && sed -i "s|^level-type=.*|level-type=minecraft\\:normal|; s|^level-seed=.*|level-seed=26|; s|^server-port=.*|server-port=$port|" build/selfcheck/server.properties
+# A first launch asks about accessibility before it shows the title screen.
+[ -f build/clientcheck/options.txt ] || echo "onboardAccessibility:false" > build/clientcheck/options.txt
 extra=""
 if [ "${1:-}" = --terrablender ]; then
     extra=runTerraBlenderCheck

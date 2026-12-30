@@ -26,6 +26,10 @@ public enum Feature {
     POSTEFFECT_COMMAND(Drop.V26_3, Kind.COMMANDS, "/posteffect, which puts resource pack shaders on a player's screen"),
     ITEM_COMMAND(Drop.V26_3, Kind.COMMANDS, "/item fill and /item override"),
     JUKEBOX_PLAYLISTS(Drop.V26_4, Kind.MUSIC, "Jukeboxes play the discs in a chest on top of them"),
+    SULFUR_CAVES(Drop.V26_2, Kind.BIOMES, "The Sulfur Caves biome, with its pools and the springs above it. Affects chunks generated after the change"),
+    POTENT_SULFUR(Drop.V26_2, Kind.BUILDING_BLOCKS, "Potent sulfur, which makes gas and geysers, also where it generates"),
+    SULFUR_SPIKE(Drop.V26_2, Kind.BUILDING_BLOCKS, "Sulfur spikes, also where they generate"),
+    SULFUR_CUBE(Drop.V26_2, Kind.MOBS, "The Sulfur Cube, its bucket and spawn egg, and where it spawns"),
     CALCITE_BLOCKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Calcite stairs, slab, wall and pillar, polished calcite and its bricks"),
     PACKED_ICE_BRICKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Packed ice bricks and chiseled packed ice"),
     SNOW_BRICKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Snow bricks"),
@@ -55,6 +59,7 @@ public enum Feature {
         MUSIC("Music discs and jukebox playlists"),
         COMMANDS("New commands. Changes apply after /reload"),
         STRUCTURES("New structures, and the maps that lead to them"),
+        MOBS("New mobs, their spawn eggs and what else belongs to them"),
         BIOMES("New biomes in the overworld");
 
         public final String description;

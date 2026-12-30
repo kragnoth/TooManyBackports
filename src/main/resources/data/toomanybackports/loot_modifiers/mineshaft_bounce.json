@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "toomanybackports:enabled",
+      "id": "toomanybackports:music_disc_bounce"
+    }
+  ],
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:chests/abandoned_mineshaft"
+    },
+    {
+      "condition": "minecraft:location_check",
+      "predicate": {
+        "biomes": "toomanybackports:sulfur_caves"
+      }
+    }
+  ],
+  "table": "toomanybackports:inject/mineshaft_bounce"
+}

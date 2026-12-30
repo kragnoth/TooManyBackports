@@ -20,6 +20,8 @@ public class TooManyBackports {
         JukeboxPlaylist.register(modBus);
         Camps.register(modBus);
         PoplarWood.register(modBus);
+        SulfurContent.register(modBus);
+        SulfurCubes.register(modBus);
         ModSounds.SOUNDS.register(modBus);
         ModBlocks.BLOCKS.register(modBus);
         ModBlocks.ITEMS.register(modBus);

@@ -211,14 +211,14 @@ final class ItemsCheck {
         expect.that("music_disc_flurry", "is in about 30% of igloo chests", found > 240 && found < 360);
     }
 
-    private static FakePlayer player(ServerLevel level) {
+    static FakePlayer player(ServerLevel level) {
         FakePlayer player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "tester"));
         player.snapTo(Vec3.atBottomCenterOf(SPOT));
         return player;
     }
 
     /** Entities only show up in chunks that are fully running. */
-    private static void load(MinecraftServer server, ServerLevel level) {
+    static void load(MinecraftServer server, ServerLevel level) {
         level.setChunkForced(SPOT.getX() >> 4, SPOT.getZ() >> 4, true);
         long end = System.nanoTime() + 20_000_000_000L;
         server.managedBlock(() -> level.isPositionEntityTicking(SPOT) || System.nanoTime() > end);
