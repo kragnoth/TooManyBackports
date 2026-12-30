@@ -103,11 +103,11 @@ public final class ModBlocks {
             register(feature, name + "_wall", WallBlock::new, () -> Properties.ofFullCopy(base.get()).forceSolidOn()));
     }
 
-    private static DeferredBlock<Block> stairs(Feature feature, String name, Supplier<? extends Block> base) {
+    static DeferredBlock<Block> stairs(Feature feature, String name, Supplier<? extends Block> base) {
         return register(feature, name + "_stairs", p -> new StairBlock(base.get().defaultBlockState(), p), () -> Properties.ofFullCopy(base.get()));
     }
 
-    private static DeferredBlock<Block> slab(Feature feature, String name, Supplier<? extends Block> base) {
+    static DeferredBlock<Block> slab(Feature feature, String name, Supplier<? extends Block> base) {
         return register(feature, name + "_slab", SlabBlock::new, () -> Properties.ofFullCopy(base.get()));
     }
 
@@ -119,9 +119,15 @@ public final class ModBlocks {
         return register(feature, name, Block::new, properties);
     }
 
-    private static DeferredBlock<Block> register(Feature feature, String name, Function<Properties, Block> factory, Supplier<Properties> properties) {
-        DeferredBlock<Block> block = BLOCKS.registerBlock(name, factory, properties);
+    static DeferredBlock<Block> register(Feature feature, String name, Function<Properties, Block> factory, Supplier<Properties> properties) {
+        DeferredBlock<Block> block = registerWithoutItem(feature, name, factory, properties);
         ITEMS.registerSimpleBlockItem(block);
+        return block;
+    }
+
+    static DeferredBlock<Block> registerWithoutItem(Feature feature, String name, Function<Properties, Block> factory,
+        Supplier<Properties> properties) {
+        DeferredBlock<Block> block = BLOCKS.registerBlock(name, factory, properties);
         feature.own(block.getId());
         return block;
     }

@@ -54,12 +54,19 @@ final class ModCreativeTabs {
             items.add(ModBlocks.POLISHED_CALCITE_BRICKS);
             items.addAll(ModBlocks.POLISHED_CALCITE_BRICK_CUTS.all());
             items.add(ModBlocks.CHISELED_SOULSHALE);
+            insertAfter(event, Items.PALE_OAK_BUTTON, PoplarWood.BUILDING_BLOCKS);
             insertAfter(event, Items.CUT_RED_SANDSTONE_SLAB, items);
         } else if (event.getTabKey() == CreativeModeTabs.COLORED_BLOCKS) {
             insertAfter(event, Items.PINK_WOOL, inOrder(ModBlocks.WOOL_STAIRS, ModBlocks.WOOL_SLABS));
             insertAfter(event, Items.PINK_CONCRETE, inOrder(ModBlocks.CONCRETE_STAIRS, ModBlocks.CONCRETE_SLABS));
         } else if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             insertAfter(event, Items.CALCITE, List.of(ModBlocks.CINNABAR, ModBlocks.SULFUR));
+            insertAfter(event, Items.PALE_OAK_LOG, List.of(PoplarWood.LOG));
+        } else if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            insertAfter(event, Items.PALE_OAK_SHELF, List.of(PoplarWood.SHELF));
+            insertAfter(event, Items.PALE_OAK_HANGING_SIGN, List.of(PoplarWood.SIGN, PoplarWood.HANGING_SIGN));
+        } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            insertAfter(event, Items.PALE_OAK_CHEST_BOAT, List.of(PoplarWood.BOAT_ITEM, PoplarWood.CHEST_BOAT_ITEM));
         }
     }
 

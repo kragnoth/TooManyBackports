@@ -19,6 +19,7 @@ neoForge {
             programArgument '--nogui'
             gameDirectory = file('build/selfcheck')
             systemProperty 'toomanybackports.selfcheck', 'true'
+            systemProperty 'toomanybackports.recipes', fileTree('mojang-resources/data/toomanybackports/recipe').files.size().toString()
         }
         // Loads the client to the title screen, then stops: missing models and textures show up in its log.
         clientCheck {

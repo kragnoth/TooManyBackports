@@ -11,6 +11,7 @@ public enum Feature {
     SULFUR(Drop.V26_2, Kind.BUILDING_BLOCKS, "Sulfur and its polished, brick and chiseled blocks"),
     WOOL_STAIRS_AND_SLABS(Drop.V26_3, Kind.BUILDING_BLOCKS, "Wool stairs and slabs"),
     CONCRETE_STAIRS_AND_SLABS(Drop.V26_3, Kind.BUILDING_BLOCKS, "Concrete stairs and slabs"),
+    POPLAR_WOOD(Drop.V26_3, Kind.WOOD, "Poplar logs, planks and everything made from them, boats included"),
     CALCITE_BLOCKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Calcite stairs, slab, wall and pillar, polished calcite and its bricks"),
     PACKED_ICE_BRICKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Packed ice bricks and chiseled packed ice"),
     SNOW_BRICKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Snow bricks"),
@@ -33,7 +34,8 @@ public enum Feature {
 
     /** What sort of content it is. */
     public enum Kind {
-        BUILDING_BLOCKS("Decorative blocks and their stairs, slabs and walls");
+        BUILDING_BLOCKS("Decorative blocks and their stairs, slabs and walls"),
+        WOOD("Sets of wooden blocks, signs and boats");
 
         public final String description;
 

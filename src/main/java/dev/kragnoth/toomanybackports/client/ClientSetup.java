@@ -1,0 +1,33 @@
+package dev.kragnoth.toomanybackports.client;
+
+import dev.kragnoth.toomanybackports.PoplarWood;
+import dev.kragnoth.toomanybackports.TooManyBackports;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.object.boat.BoatModel;
+import net.minecraft.client.renderer.entity.BoatRenderer;
+import net.minecraft.resources.Identifier;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+
+@Mod(value = TooManyBackports.MOD_ID, dist = Dist.CLIENT)
+public class ClientSetup {
+    private static final ModelLayerLocation POPLAR_BOAT = layer("boat/poplar");
+    private static final ModelLayerLocation POPLAR_CHEST_BOAT = layer("chest_boat/poplar");
+
+    public ClientSetup(IEventBus modBus) {
+        modBus.addListener((EntityRenderersEvent.RegisterLayerDefinitions event) -> {
+            event.registerLayerDefinition(POPLAR_BOAT, BoatModel::createBoatModel);
+            event.registerLayerDefinition(POPLAR_CHEST_BOAT, BoatModel::createChestBoatModel);
+        });
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
+            event.registerEntityRenderer(PoplarWood.BOAT.get(), context -> new BoatRenderer(context, POPLAR_BOAT));
+            event.registerEntityRenderer(PoplarWood.CHEST_BOAT.get(), context -> new BoatRenderer(context, POPLAR_CHEST_BOAT));
+        });
+    }
+
+    private static ModelLayerLocation layer(String name) {
+        return new ModelLayerLocation(Identifier.fromNamespaceAndPath(TooManyBackports.MOD_ID, name), "main");
+    }
+}

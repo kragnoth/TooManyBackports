@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import dev.kragnoth.toomanybackports.Config;
 import dev.kragnoth.toomanybackports.Feature;
 import dev.kragnoth.toomanybackports.ModBlocks;
+import dev.kragnoth.toomanybackports.PoplarWood;
 import dev.kragnoth.toomanybackports.TooManyBackports;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -12,13 +13,19 @@ import java.util.Set;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
@@ -65,12 +72,38 @@ public final class SelfCheck {
             expect(name, "in stairs tag", !(block instanceof StairBlock) || state.is(BlockTags.STAIRS));
             expect(name, "in walls tag", !(block instanceof WallBlock) || state.is(BlockTags.WALLS));
         }
+        checkPoplarWood(server);
         int recipes = recipes(server).size();
         int advancements = advancements(server).size();
-        expect("recipes", "all loaded", recipes == 248 && advancements == 248);
+        expect("recipes", "all loaded", recipes == Integer.getInteger("toomanybackports.recipes") && advancements == recipes);
         checkSwitches(server);
         LOGGER.info("SELFCHECK blocks={} recipes={} advancements={} failures={}", blocks, recipes, advancements, failures);
         server.halt(false);
+    }
+
+    private static void checkPoplarWood(MinecraftServer server) {
+        var level = server.overworld();
+        BlockPos pos = new BlockPos(0, 100, 0);
+        BlockState log = PoplarWood.LOG.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X);
+        BlockState stripped = AxeItem.getAxeStrippingState(log);
+        expect("poplar_log", "axe strips it and keeps its direction",
+            stripped != null && stripped.is(PoplarWood.STRIPPED_LOG.get()) && stripped.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.X);
+        expect("poplar_wood", "axe strips it", AxeItem.getAxeStrippingState(PoplarWood.WOOD.get().defaultBlockState()) != null);
+        for (ItemLike item : List.<ItemLike>of(PoplarWood.LOG, PoplarWood.PLANKS, PoplarWood.SLAB, PoplarWood.SIGN, PoplarWood.DOOR, PoplarWood.BOAT_ITEM)) {
+            expect(item.asItem().toString(), "burns as fuel", new ItemStack(item).getBurnTime(null, server.fuelValues()) > 0);
+        }
+        expect("poplar_planks", "catches fire", PoplarWood.PLANKS.get().defaultBlockState().isFlammable(level, pos, Direction.UP));
+        for (var block : List.of(PoplarWood.SIGN, PoplarWood.WALL_SIGN, PoplarWood.HANGING_SIGN, PoplarWood.WALL_HANGING_SIGN, PoplarWood.SHELF)) {
+            level.setBlock(pos, block.get().defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            var entity = level.getBlockEntity(pos);
+            expect(block.toString(), "has working block data", entity != null && entity.isValidBlockState(block.get().defaultBlockState()));
+            level.removeBlock(pos, false);
+        }
+        for (var type : List.of(PoplarWood.BOAT.get(), PoplarWood.CHEST_BOAT.get())) {
+            var boat = type.create(level, EntitySpawnReason.COMMAND);
+            expect(type.toString(), "is a boat that drops its item", boat != null && boat.is(EntityTypeTags.BOAT) == (type == PoplarWood.BOAT.get())
+                && boat.getPickResult() != null && Feature.of(boat.getPickResult().typeHolder().unwrapKey().orElseThrow().identifier()) == Feature.POPLAR_WOOD);
+        }
     }
 
     /** Turns off each config switch in turn, reloads, and compares what is left with what should be. */
@@ -109,13 +142,13 @@ public final class SelfCheck {
             expect(label, "right recipes", left.equals(filter(allRecipes, stays)));
             expect(label, "right recipe unlocks", advancements(server).equals(filter(allAdvancements, stays)));
             int shown = 0;
-            for (var holder : ModBlocks.BLOCKS.getEntries()) {
+            for (var holder : ModBlocks.ITEMS.getEntries()) {
                 var stack = new ItemStack(holder.get());
                 boolean inTab = CreativeModeTabs.allTabs().stream().anyMatch(tab -> tab.contains(stack));
                 shown += inTab ? 1 : 0;
                 expect(label, holder.getId().getPath() + " in creative tabs only if on", inTab == stays.test(holder.getId().getPath()));
             }
-            LOGGER.info("SELFCHECK {}: {} recipes, {} blocks in creative tabs", label, left.size(), shown);
+            LOGGER.info("SELFCHECK {}: {} recipes, {} items in creative tabs", label, left.size(), shown);
             if (value != null) {
                 value.set(true);
             }

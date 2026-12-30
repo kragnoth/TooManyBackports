@@ -9,6 +9,7 @@ cat > build/check-run.sh <<'R'
 exec ./gradlew runSelfCheck runClientCheck --continue --console=plain --parallel --max-workers=4 --configuration-cache
 R
 chmod +x build/check-run.sh
+./gradlew compileJava -q --console=plain > build/compile.log 2>&1 || { grep -A3 "error:" build/compile.log; echo "does not compile"; exit 1; }
 timeout 240 dbus-run-session kwin_wayland --virtual --width 1280 --height 720 --no-lockscreen --xwayland \
     -s "wayland-tmb-$$" --exit-with-session "$PWD/build/check-run.sh" > build/check.log 2>&1
 status=0
