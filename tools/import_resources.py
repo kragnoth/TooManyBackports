@@ -58,11 +58,32 @@ OTHER_TEXTS += [key for key in json.loads((NEW / "assets/minecraft/lang/en_us.js
 ITEMS |= set(camps.MAPS)
 EXTRA_TEXTURES += tuple(f"map/decorations/{name}" for name in camps.MARKERS)
 OTHER_TEXTS += [key for key in json.loads((NEW / "assets/minecraft/lang/en_us.json").read_text("utf-8")) if key.endswith("_camp_map") and key.startswith("filled_map.")]
+# The ice update. Tags new in 26.4 that only list vanilla blocks have to be asked for by name.
+BLOCKS |= {"brittle_ice", "ice_crystal", "icicle"}
+TRADES |= {"emerald_ice_crystal": "ice_crystal", "emerald_icicle": "icicle"}
+FORCED_TAGS = {"block": {"melts_icicle_above", "triggers_ambient_ice_crystal_sounds", "large_icicle_replaceable", "ice_crevasse_replaceables",
+                         "ice_cave_ore_replaceables", "height_specific_ore_replaceables"}}
+BIOMES.append("ice_caves")
+# Placed features of the Ice Caves, and the block that has to be on for them to generate.
+ICE_FEATURES = {"ice_cave_ore_*": None, "large_icicle": None, "snow_layers": None, "ice_crystals": "ice_crystal", "icicle_cluster": "icicle",
+                "ice_crevasse": "brittle_ice"}
+ALIASED_SOUNDS = {"music.overworld.sulfur_caves": "music.overworld.ice_caves"}  # 26.4 plays the same list in both
+ITEMS |= {"ice_ball", "frostbite_spawn_egg"}
+ENTITIES |= {"ice_ball", "frostbite"}
+MOB_LOOT = ["frostbite"]
+PARTICLES.append("freezing")
+EXTRA_TEXTURES += ("mob_effect/freezing", "entity/zombie/frostbite", "entity/zombie/frostbite_baby", "entity/zombie/frostbite_outer_layer")
+OUR_TEXTS.append("effect.minecraft.freezing")
+OTHER_TEXTS += [f"advancements.adventure.what_goes_around_comes_around.{part}" for part in ("title", "description")]
+POTIONS = ["freezing"]
+ICE_SOUNDS = ("block.brittle_ice.", "block.ice_crystal.", "block.icicle.", "entity.frostbite.", "entity.ice_ball.", "entity.parrot.imitate.frostbite",
+              "entity.zombie.converted_to_frostbite", "entity.drowned.converted_to_zombie", "event.mob_effect.freezing")
 IDS = BLOCKS | ITEMS | ENTITIES
 SOUND_GROUPS = ("block.sulfur.", "block.cinnabar.", "block.packed_ice.", "block.chiseled_soulshale.", "block.poplar_leaves.", "block.shelf_mushroom.", "block.red_shrub.", "block.straw_bed.", "entity.cushion.",
-                *(f"music_disc.{song}" for song in SONGS))
+                *(f"music_disc.{song}" for song in SONGS), *ICE_SOUNDS)
 # Tags for features that aren't backported yet.
-SKIP_TAGS = ("no_wolf_retaliation", "washed_away_by_fluids", "blocks_motion_no_leaves", "clonable_maps", "extendable_maps")
+SKIP_TAGS = ("no_wolf_retaliation", "washed_away_by_fluids", "blocks_motion_no_leaves", "clonable_maps", "extendable_maps",
+             "dangerous_for_teleportation", "enderman_does_not_teleport_to", "cat_does_not_teleport_to", "pathfinding/")
 KEEP_TAGS = ()  # new tags we need although they only have vanilla members
 
 # ---- the sulfur content of 26.2
@@ -154,6 +175,8 @@ def asset_ref(ref):
         if kind == "models" and (NEW / other).exists() and not (OLD / other).exists():
             (OUT / f"assets/{MOD}/textures/{name}.png").parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(NEW / other, OUT / f"assets/{MOD}/textures/{name}.png")
+            if (NEW / f"{other}.mcmeta").exists():
+                shutil.copyfile(NEW / f"{other}.mcmeta", OUT / f"assets/{MOD}/textures/{name}.png.mcmeta")
         return f"{MOD}:{name}"
     return ref
 
@@ -195,6 +218,8 @@ def old_function(node):
     kind = node["type"]
     if kind == "minecraft:set_count":
         return {"function": kind, "count": node["count"], "add": node.get("add", False), **old_conditions(node)}
+    if kind == "minecraft:enchanted_count_increase":
+        return {"function": kind, "enchantment": node["enchantment"], "count": node["count"], **old_conditions(node)}
     if kind == "minecraft:explosion_decay":
         return {"function": kind, **old_conditions(node)}
     sys.exit(f"can't convert loot modifier {kind}")
@@ -213,11 +238,11 @@ def old_entry(node):
     return out
 
 
-def convert_loot(name):
+def convert_loot(name, kind="blocks"):
     """26.4 loot tables use new field names. Stops on anything it doesn't know rather than guess."""
-    table = load(NEW / f"data/minecraft/loot_table/blocks/{name}.json")
+    table = load(NEW / f"data/minecraft/loot_table/{kind}/{name}.json")
     pools = [{"rolls": p["rolls"], "bonus_rolls": 0.0, "entries": [old_entry(e) for e in p["entries"]], **old_conditions(p)} for p in table["pools"]]
-    return {"type": table["type"], "pools": pools, "random_sequence": f"{MOD}:blocks/{name}"}
+    return {"type": table["type"], "pools": pools, "random_sequence": f"{MOD}:{kind}/{name}"}
 
 
 # ---- signs: 26.4 draws them as block models, 26.1.2 with the older 64x32 textures. Same art, packed differently.
@@ -317,7 +342,7 @@ def import_tags(kind):
         return strip(value[1:]) in NEW_TAGS[kind] if value.startswith("#") else strip(value) in IDS
 
     while True:
-        found = {n for n, v in tags.items() if n not in old and (n.startswith(KEEP_TAGS) or any(map(ours, v)))}
+        found = {n for n, v in tags.items() if n not in old and (n.startswith(KEEP_TAGS) or n in FORCED_TAGS.get(kind, ()) or any(map(ours, v)))}
         if found == NEW_TAGS[kind]:
             break
         NEW_TAGS[kind] = found
@@ -385,15 +410,68 @@ def old_spawns(attribute):
     return spawners
 
 
+def flat_rules(rule):
+    """26.1.2 has no any_of, all_of or height_match for ores: yields one simple rule each, with the heights it holds for."""
+    kind = strip(rule["predicate_type"])
+    if kind == "any_of":
+        for part in rule["rules"]:
+            yield from flat_rules(part)
+    elif kind == "all_of":
+        height, other = rule["rules"]
+        assert height["predicate_type"] == "minecraft:height_match", rule
+        for simple, limits in flat_rules(other):
+            yield simple, {**limits, "min_y": height["min_inclusive"], "max_y": height["max_inclusive"]}
+    else:
+        assert kind == "tag_match", rule
+        yield {**rule, "tag": f"{MOD}:{strip(rule['tag'])}" if strip(rule["tag"]) in NEW_TAGS["block"] else rule["tag"]}, {}
+
+
+def convert_ore(feature):
+    parts = [part["feature"] for part in feature["features"]] if feature["type"] == "minecraft:sequence" else [feature]
+    veins = [{"size": part["size"], "discard_chance_on_air_exposure": part["discard_chance_on_air_exposure"],
+              "targets": [{"state": old_state(target["state"]), "target": rule, **limits}
+                          for target in part["targets"] for rule, limits in flat_rules(target["target"])]} for part in parts]
+    return {"type": f"{MOD}:ore_veins", "config": {"veins": veins}}
+
+
+def old_placement(node):
+    if node["type"] == "minecraft:offset":
+        assert node["x"] == node["z"], node
+        return {"type": "minecraft:random_offset", "xz_spread": node["x"], "y_spread": node["y"]}
+    return rewrite(node, lambda s: f"{MOD}:{strip(s)}" if strip(s) in NEW_TAGS["block"] else our_id(s))
+
+
+def import_ice_features(base):
+    names = {p.stem: owner for pattern, owner in ICE_FEATURES.items() for p in (NEW / "data/minecraft/worldgen/placed_feature").glob(f"{pattern}.json")}
+    for name, owner in names.items():
+        placed = load(NEW / f"data/minecraft/worldgen/placed_feature/{name}.json")
+        feature = strip(placed["feature"])
+        filters = [{"type": f"{MOD}:enabled", "id": f"{MOD}:{owner}"}] if owner else []
+        save(f"{base}/placed_feature/{name}.json", {"feature": f"{MOD}:{feature}", "placement": filters + [old_placement(p) for p in placed["placement"]]})
+        config = load(NEW / f"data/minecraft/worldgen/feature/{feature}.json")
+        if feature.startswith("ice_cave_ore_"):
+            save(f"{base}/configured_feature/{feature}.json", convert_ore(config))
+        elif config["type"] == "minecraft:simple_block":
+            save(f"{base}/configured_feature/{feature}.json", {"type": config["type"], "config": {"to_place": old_provider(config["to_place"])}})
+        else:  # our own class, see worldgen/IceCaves
+            save(f"{base}/configured_feature/{feature}.json", {"type": f"{MOD}:{feature}", "config": {}})
+    return set(names)
+
+
 def import_worldgen():
     base = f"data/{MOD}/worldgen"
     for name in TREES:
         save(f"{base}/configured_feature/{name}.json", convert_tree(name))
-    ours = {p.stem for p in (ROOT / f"src/main/resources/{base}/placed_feature").glob("*.json")} | SULFUR_FEATURES.keys()
+    ours = {p.stem for p in (ROOT / f"src/main/resources/{base}/placed_feature").glob("*.json")} | SULFUR_FEATURES.keys() | import_ice_features(base)
     for name in BIOMES:
         biome = load(NEW / f"data/minecraft/worldgen/biome/{name}.json")
         biome["spawners"] = old_spawns(biome["attributes"].pop("minecraft:gameplay/natural_mob_spawns")["argument"])
+        for entry in (e for entries in biome["spawners"].values() for e in entries):
+            entry["type"] = our_id(entry["type"])
         biome["spawn_costs"] = {}
+        for music in biome["attributes"].get("minecraft:audio/background_music", {}).values():
+            alias = ALIASED_SOUNDS.get(strip(music["sound"]))
+            music["sound"] = f"{MOD}:{alias}" if alias else music["sound"]
         for step in biome["features"]:
             for i, feature in enumerate(step):
                 if strip(feature) in ours:
@@ -413,13 +491,6 @@ def import_worldgen():
 
 
 # ---- sulfur: caves, springs and the cube
-
-def old_placement(node):
-    if node["type"] == "minecraft:offset":
-        assert node["x"] == node["z"]
-        return {"type": "minecraft:random_offset", "xz_spread": node["x"], "y_spread": node["y"]}
-    return rewrite(node, our_id)
-
 
 def import_sulfur_caves():
     base, new = f"data/{MOD}/worldgen", NEW / "data/minecraft/worldgen"
@@ -530,7 +601,8 @@ def import_songs():
 def import_sounds():
     result = {}
     for event, spec in load(NEW_DL / "minecraft/sounds.json").items():
-        if not event.startswith(SOUND_GROUPS):
+        names = [event] * event.startswith(SOUND_GROUPS) + [alias for old, alias in ALIASED_SOUNDS.items() if old == event]
+        if not names:
             continue
         entries = []
         for sound in spec["sounds"]:
@@ -541,7 +613,7 @@ def import_sounds():
                 shutil.copyfile(NEW_DL / f"minecraft/sounds/{name}.ogg", target)
                 name = f"{MOD}:{name}"
             entries.append(name if isinstance(sound, str) else {**sound, "name": name})
-        result[event] = {**spec, "sounds": entries}
+        result |= {name: {**spec, "sounds": entries} for name in names}
     save(f"assets/{MOD}/sounds.json", result)
     return len(result)
 
@@ -557,6 +629,10 @@ def import_lang():
         ours |= {f"biome.{MOD}.{b}": lang[f"biome.minecraft.{b}"] for b in BIOMES if f"biome.minecraft.{b}" in lang}
         ours |= {key: lang[key] for key in subtitles + OTHER_TEXTS if key in lang and key not in known}
         ours |= {key.replace(".minecraft.", f".{MOD}."): lang[key] for key in OUR_TEXTS if key in lang}
+        for potion in POTIONS:
+            for item in ("potion", "splash_potion", "lingering_potion", "tipped_arrow"):
+                if (key := f"item.minecraft.{item}.effect.{potion}") in lang:
+                    ours[f"item.minecraft.{item}.effect.{MOD}.{potion}"] = lang[key]
         if ours:
             save(f"assets/{MOD}/lang/{path.name}", ours)
 
@@ -574,6 +650,8 @@ def main():
             save(f"assets/{MOD}/{kind}/{name}.json", rewrite(load(NEW / f"assets/minecraft/{kind}/{name}.json"), asset_ref))
         if name in BLOCKS - WALL_BLOCKS:
             save(f"data/{MOD}/loot_table/blocks/{name}.json", convert_loot(name))
+    for name in MOB_LOOT:
+        save(f"data/{MOD}/loot_table/entities/{name}.json", convert_loot(name, "entities"))
     import_signs()
     for name in EXTRA_TEXTURES:
         target = OUT / f"assets/{MOD}/textures/{name}.png"
