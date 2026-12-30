@@ -22,6 +22,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -38,14 +39,16 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 
-/** Development only: shows each bug with its fix off and none with it on. */
+/** Development only: shows each bug with its fix off and none with it on, and compares structure searches both ways. */
 final class FixCheck {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final BlockPos SPOT = new BlockPos(8, 240, 8);
+    private static final int PLACES = 20;
 
     private final MinecraftServer server;
     private final ServerLevel level;
@@ -60,6 +63,7 @@ final class FixCheck {
     static void run(MinecraftServer server, SelfCheck.Expect expect) {
         ItemsCheck.load(server, server.overworld());
         FixCheck check = new FixCheck(server, expect);
+        check.structures();
         check.featureOrder();
         check.furnace();
         check.inhabitedTime();
@@ -75,6 +79,43 @@ final class FixCheck {
         value.set(false);
         expect.that(feature.name(), "not: " + what + ", when off", !test.getAsBoolean());
         value.set(before);
+    }
+
+    /** Every structure in the dimensions it can be in, those of other mods too. */
+    private void structures() {
+        var structures = server.registryAccess().lookupOrThrow(Registries.STRUCTURE);
+        var value = Config.FEATURES.get(Feature.FASTER_STRUCTURE_SEARCH);
+        for (var key : List.of(Level.OVERWORLD, Level.NETHER, Level.END)) {
+            ServerLevel dimension = server.getLevel(key);
+            var biomes = dimension.getChunkSource().getGenerator().getBiomeSource().possibleBiomes();
+            var possible = structures.listElements().filter(structure -> structure.value().biomes().stream().anyMatch(biomes::contains)).toList();
+            long[] nanos = new long[2];
+            List<List<String>> found = List.of(new ArrayList<>(), new ArrayList<>());
+            RandomSource random = RandomSource.create(77);
+            for (var structure : possible) {
+                for (int i = 0; i < PLACES; i++) {
+                    // Both ways at every place, taking turns at going first.
+                    ChunkPos chunk = new ChunkPos(random.nextInt(4000) - 2000, random.nextInt(4000) - 2000);
+                    for (int turn = 0; turn < 2; turn++) {
+                        int on = (i + turn) % 2;
+                        value.set(on == 1);
+                        long start = System.nanoTime();
+                        var context = new Structure.GenerationContext(server.registryAccess(), dimension.getChunkSource().getGenerator(),
+                            dimension.getChunkSource().getGenerator().getBiomeSource(), dimension.getChunkSource().randomState(),
+                            server.getStructureManager(), dimension.getSeed(), chunk, dimension, structure.value().biomes()::contains);
+                        var stub = structure.value().findValidGenerationPoint(context);
+                        nanos[on] += System.nanoTime() - start;
+                        found.get(on).add(structure.key().identifier() + " " + chunk + " " + stub.map(at -> at.position() + " "
+                            + at.getPiecesBuilder().build().pieces().stream().map(piece -> piece.getBoundingBox().toString()).toList().hashCode()).orElse("no"));
+                    }
+                }
+            }
+            value.set(true);
+            LOGGER.info("SELFCHECK {} structures in {}: {} found, {} ms without and {} ms with the faster search", possible.size(), key.identifier().getPath(),
+                found.get(0).stream().filter(place -> !place.endsWith(" no")).count(), nanos[0] / 1_000_000, nanos[1] / 1_000_000);
+            expect.that(key.identifier().getPath(), "has structures to find", !found.get(0).stream().allMatch(place -> place.endsWith(" no")));
+            expect.that(key.identifier().getPath(), "same structures either way", found.get(0).equals(found.get(1)));
+        }
     }
 
     private void featureOrder() {

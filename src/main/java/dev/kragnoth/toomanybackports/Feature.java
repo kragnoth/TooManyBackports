@@ -52,6 +52,7 @@ public enum Feature {
     SHORTER_STEERING_BOOSTS(Drop.V26_4, Kind.VANILLA_TWEAKS, false, "Carrots and fungi on a stick boost for 7 to 35 seconds instead of 7 to 49"),
     NO_BEDROCK_TELEPORTS(Drop.V26_3, Kind.VANILLA_TWEAKS, false, "Endermen and shulkers don't teleport onto bedrock"),
     RIDING_ENDERMEN(Drop.V26_3, Kind.VANILLA_TWEAKS, false, "Projectiles hurt Endermen that ride something"),
+    FASTER_STRUCTURE_SEARCH(Drop.V26_4, Kind.PERFORMANCE, "/locate, explorer maps and new chunks rule out places for structures faster. Finds the same structures"),
     FEATURE_ORDER(Drop.V26_3, Kind.BUG_FIXES, "Features with the same contents don't cause \"Feature order cycle found\". Can move some decorations in new chunks"),
     FURNACE_RECIPES(Drop.V26_4, Kind.BUG_FIXES, "Breaking a furnace doesn't disconnect you when one of its recipes changed to another kind"),
     WAYPOINT_UPDATES(Drop.V26_3, Kind.BUG_FIXES, "News about an unknown waypoint doesn't disconnect you"),

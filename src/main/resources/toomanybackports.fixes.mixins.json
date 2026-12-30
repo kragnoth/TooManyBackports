@@ -2,7 +2,9 @@
   "required": false,
   "package": "dev.kragnoth.toomanybackports.mixin.fixes",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["AbstractFurnaceBlockEntityMixin", "AbstractHurtingProjectileMixin", "FeatureSorterMixin", "InhabitedTimeMixin", "MobMixin", "RegionFileStorageMixin", "TamableAnimalMixin"],
+  "mixins": ["AbstractFurnaceBlockEntityMixin", "AbstractHurtingProjectileMixin", "FeatureSorterMixin", "InhabitedTimeMixin", "JigsawPlacementMixin",
+    "MansionAndEndCityMixin", "MobMixin", "OceanMonumentStructureMixin", "RegionFileStorageMixin", "SinglePieceStructureMixin", "StructureMixin",
+    "TamableAnimalMixin"],
   "client": ["AbstractBoatMixin", "AbstractSliderButtonMixin", "AbstractWidgetMixin", "ClientWaypointManagerMixin", "LocalPlayerMixin"],
   "injectors": { "defaultRequire": 0 }
 }
