@@ -1,0 +1,77 @@
+package dev.kragnoth.toomanybackports;
+
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+import net.minecraft.resources.Identifier;
+
+/** A group of backported content that can be turned off by itself, by the drop that added it, or by its kind. */
+public enum Feature {
+    CINNABAR(Drop.V26_2, Kind.BUILDING_BLOCKS, "Cinnabar and its polished, brick and chiseled blocks"),
+    SULFUR(Drop.V26_2, Kind.BUILDING_BLOCKS, "Sulfur and its polished, brick and chiseled blocks"),
+    WOOL_STAIRS_AND_SLABS(Drop.V26_3, Kind.BUILDING_BLOCKS, "Wool stairs and slabs"),
+    CONCRETE_STAIRS_AND_SLABS(Drop.V26_3, Kind.BUILDING_BLOCKS, "Concrete stairs and slabs"),
+    CALCITE_BLOCKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Calcite stairs, slab, wall and pillar, polished calcite and its bricks"),
+    PACKED_ICE_BRICKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Packed ice bricks and chiseled packed ice"),
+    SNOW_BRICKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Snow bricks"),
+    CHISELED_SOULSHALE(Drop.V26_4, Kind.BUILDING_BLOCKS, "Chiseled soulshale");
+
+    /** The Minecraft version that added the content. */
+    public enum Drop {
+        V26_2("26.2"), V26_3("26.3"), V26_4("26.4");
+
+        public final String version;
+
+        Drop(String version) {
+            this.version = version;
+        }
+
+        String key() {
+            return "drop_" + version.replace('.', '_');
+        }
+    }
+
+    /** What sort of content it is. */
+    public enum Kind {
+        BUILDING_BLOCKS("Decorative blocks and their stairs, slabs and walls");
+
+        public final String description;
+
+        Kind(String description) {
+            this.description = description;
+        }
+    }
+
+    private static final Map<Identifier, Feature> BY_ID = new HashMap<>();
+
+    public final Drop drop;
+    public final Kind kind;
+    public final String description;
+
+    Feature(Drop drop, Kind kind, String description) {
+        this.drop = drop;
+        this.kind = kind;
+        this.description = description;
+    }
+
+    public boolean isEnabled() {
+        return Config.DROPS.get(drop).get() && Config.KINDS.get(kind).get() && Config.FEATURES.get(this).get();
+    }
+
+    /** Records which feature a block or item belongs to. */
+    void own(Identifier id) {
+        BY_ID.put(id, this);
+    }
+
+    public static Feature of(Identifier id) {
+        Feature feature = BY_ID.get(id);
+        if (feature == null) {
+            throw new IllegalArgumentException(id + " doesn't belong to a feature");
+        }
+        return feature;
+    }
+
+    static String key(Enum<?> value) {
+        return value.name().toLowerCase(Locale.ROOT);
+    }
+}

@@ -3,6 +3,7 @@ package dev.kragnoth.toomanybackports;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab.TabVisibility;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.DyeColor;
@@ -76,6 +77,10 @@ final class ModCreativeTabs {
         boolean anchored = event.getParentEntries().contains(previous) && event.getSearchEntries().contains(previous);
         for (ItemLike item : items) {
             ItemStack stack = new ItemStack(item);
+            Identifier id = stack.typeHolder().unwrapKey().orElseThrow().identifier();
+            if (id.getNamespace().equals(TooManyBackports.MOD_ID) && !Feature.of(id).isEnabled()) {
+                continue;
+            }
             if (event.getParentEntries().contains(stack) || event.getSearchEntries().contains(stack)) {
                 continue;
             }

@@ -1,14 +1,18 @@
 package dev.kragnoth.toomanybackports;
 
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 
 @Mod(TooManyBackports.MOD_ID)
 public class TooManyBackports {
     public static final String MOD_ID = "toomanybackports";
 
-    public TooManyBackports(IEventBus modBus) {
+    public TooManyBackports(IEventBus modBus, ModContainer container) {
+        container.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        EnabledCondition.CONDITIONS.register(modBus);
         ModSounds.SOUNDS.register(modBus);
         ModBlocks.BLOCKS.register(modBus);
         ModBlocks.ITEMS.register(modBus);

@@ -129,9 +129,14 @@ def convert_loot(name):
     return {"type": "minecraft:block", "pools": [result], "random_sequence": f"{MOD}:blocks/{name}"}
 
 
+def enabled(name):
+    """Loads the file only while the config has this block or item on."""
+    return {"neoforge:conditions": [{"type": f"{MOD}:enabled", "id": f"{MOD}:{name}"}]}
+
+
 def import_recipes():
     known = {p.stem for p in (OLD / "assets/minecraft/items").glob("*.json")} | BLOCKS
-    recipes = set()
+    recipes = {}
     for path in sorted((NEW / "data/minecraft/recipe").glob("*.json")):
         recipe = load(path)
         if (OLD / "data/minecraft/recipe" / path.name).exists():
@@ -147,8 +152,8 @@ def import_recipes():
         if any(i not in known for i in items) or new_tags:
             skipped.append(f"recipe {path.stem}: needs {[i for i in items if i not in known] + new_tags}")
             continue
-        save(f"data/{MOD}/recipe/{path.name}", rewrite(recipe, lambda s: tag_or_id(s, "item")))
-        recipes.add(path.stem)
+        save(f"data/{MOD}/recipe/{path.name}", {**enabled(result), **rewrite(recipe, lambda s: tag_or_id(s, "item"))})
+        recipes[path.stem] = result
     count = 0
     for path in sorted((NEW / "data/minecraft/advancement/recipes").rglob("*.json")):
         if path.stem not in recipes:
@@ -161,7 +166,7 @@ def import_recipes():
                 criterion["conditions"] = rewrite(criterion["conditions"], lambda s: tag_or_id(s, "item"))
         adv["rewards"]["recipes"] = [f"{MOD}:{strip(r)}" for r in adv["rewards"]["recipes"]]
         rel = path.relative_to(NEW / "data/minecraft/advancement")
-        save(f"data/{MOD}/advancement/{rel}", adv)
+        save(f"data/{MOD}/advancement/{rel}", {**enabled(recipes[path.stem]), **adv})
         count += 1
     return len(recipes), count
 
