@@ -20,6 +20,7 @@ All are on by default. The code is our own, in `mixin/fixes`, and the names belo
 | `villager_shearing` | MC-312398 | Shears don't take what a villager shows |
 | `button_highlight` | MC-259387 | Buttons and sliders don't stay lit after a click |
 | `riding_camera` | MC-259512, MC-206540 | The view follows the mouse while riding, also in boats |
+| `particle_limit` | MC-223248 | Kinds of particles with a limit of their own keep appearing after a crowd of particles |
 
 ## Choices made without asking
 
@@ -29,6 +30,8 @@ All are on by default. The code is our own, in `mixin/fixes`, and the names belo
   Such a fix fails silently, so test with the real pack.
 - **The ocean monument part isn't in Minecraft.** It is only used with the normal biome source, so not with mods that replace that.
 - **Client fixes use the common config** like everything else, not a client file.
+- **`particle_limit` changes which particles are lost in a crowd.** A group holds 16384 particles. Without the fix the oldest make room,
+  with it the newest are refused: more and more of them from 12288 on. It is what 26.4 does. It doesn't make the game faster.
 - **Boats needed one more change**, or steering would have turned the view in steps: see `AbstractBoatMixin`.
 
 To take something out, revert its commit. The searches, the fixes and the particles are separate commits.
@@ -36,7 +39,7 @@ To take something out, revert its commit. The searches, the fixes and the partic
 ## Checking
 
 - `./gradlew runSelfCheck -Ponly=fixes` (under a minute) shows each server bug with its fix off and none with it on, and compares structure searches both ways.
-- `./gradlew runClientCheck` does the same for waypoints and buttons.
+- `./gradlew runClientCheck` does the same for waypoints, buttons and the particle limit.
 - `./gradlew runShotsRides` measures how far the view trails the mouse. Look for `SELFCHECK ride` in its log.
   Riding a pig it was 6.2 degrees without the fix and 0 with it, in a boat 1.3 and 0.
 

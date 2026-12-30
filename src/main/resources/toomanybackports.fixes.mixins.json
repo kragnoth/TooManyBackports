@@ -5,6 +5,6 @@
   "mixins": ["AbstractFurnaceBlockEntityMixin", "AbstractHurtingProjectileMixin", "FeatureSorterMixin", "InhabitedTimeMixin", "JigsawPlacementMixin",
     "MansionAndEndCityMixin", "MobMixin", "OceanMonumentStructureMixin", "RegionFileStorageMixin", "SinglePieceStructureMixin", "StructureMixin",
     "TamableAnimalMixin"],
-  "client": ["AbstractBoatMixin", "AbstractSliderButtonMixin", "AbstractWidgetMixin", "ClientWaypointManagerMixin", "LocalPlayerMixin"],
+  "client": ["AbstractBoatMixin", "AbstractSliderButtonMixin", "AbstractWidgetMixin", "ClientWaypointManagerMixin", "LocalPlayerMixin", "ParticleEngineAccess", "ParticleGroupMixin"],
   "injectors": { "defaultRequire": 0 }
 }
