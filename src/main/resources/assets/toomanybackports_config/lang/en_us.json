@@ -49,5 +49,18 @@
   "toomanybackports.configuration.icicle": "Icicle",
   "toomanybackports.configuration.frostbite": "Frostbite",
   "toomanybackports.configuration.freezing_potions": "Freezing Potions",
-  "toomanybackports.configuration.ice_caves": "Ice Caves"
+  "toomanybackports.configuration.ice_caves": "Ice Caves",
+  "toomanybackports.configuration.vanilla_tweaks": "Vanilla Tweaks",
+  "toomanybackports.configuration.mushrooms_anywhere": "Mushrooms Anywhere",
+  "toomanybackports.configuration.snow_on_packed_ice": "Snow on Packed Ice",
+  "toomanybackports.configuration.ender_pearl_momentum": "Ender Pearl Momentum",
+  "toomanybackports.configuration.shield_before_tools": "Shield Before Tools",
+  "toomanybackports.configuration.bouncier_beds": "Bouncier Beds",
+  "toomanybackports.configuration.armadillos_in_water": "Armadillos in Water",
+  "toomanybackports.configuration.ice_inner_faces": "Ice Inner Faces",
+  "toomanybackports.configuration.peaceful_hoglins": "Peaceful Hoglins",
+  "toomanybackports.configuration.snowball_knockback": "Snowball Knockback",
+  "toomanybackports.configuration.shorter_steering_boosts": "Shorter Steering Boosts",
+  "toomanybackports.configuration.no_bedrock_teleports": "No Bedrock Teleports",
+  "toomanybackports.configuration.riding_endermen": "Riding Endermen"
 }

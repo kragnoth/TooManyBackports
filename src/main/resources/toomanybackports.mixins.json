@@ -2,8 +2,10 @@
   "required": true,
   "package": "dev.kragnoth.toomanybackports.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["ChestBlockEntityMixin", "DispenserBlockMixin", "FreezingMixin", "JukeboxBlockEntityMixin", "JukeboxBlockMixin", "JukeboxSongPlayerMixin", "LivingEntityMixin",
-    "NoiseBasedChunkGeneratorMixin", "OverworldBiomeBuilderMixin", "SkeletonMixin"],
+  "mixins": ["ArmadilloBallUpMixin", "BedBlockMixin", "ChestBlockEntityMixin", "DispenserBlockMixin", "EnderManMixin", "FreezingMixin", "HalfTransparentBlockMixin",
+    "ItemBasedSteeringMixin", "JukeboxBlockEntityMixin", "JukeboxBlockMixin", "JukeboxSongPlayerMixin", "LivingEntityMixin",
+    "MushroomBlockMixin", "NaturalSpawnerMixin", "NoiseBasedChunkGeneratorMixin", "OverworldBiomeBuilderMixin", "ServerChunkCacheMixin", "ShulkerMixin",
+    "SkeletonMixin", "SnowballMixin", "SnowLayerBlockMixin", "ThrownEnderpearlMixin"],
   "client": ["ClientPacketListenerMixin", "GameRendererMixin"],
   "injectors": { "defaultRequire": 1 }
 }

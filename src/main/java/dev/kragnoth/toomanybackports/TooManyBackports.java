@@ -23,6 +23,7 @@ public class TooManyBackports {
         SulfurContent.register(modBus);
         SulfurCubes.register(modBus);
         IceContent.register(modBus);
+        VanillaTweaks.register();
         ModSounds.SOUNDS.register(modBus);
         ModBlocks.BLOCKS.register(modBus);
         ModBlocks.ITEMS.register(modBus);

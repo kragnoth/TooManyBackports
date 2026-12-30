@@ -32,7 +32,7 @@ public final class Config {
         builder.pop().comment("One by one").push("features");
         for (Feature feature : Feature.values()) {
             FEATURES.put(feature, builder.comment(feature.description + " (" + feature.drop.version + ", " + Feature.key(feature.kind) + ")")
-                .define(Feature.key(feature), true));
+                .define(Feature.key(feature), feature.onByDefault));
         }
         builder.pop();
         SPEC = builder.build();

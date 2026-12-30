@@ -39,7 +39,19 @@ public enum Feature {
     ICICLE(Drop.V26_4, Kind.NATURAL_BLOCKS, "Icicles, also where they generate"),
     FROSTBITE(Drop.V26_4, Kind.MOBS, "The Frostbite, a freezing zombie, and its ice balls. Zombies turn into it in powder snow"),
     FREEZING_POTIONS(Drop.V26_4, Kind.POTIONS, "Brewing potions and arrows of Freezing"),
-    ICE_CAVES(Drop.V26_4, Kind.BIOMES, "The Ice Caves biome below frozen oceans. Affects chunks generated after the change");
+    ICE_CAVES(Drop.V26_4, Kind.BIOMES, "The Ice Caves biome below frozen oceans. Affects chunks generated after the change"),
+    MUSHROOMS_ANYWHERE(Drop.V26_4, Kind.VANILLA_TWEAKS, "Red and brown mushrooms can be placed on any solid block in any light. They spread as before"),
+    SNOW_ON_PACKED_ICE(Drop.V26_4, Kind.VANILLA_TWEAKS, "Snow can lie on packed ice"),
+    ENDER_PEARL_MOMENTUM(Drop.V26_3, Kind.VANILLA_TWEAKS, "Ender pearls stop your movement when they teleport you"),
+    SHIELD_BEFORE_TOOLS(Drop.V26_3, Kind.VANILLA_TWEAKS, "Using a hoe or shovel with a shield in the other hand raises the shield. Sneak to use the tool"),
+    BOUNCIER_BEDS(Drop.V26_2, Kind.VANILLA_TWEAKS, "Beds bounce a bit higher"),
+    ARMADILLOS_IN_WATER(Drop.V26_3, Kind.VANILLA_TWEAKS, "Armadillos don't try to roll up in water"),
+    ICE_INNER_FACES(Drop.V26_4, Kind.VANILLA_TWEAKS, "Kinds of see-through ice next to each other show no faces in between"),
+    PEACEFUL_HOGLINS(Drop.V26_2, Kind.VANILLA_TWEAKS, "Hoglins also spawn in the Nether on Peaceful, where they don't attack. Not in Minecraft: 26.2 removes them there"),
+    SNOWBALL_KNOCKBACK(Drop.V26_4, Kind.VANILLA_TWEAKS, false, "Snowballs knock players back"),
+    SHORTER_STEERING_BOOSTS(Drop.V26_4, Kind.VANILLA_TWEAKS, false, "Carrots and fungi on a stick boost for 7 to 35 seconds instead of 7 to 49"),
+    NO_BEDROCK_TELEPORTS(Drop.V26_3, Kind.VANILLA_TWEAKS, false, "Endermen and shulkers don't teleport onto bedrock"),
+    RIDING_ENDERMEN(Drop.V26_3, Kind.VANILLA_TWEAKS, false, "Projectiles hurt Endermen that ride something");
 
     /** The Minecraft version that added the content. */
     public enum Drop {
@@ -68,7 +80,8 @@ public enum Feature {
         MOBS("New mobs, their spawn eggs and what else belongs to them"),
         NATURAL_BLOCKS("Ice and other blocks found in the world"),
         POTIONS("Potions and tipped arrows"),
-        BIOMES("New biomes in the overworld");
+        BIOMES("New biomes in the overworld"),
+        VANILLA_TWEAKS("Small changes to what Minecraft already has. Those that make something harder are off at first");
 
         public final String description;
 
@@ -81,9 +94,15 @@ public enum Feature {
 
     public final Drop drop;
     public final Kind kind;
+    public final boolean onByDefault;
     public final String description;
 
     Feature(Drop drop, Kind kind, String description) {
+        this(drop, kind, true, description);
+    }
+
+    Feature(Drop drop, Kind kind, boolean onByDefault, String description) {
+        this.onByDefault = onByDefault;
         this.drop = drop;
         this.kind = kind;
         this.description = description;

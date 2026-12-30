@@ -99,6 +99,7 @@ public final class SelfCheck {
         CampCheck.run(server, SelfCheck::expect);
         SulfurCheck.run(server, SelfCheck::expect);
         IceCheck.run(server, SelfCheck::expect);
+        TweakCheck.run(server, SelfCheck::expect);
         int recipes = recipes(server).size();
         long advancements = advancements(server).stream().filter(id -> id.startsWith("recipes/")).count();
         expect("recipes", "all loaded", recipes == Integer.getInteger("toomanybackports.recipes") && advancements == recipes);
@@ -147,6 +148,9 @@ public final class SelfCheck {
             covers.put(kind.name(), feature -> feature.kind == kind);
         });
         Config.FEATURES.forEach((feature, value) -> {
+            if (feature.kind == Feature.Kind.VANILLA_TWEAKS) { // no items or recipes, see TweakCheck
+                return;
+            }
             switches.put(feature.name() + " feature", value);
             covers.put(feature.name() + " feature", other -> other == feature);
         });
