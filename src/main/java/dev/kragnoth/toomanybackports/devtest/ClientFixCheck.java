@@ -6,11 +6,16 @@ import dev.kragnoth.toomanybackports.Feature;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.client.InputType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.particle.NoRenderParticle;
+import net.minecraft.client.particle.Particle;
+import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.client.waypoints.ClientWaypointManager;
+import net.minecraft.core.particles.ParticleLimit;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -54,6 +59,48 @@ final class ClientFixCheck {
         mc.setLastInputType(InputType.KEYBOARD_TAB);
         expect("button", "is lit when chosen with the keyboard", button.isHoveredOrFocused());
         mc.setLastInputType(before);
+        FixCheck.onlyWith(ClientFixCheck::expect, Feature.PARTICLE_LIMIT, "a limited kind of particle still appears after a crowd", ClientFixCheck::appearsAfterCrowd);
+    }
+
+    /** Puts as many of a limited kind as its limit allows, then a crowd of others. When all are gone, asks for one more of that kind. */
+    private static boolean appearsAfterCrowd() {
+        ParticleEngine engine = Minecraft.getInstance().particleEngine;
+        engine.clearParticles();
+        ParticleLimit limit = new ParticleLimit(1000);
+        List<Particle> crowd = new ArrayList<>();
+        for (int i = 0; i < 18000; i++) {
+            crowd.add(new Counted(i < limit.limit() ? Optional.of(limit) : Optional.empty()));
+        }
+        crowd.forEach(engine::add);
+        engine.tick();
+        int most = Integer.parseInt(engine.countParticles());
+        crowd.forEach(Particle::remove);
+        engine.tick();
+        engine.add(new Counted(Optional.of(limit)));
+        engine.tick();
+        int shown = Integer.parseInt(engine.countParticles());
+        engine.clearParticles();
+        LogUtils.getLogger().info("SELFCHECK client particle limit: {} of 18000 at once, {} after the crowd", most, shown);
+        return shown == 1;
+    }
+
+    /** A particle that does nothing, of a kind with a limit or without. */
+    private static final class Counted extends NoRenderParticle {
+        private final Optional<ParticleLimit> limit;
+
+        Counted(Optional<ParticleLimit> limit) {
+            super(null, 0, 0, 0);
+            this.limit = limit;
+        }
+
+        @Override
+        public void tick() {
+        }
+
+        @Override
+        public Optional<ParticleLimit> getParticleLimit() {
+            return limit;
+        }
     }
 
     /** In a world: turns the mouse steadily, or lets the boat turn, and measures how evenly the view follows. */

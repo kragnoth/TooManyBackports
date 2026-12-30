@@ -75,5 +75,6 @@
   "toomanybackports.configuration.pets_and_portals": "Pets and Portals",
   "toomanybackports.configuration.villager_shearing": "Villager Shearing",
   "toomanybackports.configuration.button_highlight": "Button Highlight",
-  "toomanybackports.configuration.riding_camera": "Riding Camera"
+  "toomanybackports.configuration.riding_camera": "Riding Camera",
+  "toomanybackports.configuration.particle_limit": "Particle Limit"
 }

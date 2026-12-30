@@ -62,7 +62,8 @@ public enum Feature {
     PETS_AND_PORTALS(Drop.V26_4, Kind.BUG_FIXES, "Pets don't teleport away when their owner is in another dimension"),
     VILLAGER_SHEARING(Drop.V26_4, Kind.BUG_FIXES, "Shears don't take what a villager shows you"),
     BUTTON_HIGHLIGHT(Drop.V26_4, Kind.BUG_FIXES, "Buttons and sliders don't stay lit after a click"),
-    RIDING_CAMERA(Drop.V26_3, Kind.BUG_FIXES, "The camera turns smoothly while you ride");
+    RIDING_CAMERA(Drop.V26_3, Kind.BUG_FIXES, "The camera turns smoothly while you ride"),
+    PARTICLE_LIMIT(Drop.V26_4, Kind.BUG_FIXES, "Particles with a limit of their own, like spore blossom air, keep appearing after very many particles at once");
 
     /** The Minecraft version that added the content. */
     public enum Drop {
