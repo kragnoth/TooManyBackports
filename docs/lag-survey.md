@@ -33,8 +33,10 @@ Mean extra time per tick over 400 ticks, one run each on a 4 core cloud machine.
 
 ## Where it comes from
 
-- **Cartographers.** All of it happens in one tick. 82% of the samples are painting the background of the map: the biome of 16384 places is worked out from noise, one by one.
-  Looking for the structure is most of the rest. Explorer maps in chests do the same when the chest is first opened, which wasn't measured. 26.4 still paints it the same way.
+- **Cartographers.** All of it happens in one tick. Painting the background of the map takes about 0.25 s: the biome of 16384 places is worked out from noise, one by one. 26.4 still does that.
+  The rest is looking for the structure. For village maps that is most of it, because the whole village is laid out on another thread while the server waits.
+  (An earlier version of this page said that painting was 82%. That profile only counted the server thread's own work, not its waiting.)
+  Explorer maps in chests do the same when the chest is first opened, which wasn't measured.
   The numbers are with `faster_structure_search` both on and off, at different places, so they don't show what that switch gains.
 - **Villagers without a job** look for one every 1 to 2 seconds, in every section of every chunk within 48 blocks, also when there is nothing to find: about a third of their time. 26.4 still does that.
 - **Crowds.** Each entity asks for everything it touches, two or three times a tick. Twice as many in one place cost more than twice as much.
