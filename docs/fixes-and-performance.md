@@ -191,3 +191,32 @@ some "too far" lines by more:
 `./gradlew runSelfCheck -Ponly=sculk` (under a minute) measures this again and plays 100 ticks of the same sounds with wool in the way: twice without, to show that the test repeats itself, and once with.
 All 14152 blocks were the same at every tick. The same with Lithium 0.24.7, and with all the mods listed above and C2ME.
 Not tested: a real ancient city with players and wardens.
+
+## Explorer maps
+
+Our own idea, not from a later Minecraft: 26.4 still paints them as 26.1.2. One switch, `paint_in_background` under `[maps]`, on by default, applied at once.
+
+When a cartographer reaches a level at which it sells an explorer map, or a chest with one is opened, the game makes the map in a single tick, and the whole server stands still:
+
+- **Painting the land on it**, about 0.25 s for each map. The biome of 16384 places is worked out one by one. **This now happens on another thread**, and the game paints the map when that is done,
+  about 0.3 s later. Until then the map is empty except for its marks.
+- **Looking for the structure.** This has to be done at once, because without a structure there is no map to sell. `faster_structure_search` helps with that.
+  Most of what is left for village maps is that the game lays out the whole village it found, 0.5 to 2 s. With all the mods
+  below it took about a fifth of that. Structure Layout Optimizer alone made little difference, so it is one of the others or several together.
+
+How long the server stands still, median of 6 cartographers in different places (one run):
+
+| Level | Before | After | Before, with other mods | After, with other mods |
+| --- | --- | --- | --- | --- |
+| 2, village maps | 2.0 s | 1.8 s | 0.57 s | 0.35 s |
+| 3, ocean and trial maps | 0.54 s | 0.15 s | 0.28 s | 0.15 s |
+| 5, mansion map | 0.45 s | 0.08 s | 0.26 s | 0.03 s |
+| Painting alone | 0.25 s | 0.01 s | 0.17 s | 0.003 s |
+
+The other mods are the server mods listed above, with Lithium, Structure Layout Optimizer and C2ME. "Before" and "after" are places 3000 blocks apart, so the first three lines differ by chance too.
+
+- The land looks the same at every point: `./gradlew runSelfCheck -Ponly=maps` compares 20 maps at all five scales. The biomes are looked up in the game's order, because where two fit equally well,
+  the game takes the one it found last.
+- Waiting maps are finished before the server stops, and before a map is locked, which copies it. What a player explored in the meantime stays.
+- If the server **crashes** within that third of a second after the map was saved in a chest or villager, the map stays without land. It still shows the way.
+- Not tested: a real client that opens the trades while the map is painted.

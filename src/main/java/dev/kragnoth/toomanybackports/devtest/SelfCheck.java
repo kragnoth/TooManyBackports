@@ -70,6 +70,12 @@ public final class SelfCheck {
             server.halt(false);
             return;
         }
+        if (System.getProperty("toomanybackports.selfcheck.only", "").equals("maps")) {
+            MapCheck.run(server, SelfCheck::expect);
+            LOGGER.info("SELFCHECK only maps, failures={}", failures);
+            server.halt(false);
+            return;
+        }
         var level = server.overworld();
         var pick = new ItemStack(Items.NETHERITE_PICKAXE);
         var shovel = new ItemStack(Items.NETHERITE_SHOVEL);
