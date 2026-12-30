@@ -29,6 +29,7 @@ public class ClientSetup {
         });
         modBus.addListener((RegisterParticleProvidersEvent event) -> List.of(DappledForest.RED_LEAF_PARTICLE, DappledForest.ORANGE_LEAF_PARTICLE,
             DappledForest.YELLOW_LEAF_PARTICLE).forEach(type -> event.registerSpriteSet(type.get(), FallingLeavesParticle.PaleOakProvider::new)));
+        modBus.addListener(SulfurParticles::register);
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
             event.registerEntityRenderer(SmallItems.CUSHION.get(), CushionRenderer::new);
             event.registerEntityRenderer(PoplarWood.BOAT.get(), context -> new BoatRenderer(context, POPLAR_BOAT));

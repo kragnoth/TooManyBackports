@@ -4,6 +4,8 @@
 set -u
 cd "$(dirname "$0")/.."
 mkdir -p build/clientcheck build/selfcheck
+# A first launch asks about accessibility before it shows the title screen.
+[ -f build/clientcheck/options.txt ] || echo "onboardAccessibility:false" > build/clientcheck/options.txt
 [ -f build/selfcheck/server.properties ] && sed -i "s|^level-type=.*|level-type=minecraft\\:normal|; s|^level-seed=.*|level-seed=26|" build/selfcheck/server.properties
 extra=""
 if [ "${1:-}" = --terrablender ]; then

@@ -16,6 +16,7 @@ public class TooManyBackports {
         DappledForest.register(modBus);
         SmallItems.register(modBus);
         PoplarWood.register(modBus);
+        SulfurContent.register(modBus);
         ModSounds.SOUNDS.register(modBus);
         ModBlocks.BLOCKS.register(modBus);
         ModBlocks.ITEMS.register(modBus);

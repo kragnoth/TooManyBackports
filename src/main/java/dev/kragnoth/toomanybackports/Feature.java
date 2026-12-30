@@ -20,6 +20,10 @@ public enum Feature {
     STRAW_BED(Drop.V26_3, Kind.FURNITURE, "Straw beds, which last one night"),
     MUSIC_DISC_BOUNCE(Drop.V26_2, Kind.MUSIC, "The music disc Bounce"),
     MUSIC_DISC_FLURRY(Drop.V26_4, Kind.MUSIC, "The music disc Flurry, also in igloo chests"),
+    SULFUR_CAVES(Drop.V26_2, Kind.BIOMES, "The Sulfur Caves biome, with its pools and the springs above it. Affects chunks generated after the change"),
+    POTENT_SULFUR(Drop.V26_2, Kind.BUILDING_BLOCKS, "Potent sulfur, which makes gas and geysers, also where it generates"),
+    SULFUR_SPIKE(Drop.V26_2, Kind.BUILDING_BLOCKS, "Sulfur spikes, also where they generate"),
+    SULFUR_CUBE(Drop.V26_2, Kind.MOBS, "The Sulfur Cube, its bucket and spawn egg, and where it spawns"),
     CALCITE_BLOCKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Calcite stairs, slab, wall and pillar, polished calcite and its bricks"),
     PACKED_ICE_BRICKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Packed ice bricks and chiseled packed ice"),
     SNOW_BRICKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Snow bricks"),
@@ -47,6 +51,7 @@ public enum Feature {
         PLANTS("Saplings, leaves, mushrooms and other plants"),
         FURNITURE("Things to sit and sleep on"),
         MUSIC("Music discs"),
+        MOBS("New mobs, their spawn eggs and what else belongs to them"),
         BIOMES("New biomes in the overworld");
 
         public final String description;
