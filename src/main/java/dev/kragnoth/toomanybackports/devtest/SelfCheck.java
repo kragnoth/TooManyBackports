@@ -2,9 +2,11 @@ package dev.kragnoth.toomanybackports.devtest;
 
 import com.mojang.logging.LogUtils;
 import dev.kragnoth.toomanybackports.Config;
+import dev.kragnoth.toomanybackports.DappledForest;
 import dev.kragnoth.toomanybackports.Feature;
 import dev.kragnoth.toomanybackports.ModBlocks;
 import dev.kragnoth.toomanybackports.PoplarWood;
+import dev.kragnoth.toomanybackports.block.PoplarLeavesBlock;
 import dev.kragnoth.toomanybackports.TooManyBackports;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -25,6 +27,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
@@ -62,6 +65,12 @@ public final class SelfCheck {
             BlockState state = block.defaultBlockState();
             blocks++;
             ItemStack tool = state.is(BlockTags.MINEABLE_WITH_SHOVEL) ? shovel : pick;
+            if (block instanceof PoplarLeavesBlock || block instanceof FlowerPotBlock) {
+                var drops = Block.getDrops(state, level, BlockPos.ZERO, null, null, new ItemStack(Items.SHEARS));
+                expect(name, "right special drops", block instanceof FlowerPotBlock
+                    ? drops.size() == 2 && drops.stream().anyMatch(d -> d.is(DappledForest.SAPLING.get().asItem())) : dropsItself(drops, block, 1));
+                continue;
+            }
             expect(name, "drops itself once", dropsItself(Block.getDrops(state, level, BlockPos.ZERO, null, null, tool), block, 1));
             expect(name, "right tool works", !state.requiresCorrectToolForDrops() || tool.isCorrectToolForDrops(state));
             if (block instanceof SlabBlock) {
@@ -73,6 +82,7 @@ public final class SelfCheck {
             expect(name, "in walls tag", !(block instanceof WallBlock) || state.is(BlockTags.WALLS));
         }
         checkPoplarWood(server);
+        ForestCheck.run(server, SelfCheck::expect);
         int recipes = recipes(server).size();
         int advancements = advancements(server).size();
         expect("recipes", "all loaded", recipes == Integer.getInteger("toomanybackports.recipes") && advancements == recipes);
@@ -157,6 +167,9 @@ public final class SelfCheck {
 
     /** Recipe files are named after the block they make: dye_X, X_from_Y or X. */
     private static Feature ownerOf(String name) {
+        if (name.contains("stew")) {
+            return Feature.SHELF_MUSHROOM;
+        }
         String block = name.substring(name.lastIndexOf('/') + 1).replaceFirst("^dye_", "").replaceFirst("_from_.*", "");
         return Feature.of(Identifier.fromNamespaceAndPath(TooManyBackports.MOD_ID, block));
     }
@@ -179,7 +192,11 @@ public final class SelfCheck {
         return drops.size() == 1 && drops.getFirst().is(block.asItem()) && drops.getFirst().getCount() == count;
     }
 
-    private static void expect(String block, String what, boolean ok) {
+    interface Expect {
+        void that(String subject, String what, boolean ok);
+    }
+
+    static void expect(String block, String what, boolean ok) {
         if (!ok) {
             failures++;
             LOGGER.error("SELFCHECK FAIL {}: {}", block, what);

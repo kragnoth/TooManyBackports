@@ -19,12 +19,22 @@ public final class ModSounds {
     private ModSounds() {
     }
 
-    private static SoundType blockSounds(String block) {
+    static SoundType blockSounds(String block, SoundType fallback, String... own) {
+        java.util.Set<String> actions = java.util.Set.of(own);
+        return new DeferredSoundType(1.0F, 1.0F,
+            actions.contains("break") ? sound(block, "break") : fallback::getBreakSound,
+            actions.contains("step") ? sound(block, "step") : fallback::getStepSound,
+            actions.contains("place") ? sound(block, "place") : fallback::getPlaceSound,
+            actions.contains("hit") ? sound(block, "hit") : fallback::getHitSound,
+            actions.contains("fall") ? sound(block, "fall") : fallback::getFallSound);
+    }
+
+    static SoundType blockSounds(String block) {
         return new DeferredSoundType(1.0F, 1.0F, sound(block, "break"), sound(block, "step"), sound(block, "place"), sound(block, "hit"),
             sound(block, "fall"));
     }
 
-    private static Supplier<SoundEvent> sound(String block, String action) {
+    static Supplier<SoundEvent> sound(String block, String action) {
         String name = "block." + block + "." + action;
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(TooManyBackports.MOD_ID, name)));
     }

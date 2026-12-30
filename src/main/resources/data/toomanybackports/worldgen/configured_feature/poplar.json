@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "config": {
+    "features": [
+      {
+        "feature": "toomanybackports:red_poplar",
+        "placement": []
+      },
+      {
+        "feature": "toomanybackports:orange_poplar",
+        "placement": []
+      },
+      {
+        "feature": "toomanybackports:yellow_poplar",
+        "placement": []
+      }
+    ]
+  }
+}

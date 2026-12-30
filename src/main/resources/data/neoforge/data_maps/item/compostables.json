@@ -1,0 +1,22 @@
+{
+  "values": {
+    "toomanybackports:red_poplar_leaves": {
+      "chance": 0.3
+    },
+    "toomanybackports:orange_poplar_leaves": {
+      "chance": 0.3
+    },
+    "toomanybackports:yellow_poplar_leaves": {
+      "chance": 0.3
+    },
+    "toomanybackports:poplar_sapling": {
+      "chance": 0.3
+    },
+    "toomanybackports:red_shrub": {
+      "chance": 0.3
+    },
+    "toomanybackports:shelf_mushroom": {
+      "chance": 0.65
+    }
+  }
+}

@@ -12,6 +12,10 @@ public enum Feature {
     WOOL_STAIRS_AND_SLABS(Drop.V26_3, Kind.BUILDING_BLOCKS, "Wool stairs and slabs"),
     CONCRETE_STAIRS_AND_SLABS(Drop.V26_3, Kind.BUILDING_BLOCKS, "Concrete stairs and slabs"),
     POPLAR_WOOD(Drop.V26_3, Kind.WOOD, "Poplar logs, planks and everything made from them, boats included"),
+    POPLAR_TREES(Drop.V26_3, Kind.PLANTS, "Poplar saplings and leaves"),
+    RED_SHRUB(Drop.V26_3, Kind.PLANTS, "Red shrubs, also where they generate"),
+    SHELF_MUSHROOM(Drop.V26_3, Kind.PLANTS, "Shelf mushrooms, their stews, and where they generate"),
+    DAPPLED_FOREST(Drop.V26_3, Kind.BIOMES, "The Dappled Forest biome. Affects chunks generated after the change"),
     CALCITE_BLOCKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Calcite stairs, slab, wall and pillar, polished calcite and its bricks"),
     PACKED_ICE_BRICKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Packed ice bricks and chiseled packed ice"),
     SNOW_BRICKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Snow bricks"),
@@ -35,7 +39,9 @@ public enum Feature {
     /** What sort of content it is. */
     public enum Kind {
         BUILDING_BLOCKS("Decorative blocks and their stairs, slabs and walls"),
-        WOOD("Sets of wooden blocks, signs and boats");
+        WOOD("Sets of wooden blocks, signs and boats"),
+        PLANTS("Saplings, leaves, mushrooms and other plants"),
+        BIOMES("New biomes in the overworld");
 
         public final String description;
 

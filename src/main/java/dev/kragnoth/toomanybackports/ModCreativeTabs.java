@@ -62,6 +62,10 @@ final class ModCreativeTabs {
         } else if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             insertAfter(event, Items.CALCITE, List.of(ModBlocks.CINNABAR, ModBlocks.SULFUR));
             insertAfter(event, Items.PALE_OAK_LOG, List.of(PoplarWood.LOG));
+            insertAfter(event, Items.PALE_OAK_LEAVES, List.of(DappledForest.RED_LEAVES, DappledForest.ORANGE_LEAVES, DappledForest.YELLOW_LEAVES));
+            insertAfter(event, Items.PALE_OAK_SAPLING, List.of(DappledForest.SAPLING));
+            insertAfter(event, Items.RED_MUSHROOM, List.of(DappledForest.SHELF_MUSHROOM));
+            insertAfter(event, Items.BUSH, List.of(DappledForest.RED_SHRUB));
         } else if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             insertAfter(event, Items.PALE_OAK_SHELF, List.of(PoplarWood.SHELF));
             insertAfter(event, Items.PALE_OAK_HANGING_SIGN, List.of(PoplarWood.SIGN, PoplarWood.HANGING_SIGN));

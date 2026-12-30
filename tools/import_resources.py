@@ -3,7 +3,7 @@
 
 Reads the private decompile in reference-private/. Run from anywhere: python3 tools/import_resources.py
 """
-import json, shutil, sys
+import fnmatch, json, shutil, sys
 from pathlib import Path
 
 from PIL import Image
@@ -29,13 +29,22 @@ BLOCKS.add("chiseled_soulshale")
 POPLAR = ("log wood planks stairs slab fence fence_gate door trapdoor pressure_plate button sign wall_sign hanging_sign wall_hanging_sign "
           "shelf").split()
 BLOCKS |= {f"poplar_{part}" for part in POPLAR} | {"stripped_poplar_log", "stripped_poplar_wood"}
-WALL_BLOCKS = {"poplar_wall_sign", "poplar_wall_hanging_sign"}  # no item, and they share the standing block's drops
+POPLAR_COLORS = ("red", "orange", "yellow")
+BLOCKS |= {f"{c}_poplar_leaves" for c in POPLAR_COLORS} | {"poplar_sapling", "potted_poplar_sapling", "red_shrub", "shelf_mushroom"}
+WALL_BLOCKS = {"poplar_wall_sign", "poplar_wall_hanging_sign"}  # they share the standing block's drops
+NO_ITEM = WALL_BLOCKS | {"potted_poplar_sapling"}
+PARTICLES = [f"{c}_poplar_leaves" for c in POPLAR_COLORS]
+# Recipes for vanilla items that need one of our blocks, and that block. "*" matches any ending.
+VANILLA_RECIPES = {"mushroom_stew": "shelf_mushroom", "rabbit_stew_from_shelf_mushroom": "shelf_mushroom", "suspicious_stew_from_*": "shelf_mushroom"}
+TRADES = {"emerald_poplar_sapling": "poplar_sapling", "emerald_shelf_mushroom": "shelf_mushroom", "emerald_poplar_log": "poplar_log"}
+TREES = [f"{c}_poplar{litter}" for c in POPLAR_COLORS for litter in ("", "_leaf_litter")] + ["fallen_poplar_tree"]
+BIOMES = ["dappled_forest"]
 SIGNS = {"poplar": "poplar_planks"}  # wood: block its signs' particles come from
 ITEMS = {"poplar_boat", "poplar_chest_boat"}  # items that aren't blocks
 ENTITIES = {"poplar_boat", "poplar_chest_boat"}
 EXTRA_TEXTURES = ("entity/boat/poplar", "entity/chest_boat/poplar", "gui/hanging_signs/poplar")
 IDS = BLOCKS | ITEMS | ENTITIES
-SOUND_GROUPS = ("block.sulfur.", "block.cinnabar.", "block.packed_ice.", "block.chiseled_soulshale.")
+SOUND_GROUPS = ("block.sulfur.", "block.cinnabar.", "block.packed_ice.", "block.chiseled_soulshale.", "block.poplar_leaves.", "block.shelf_mushroom.", "block.red_shrub.")
 # Tags for features that aren't backported yet.
 SKIP_TAGS = ("sulfur_cube_archetype/", "sulfur_spike_replaceable_blocks")
 
@@ -214,12 +223,14 @@ def import_recipes():
     recipes = {}
     for path in sorted((NEW / "data/minecraft/recipe").glob("*.json")):
         recipe = load(path)
-        if (OLD / "data/minecraft/recipe" / path.name).exists():
-            continue
-        result = recipe.get("result", {})
-        result = strip(result.get("id", "") if isinstance(result, dict) else result)
-        if result not in IDS:
-            continue
+        owner = next((block for pattern, block in VANILLA_RECIPES.items() if fnmatch.fnmatch(path.stem, pattern)), None)
+        if owner is None:
+            if (OLD / "data/minecraft/recipe" / path.name).exists():
+                continue
+            result = recipe.get("result", {})
+            owner = strip(result.get("id", "") if isinstance(result, dict) else result)
+            if owner not in IDS:
+                continue
         parts = [recipe.get(k) for k in ("ingredient", "ingredients", "key", "input", "material")]
         items = [strip(s) for s in strings(parts) if not s.startswith("#")]
         tags = [strip(s[1:]) for s in strings(parts) if s.startswith("#")]
@@ -227,8 +238,8 @@ def import_recipes():
         if any(i not in known for i in items) or new_tags:
             skipped.append(f"recipe {path.stem}: needs {[i for i in items if i not in known] + new_tags}")
             continue
-        save(f"data/{MOD}/recipe/{path.name}", {**enabled(result), **rewrite(recipe, lambda s: tag_or_id(s, "item"))})
-        recipes[path.stem] = result
+        save(f"data/{MOD}/recipe/{path.name}", {**enabled(owner), **rewrite(recipe, lambda s: tag_or_id(s, "item"))})
+        recipes[path.stem] = owner
     count = 0
     for path in sorted((NEW / "data/minecraft/advancement/recipes").rglob("*.json")):
         if path.stem not in recipes:
@@ -282,6 +293,103 @@ def import_tags(kind):
             save(f"data/{'minecraft' if name in old else MOD}/tags/{kind}/{name}.json", {"values": [tag_or_id(v, kind) for v in values]})
 
 
+# ---- world generation: 26.4 flattened its files and shortened how blocks are written
+
+def old_state(node):
+    if isinstance(node, str):
+        return {"Name": our_id(node)}
+    return {"Name": our_id(node["id"]), **({"Properties": node["properties"]} if "properties" in node else {})}
+
+
+def old_provider(node):
+    if isinstance(node, str) or "id" in node:
+        return {"type": "minecraft:simple_state_provider", "state": old_state(node)}
+    if node["type"] == "minecraft:weighted":
+        return {"type": "minecraft:weighted_state_provider", "entries": [{"data": old_state(e["data"]), "weight": e["weight"]} for e in node["entries"]]}
+    sys.exit(f"can't convert block provider {node['type']}")
+
+
+OUR_TYPES = {"minecraft:poplar_foliage_placer", "minecraft:poplar_trunk_placer", "minecraft:shelf_mushroom"}
+
+
+def old_part(node):
+    """A decorator or a foliage or trunk placer."""
+    out = {k: old_provider(v) if k in ("block_state_provider", "block_provider") else v for k, v in node.items()}
+    if out["type"] in OUR_TYPES:
+        out["type"] = f"{MOD}:{strip(out['type'])}"
+    return out
+
+
+def convert_tree(name):
+    tree = load(NEW / f"data/minecraft/worldgen/feature/{name}.json")
+    kind = tree.pop("type")
+    # 26.1.2 puts dirt under trunks by default, the same rule as soil_beneath_tree.
+    assert tree.pop("below_trunk_provider", "minecraft:soil_beneath_tree") == "minecraft:soil_beneath_tree", name
+    for key, value in tree.items():
+        if key.endswith("_provider"):
+            tree[key] = old_provider(value)
+        elif key.endswith("_placer"):
+            tree[key] = old_part(value)
+        elif key.endswith("decorators"):
+            tree[key] = [old_part(v) for v in value]
+    return {"type": kind, "config": tree}
+
+
+def old_spawns(attribute):
+    assert not attribute["spawn_costs"]
+    spawners = {c: [] for c in ("ambient", "axolotls", "creature", "misc", "monster", "underground_water_creature", "water_ambient", "water_creature")}
+    for category, entries in attribute["spawns_by_category"].items():
+        for entry in entries:
+            count = entry["count"]
+            low, high = (count, count) if isinstance(count, int) else (count["min_inclusive"], count["max_inclusive"])
+            spawners[category].append({"type": entry["type"], "minCount": low, "maxCount": high, "weight": entry["weight"]})
+    return spawners
+
+
+def import_worldgen():
+    base = f"data/{MOD}/worldgen"
+    for name in TREES:
+        save(f"{base}/configured_feature/{name}.json", convert_tree(name))
+    ours = {p.stem for p in (ROOT / f"src/main/resources/{base}/placed_feature").glob("*.json")}
+    for name in BIOMES:
+        biome = load(NEW / f"data/minecraft/worldgen/biome/{name}.json")
+        biome["spawners"] = old_spawns(biome["attributes"].pop("minecraft:gameplay/natural_mob_spawns")["argument"])
+        biome["spawn_costs"] = {}
+        for step in biome["features"]:
+            for i, feature in enumerate(step):
+                if strip(feature) in ours:
+                    step[i] = f"{MOD}:{strip(feature)}"
+                elif not (OLD / f"data/minecraft/worldgen/placed_feature/{strip(feature)}.json").exists():
+                    sys.exit(f"biome {name} needs placed feature {feature}")
+        if name == "dappled_forest":  # a surface rule in 26.4, see CoarseDirtFeature
+            biome["features"][0].append(f"{MOD}:dappled_forest_coarse_dirt")
+        save(f"{base}/biome/{name}.json", biome)
+        for path in (NEW / "data/minecraft/tags/worldgen/biome").rglob("*.json"):
+            rel = path.relative_to(NEW)
+            if f"minecraft:{name}" in load(path)["values"] and (OLD / rel).exists():
+                save(rel, {"values": [f"{MOD}:{b}" for b in BIOMES if f"minecraft:{b}" in load(path)["values"]]})
+
+
+def import_trades():
+    for name, owner in TRADES.items():
+        trade = load(NEW / f"data/minecraft/villager_trade/wandering_trader/{name}.json")
+        save(f"data/{MOD}/villager_trade/wandering_trader/{name}.json", {**enabled(owner), **rewrite(trade, our_id)})
+    for path in (NEW / "data/minecraft/tags/villager_trade/wandering_trader").glob("*.json"):
+        ours = [n for n in TRADES if f"minecraft:wandering_trader/{n}" in load(path)["values"]]
+        if ours:  # not required, because the config can take a trade away
+            save(path.relative_to(NEW), {"values": [{"id": f"{MOD}:wandering_trader/{n}", "required": False} for n in ours]})
+
+
+def import_particles():
+    for name in PARTICLES:
+        textures = [strip(t) for t in load(NEW / f"assets/minecraft/particles/{name}.json")["textures"]]
+        for texture in textures:
+            target = OUT / f"assets/{MOD}/textures/particle/{texture}.png"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(NEW / f"assets/minecraft/textures/particle/{texture}.png", target)
+        save(f"assets/{MOD}/particles/{name}.json", {"textures": [f"{MOD}:{t}" for t in textures]})
+
+
 def import_sounds():
     result = {}
     for event, spec in load(NEW_DL / "minecraft/sounds.json").items():
@@ -303,10 +411,14 @@ def import_sounds():
 
 def import_lang():
     files = [NEW / "assets/minecraft/lang/en_us.json", *sorted((NEW_DL / "minecraft/lang").glob("*.json"))]
+    known = load(OLD / "assets/minecraft/lang/en_us.json")
+    subtitles = sorted({spec["subtitle"] for spec in load(OUT / f"assets/{MOD}/sounds.json").values() if "subtitle" in spec} - known.keys())
     for path in files:
         lang = load(path)
         ours = {f"{kind}.{MOD}.{name}": lang[f"{kind}.minecraft.{name}"] for kind, names in (("block", BLOCKS), ("item", ITEMS), ("entity", ENTITIES))
                 for name in sorted(names) if f"{kind}.minecraft.{name}" in lang}
+        ours |= {f"biome.{MOD}.{b}": lang[f"biome.minecraft.{b}"] for b in BIOMES if f"biome.minecraft.{b}" in lang}
+        ours |= {key: lang[key] for key in subtitles if key in lang}
         if ours:
             save(f"assets/{MOD}/lang/{path.name}", ours)
 
@@ -319,7 +431,7 @@ def main():
     sign_blocks = {f"{wood}_{kind}" for wood in SIGNS for kind in ("sign", "wall_sign", "hanging_sign", "wall_hanging_sign")}
     for name in sorted(BLOCKS | ITEMS):
         for kind in ("blockstates", "items"):
-            if (kind == "blockstates" and name in ITEMS | sign_blocks) or (kind == "items" and name in WALL_BLOCKS):
+            if (kind == "blockstates" and name in ITEMS | sign_blocks) or (kind == "items" and name in NO_ITEM):
                 continue
             save(f"assets/{MOD}/{kind}/{name}.json", rewrite(load(NEW / f"assets/minecraft/{kind}/{name}.json"), asset_ref))
         if name in BLOCKS - WALL_BLOCKS:
@@ -332,6 +444,9 @@ def main():
     import_tags("block")
     import_tags("item")
     import_tags("entity_type")
+    import_worldgen()
+    import_trades()
+    import_particles()
     recipes, advancements = import_recipes()
     sounds = import_sounds()
     import_lang()
