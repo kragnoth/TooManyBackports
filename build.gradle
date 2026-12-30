@@ -36,6 +36,17 @@ neoForge {
             gameDirectory = file('build/clientcheck')
             systemProperty 'toomanybackports.selfcheck', 'true'
         }
+        // Takes pictures in game: see tools/shots.sh
+        ['studio', 'wild', 'camps'].each { set ->
+            "shots${set.capitalize()}" {
+                client()
+                jvmArgument '-Xmx3G'
+                gameDirectory = file("build/shots/${set}")
+                systemProperty 'toomanybackports.shots', set
+                systemProperty 'toomanybackports.shots.only', providers.gradleProperty('only').getOrElse('')
+                programArguments.addAll('--width', '1920', '--height', '1080')
+            }
+        }
     }
     mods { "${mod_id}" { sourceSet(sourceSets.main) } }
 }

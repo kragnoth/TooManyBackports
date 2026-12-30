@@ -31,5 +31,9 @@ public class TooManyBackports {
         if (!net.neoforged.fml.loading.FMLEnvironment.isProduction() && Boolean.getBoolean("toomanybackports.selfcheck")) {
             dev.kragnoth.toomanybackports.devtest.SelfCheck.start();
         }
+        String shots = System.getProperty("toomanybackports.shots");
+        if (!net.neoforged.fml.loading.FMLEnvironment.isProduction() && shots != null) {
+            dev.kragnoth.toomanybackports.devtest.Shots.start(shots);
+        }
     }
 }
