@@ -51,7 +51,17 @@ public enum Feature {
     SNOWBALL_KNOCKBACK(Drop.V26_4, Kind.VANILLA_TWEAKS, false, "Snowballs knock players back"),
     SHORTER_STEERING_BOOSTS(Drop.V26_4, Kind.VANILLA_TWEAKS, false, "Carrots and fungi on a stick boost for 7 to 35 seconds instead of 7 to 49"),
     NO_BEDROCK_TELEPORTS(Drop.V26_3, Kind.VANILLA_TWEAKS, false, "Endermen and shulkers don't teleport onto bedrock"),
-    RIDING_ENDERMEN(Drop.V26_3, Kind.VANILLA_TWEAKS, false, "Projectiles hurt Endermen that ride something");
+    RIDING_ENDERMEN(Drop.V26_3, Kind.VANILLA_TWEAKS, false, "Projectiles hurt Endermen that ride something"),
+    FEATURE_ORDER(Drop.V26_3, Kind.BUG_FIXES, "Features with the same contents don't cause \"Feature order cycle found\". Can move some decorations in new chunks"),
+    FURNACE_RECIPES(Drop.V26_4, Kind.BUG_FIXES, "Breaking a furnace doesn't disconnect you when one of its recipes changed to another kind"),
+    WAYPOINT_UPDATES(Drop.V26_3, Kind.BUG_FIXES, "News about an unknown waypoint doesn't disconnect you"),
+    INHABITED_TIME(Drop.V26_3, Kind.BUG_FIXES, "Opening a world doesn't make its chunks more dangerous"),
+    EMPTY_REGION_FILES(Drop.V26_3, Kind.BUG_FIXES, "Looking for structures leaves no empty files in the world folder"),
+    LOST_FIREBALLS(Drop.V26_4, Kind.BUG_FIXES, "Fireballs that hit nothing disappear above the world"),
+    PETS_AND_PORTALS(Drop.V26_4, Kind.BUG_FIXES, "Pets don't teleport away when their owner is in another dimension"),
+    VILLAGER_SHEARING(Drop.V26_4, Kind.BUG_FIXES, "Shears don't take what a villager shows you"),
+    BUTTON_HIGHLIGHT(Drop.V26_4, Kind.BUG_FIXES, "Buttons and sliders don't stay lit after a click"),
+    RIDING_CAMERA(Drop.V26_3, Kind.BUG_FIXES, "The camera turns smoothly while you ride");
 
     /** The Minecraft version that added the content. */
     public enum Drop {
@@ -81,7 +91,9 @@ public enum Feature {
         NATURAL_BLOCKS("Ice and other blocks found in the world"),
         POTIONS("Potions and tipped arrows"),
         BIOMES("New biomes in the overworld"),
-        VANILLA_TWEAKS("Small changes to what Minecraft already has. Those that make something harder are off at first");
+        VANILLA_TWEAKS("Small changes to what Minecraft already has. Those that make something harder are off at first"),
+        BUG_FIXES("Fixes for bugs of Minecraft 26.1.2"),
+        PERFORMANCE("Less work for the same result");
 
         public final String description;
 
@@ -123,6 +135,11 @@ public enum Feature {
             throw new IllegalArgumentException(id + " doesn't belong to a feature");
         }
         return feature;
+    }
+
+    /** Whether it has blocks, items or recipes, rather than changing how something works. */
+    public boolean hasContent() {
+        return kind != Kind.VANILLA_TWEAKS && kind != Kind.BUG_FIXES && kind != Kind.PERFORMANCE;
     }
 
     static String key(Enum<?> value) {

@@ -14,6 +14,7 @@ final class ClientCheck {
     static void start() {
         NeoForge.EVENT_BUS.addListener((ScreenEvent.Init.Post event) -> {
             if (event.getScreen() instanceof TitleScreen) {
+                ClientFixCheck.run();
                 LogUtils.getLogger().info("SELFCHECK client reached the title screen");
                 Minecraft.getInstance().stop();
             }

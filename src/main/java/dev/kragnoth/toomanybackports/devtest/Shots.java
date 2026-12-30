@@ -58,8 +58,8 @@ public final class Shots {
             started = true;
             new File("shots").mkdirs();
             mc.options.pauseOnLostFocus = false;
-            mc.options.renderDistance().set(set.equals("studio") ? 8 : 14);
-            boolean flat = set.equals("studio");
+            boolean flat = set.equals("studio") || set.equals("rides");
+            mc.options.renderDistance().set(flat ? 8 : 14);
             var settings = new LevelSettings("shots", GameType.CREATIVE, new LevelSettings.DifficultySettings(Difficulty.NORMAL, false, false), true,
                 WorldDataConfiguration.DEFAULT);
             mc.createWorldOpenFlows().createFreshLevel("shots-" + System.currentTimeMillis(), settings, new WorldOptions(26, !flat, false),
@@ -78,6 +78,7 @@ public final class Shots {
             switch (set) {
                 case "studio" -> StudioShots.plan();
                 case "wild" -> WildShots.plan();
+                case "rides" -> ClientFixCheck.planRides();
                 default -> CampShots.plan();
             }
             step(() -> {

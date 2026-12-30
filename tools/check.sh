@@ -9,7 +9,8 @@ read -r port tb_port < <(python3 -c 'import socket
 a, b = socket.socket(), socket.socket()
 a.bind(("127.0.0.1", 0)); b.bind(("127.0.0.1", 0))
 print(a.getsockname()[1], b.getsockname()[1])')
-[ -f build/selfcheck/server.properties ] && sed -i "s|^level-type=.*|level-type=minecraft\\:normal|; s|^level-seed=.*|level-seed=26|; s|^server-port=.*|server-port=$port|" build/selfcheck/server.properties
+# The checks all run in one tick, which a slow computer's watchdog would take for a hang.
+[ -f build/selfcheck/server.properties ] && sed -i "s|^level-type=.*|level-type=minecraft\\:normal|; s|^level-seed=.*|level-seed=26|; s|^server-port=.*|server-port=$port|; s|^max-tick-time=.*|max-tick-time=-1|" build/selfcheck/server.properties
 # A first launch asks about accessibility before it shows the title screen.
 [ -f build/clientcheck/options.txt ] || echo "onboardAccessibility:false" > build/clientcheck/options.txt
 extra=""
@@ -49,6 +50,7 @@ grep -q 'SELFCHECK blocks=.* failures=0' build/selfcheck/logs/latest.log || { ec
 if [ -n "$extra" ]; then
     grep -q 'SELFCHECK blocks=.* failures=0' build/terrablendercheck/logs/latest.log || { echo "TerraBlender check FAILED"; status=1; }
 fi
+grep -q 'SELFCHECK client FAIL' build/clientcheck/logs/latest.log && status=1
 grep -q 'SELFCHECK client reached' build/clientcheck/logs/latest.log || { echo "client check FAILED"; status=1; }
 # Match resource ids (toomanybackports:...), not the project folder's path.
 if grep -hiE "missing|exception|unable|failed|couldn't|error" build/*check/logs/latest.log | grep 'toomanybackports:' | grep -v SELFCHECK | cut -c1-300 | head -20 | grep .; then

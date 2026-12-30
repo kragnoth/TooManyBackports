@@ -13,12 +13,13 @@ neoForge {
     runs {
         client { client() }
         server { server(); programArgument '--nogui' }
-        // Checks every backported block on a headless server, then stops: ./gradlew runSelfCheck
+        // Checks every backported block on a headless server, then stops: ./gradlew runSelfCheck [-Ponly=fixes]
         selfCheck {
             server()
             programArgument '--nogui'
             gameDirectory = file('build/selfcheck')
             systemProperty 'toomanybackports.selfcheck', 'true'
+            systemProperty 'toomanybackports.selfcheck.only', providers.gradleProperty('only').getOrElse('')
             systemProperty 'toomanybackports.recipes', fileTree('mojang-resources/data/toomanybackports/recipe').files.size().toString()
         }
         // The same with TerraBlender in the mods folder: tools/check.sh --terrablender
@@ -36,8 +37,8 @@ neoForge {
             gameDirectory = file('build/clientcheck')
             systemProperty 'toomanybackports.selfcheck', 'true'
         }
-        // Takes pictures in game: see tools/shots.sh
-        ['studio', 'wild', 'camps'].each { set ->
+        // Takes pictures in game: see tools/shots.sh. "rides" takes none, it measures the camera while riding.
+        ['studio', 'wild', 'camps', 'rides'].each { set ->
             "shots${set.capitalize()}" {
                 client()
                 jvmArgument '-Xmx3G'

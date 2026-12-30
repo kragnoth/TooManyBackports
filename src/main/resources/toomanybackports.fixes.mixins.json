@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "package": "dev.kragnoth.toomanybackports.mixin.fixes",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["AbstractFurnaceBlockEntityMixin", "AbstractHurtingProjectileMixin", "FeatureSorterMixin", "InhabitedTimeMixin", "MobMixin", "RegionFileStorageMixin", "TamableAnimalMixin"],
+  "client": ["AbstractBoatMixin", "AbstractSliderButtonMixin", "AbstractWidgetMixin", "ClientWaypointManagerMixin", "LocalPlayerMixin"],
+  "injectors": { "defaultRequire": 0 }
+}
