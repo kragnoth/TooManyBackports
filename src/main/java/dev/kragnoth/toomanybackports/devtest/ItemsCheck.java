@@ -200,15 +200,22 @@ final class ItemsCheck {
             expect.that(disc.toString(), "plays its song", song.isPresent() && song.get().value().soundEvent().isBound()
                 && song.get().unwrapKey().map(key -> songs.get(key).isPresent()).orElse(false));
         }
-        var key = ResourceKey.create(Registries.LOOT_TABLE, Identifier.withDefaultNamespace("chests/igloo_chest"));
+        expect.that("music_disc_flurry", "is in about 30% of igloo chests", Math.abs(chestsWith(level, "igloo_chest", SmallItems.MUSIC_DISC_FLURRY) - 300) < 60);
+        expect.that("chiseled_soulshale", "is in about 23% of ancient city chests",
+            Math.abs(chestsWith(level, "ancient_city", ModBlocks.CHISELED_SOULSHALE) - 230) < 60);
+    }
+
+    /** How many of 1000 chests have the item. */
+    private static int chestsWith(ServerLevel level, String chest, net.minecraft.world.level.ItemLike item) {
+        var key = ResourceKey.create(Registries.LOOT_TABLE, Identifier.withDefaultNamespace("chests/" + chest));
         var params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, Vec3.ZERO).create(LootContextParamSets.CHEST);
         int found = 0;
         for (int i = 0; i < 1000; i++) {
             found += level.getServer().reloadableRegistries().getLootTable(key).getRandomItems(params).stream()
-                .anyMatch(stack -> stack.is(SmallItems.MUSIC_DISC_FLURRY)) ? 1 : 0;
+                .anyMatch(stack -> stack.is(item.asItem())) ? 1 : 0;
         }
-        LogUtils.getLogger().info("SELFCHECK flurry in {} of 1000 igloo chests", found);
-        expect.that("music_disc_flurry", "is in about 30% of igloo chests", found > 240 && found < 360);
+        LogUtils.getLogger().info("SELFCHECK {} in {} of 1000 {} chests", item.asItem(), found, chest);
+        return found;
     }
 
     static FakePlayer player(ServerLevel level) {

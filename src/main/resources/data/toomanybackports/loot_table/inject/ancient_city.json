@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 5,
+        "max": 10
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "toomanybackports:chiseled_soulshale",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 84
+        }
+      ]
+    }
+  ]
+}

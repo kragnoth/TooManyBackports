@@ -33,7 +33,7 @@ public enum Feature {
     CALCITE_BLOCKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Calcite stairs, slab, wall and pillar, polished calcite and its bricks"),
     PACKED_ICE_BRICKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Packed ice bricks and chiseled packed ice"),
     SNOW_BRICKS(Drop.V26_4, Kind.BUILDING_BLOCKS, "Snow bricks"),
-    CHISELED_SOULSHALE(Drop.V26_4, Kind.BUILDING_BLOCKS, "Chiseled soulshale");
+    CHISELED_SOULSHALE(Drop.V26_4, Kind.BUILDING_BLOCKS, "Chiseled soulshale, also in ancient city chests");
 
     /** The Minecraft version that added the content. */
     public enum Drop {

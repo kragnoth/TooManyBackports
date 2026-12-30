@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "toomanybackports:enabled",
+      "id": "toomanybackports:chiseled_soulshale"
+    }
+  ],
+  "type": "neoforge:add_table",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:chests/ancient_city"
+    }
+  ],
+  "table": "toomanybackports:inject/ancient_city"
+}
