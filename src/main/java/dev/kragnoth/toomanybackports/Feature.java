@@ -16,6 +16,8 @@ public enum Feature {
     RED_SHRUB(Drop.V26_3, Kind.PLANTS, "Red shrubs, also where they generate"),
     SHELF_MUSHROOM(Drop.V26_3, Kind.PLANTS, "Shelf mushrooms, their stews, and where they generate"),
     DAPPLED_FOREST(Drop.V26_3, Kind.BIOMES, "The Dappled Forest biome. Affects chunks generated after the change"),
+    ABANDONED_CAMPS(Drop.V26_3, Kind.STRUCTURES, "Abandoned camps in 18 biomes. Affects chunks generated after the change"),
+    EXPLORER_MAPS(Drop.V26_3, Kind.STRUCTURES, "Maps to other camps, ancient cities, mineshafts and more, found in camps"),
     CUSHIONS(Drop.V26_3, Kind.FURNITURE, "Cushions to sit on, in every color"),
     STRAW_BED(Drop.V26_3, Kind.FURNITURE, "Straw beds, which last one night"),
     MUSIC_DISC_BOUNCE(Drop.V26_2, Kind.MUSIC, "The music disc Bounce"),
@@ -52,6 +54,7 @@ public enum Feature {
         FURNITURE("Things to sit and sleep on"),
         MUSIC("Music discs and jukebox playlists"),
         COMMANDS("New commands. Changes apply after /reload"),
+        STRUCTURES("New structures, and the maps that lead to them"),
         BIOMES("New biomes in the overworld");
 
         public final String description;

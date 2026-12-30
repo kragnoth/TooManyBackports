@@ -92,6 +92,7 @@ public final class SelfCheck {
         PlaylistCheck.run(server, SelfCheck::expect);
         CommandCheck.run(server, SelfCheck::expect);
         ForestCheck.run(server, SelfCheck::expect);
+        CampCheck.run(server, SelfCheck::expect);
         int recipes = recipes(server).size();
         int advancements = advancements(server).size();
         expect("recipes", "all loaded", recipes == Integer.getInteger("toomanybackports.recipes") && advancements == recipes);

@@ -8,6 +8,8 @@ from pathlib import Path
 
 from PIL import Image
 
+import camps
+
 ROOT = Path(__file__).resolve().parent.parent
 REF = ROOT / "reference-private"
 NEW, OLD = REF / "26.4/minecraft", REF / "26.1.2/minecraft"
@@ -53,11 +55,15 @@ OUR_TEXTS = [f"jukebox_song.minecraft.{song}" for song in SONGS] + ["stat.minecr
 OTHER_TEXTS = ["mount.sit", "record.playingNext"]
 OTHER_TEXTS += [key for key in json.loads((NEW / "assets/minecraft/lang/en_us.json").read_text("utf-8"))
                 if key.startswith(("commands.posteffect.", "commands.unpublish.", "commands.item."))]
+ITEMS |= set(camps.MAPS)
+EXTRA_TEXTURES += tuple(f"map/decorations/{name}" for name in camps.MARKERS)
+OTHER_TEXTS += [key for key in json.loads((NEW / "assets/minecraft/lang/en_us.json").read_text("utf-8")) if key.endswith("_camp_map") and key.startswith("filled_map.")]
 IDS = BLOCKS | ITEMS | ENTITIES
 SOUND_GROUPS = ("block.sulfur.", "block.cinnabar.", "block.packed_ice.", "block.chiseled_soulshale.", "block.poplar_leaves.", "block.shelf_mushroom.", "block.red_shrub.", "block.straw_bed.", "entity.cushion.",
                 *(f"music_disc.{song}" for song in SONGS))
 # Tags for features that aren't backported yet.
-SKIP_TAGS = ("sulfur_cube_archetype/", "sulfur_spike_replaceable_blocks", "washed_away_by_fluids", "blocks_motion_no_leaves")
+SKIP_TAGS = ("sulfur_cube_archetype/", "sulfur_spike_replaceable_blocks", "washed_away_by_fluids", "blocks_motion_no_leaves",
+             "clonable_maps", "extendable_maps")
 
 skipped = []  # recipes that need something not backported yet
 
@@ -469,6 +475,7 @@ def main():
     import_particles()
     import_songs()
     recipes, advancements = import_recipes()
+    camps.run(sys.modules[__name__])
     sounds = import_sounds()
     import_lang()
     kinds = {k: sum(1 for c in copied if c[0] == k) for k in ("models", "textures")}

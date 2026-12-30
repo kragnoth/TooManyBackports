@@ -18,6 +18,7 @@ public class TooManyBackports {
         SmallItems.register(modBus);
         ModCommands.register(modBus);
         JukeboxPlaylist.register(modBus);
+        Camps.register(modBus);
         PoplarWood.register(modBus);
         ModSounds.SOUNDS.register(modBus);
         ModBlocks.BLOCKS.register(modBus);

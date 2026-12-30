@@ -67,7 +67,7 @@ public class Cushion extends BlockAttachedEntity {
 
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
-        super.readAdditionalSaveData(input);
+        // Not super: it logs an error if block_pos is missing or far away, as it is in structures. The entity's own position is set by now.
         setColor(input.read("color", DyeColor.CODEC).orElse(DyeColor.WHITE));
     }
 
