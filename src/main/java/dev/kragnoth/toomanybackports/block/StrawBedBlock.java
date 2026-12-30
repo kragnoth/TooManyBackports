@@ -25,7 +25,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jspecify.annotations.Nullable;
 
 /**
  * A bed for one night. It never sets the spawn point (see SmallItems), and falls apart when its sleeper gets up or when
@@ -48,10 +47,16 @@ public class StrawBedBlock extends BedBlock {
         return CODEC;
     }
 
-    /** Drawn as a normal block model, so it needs none of a bed's block data. */
+    /** Drawn as a normal block model, so it needs none of a bed's block data. But chunks with straw beds log warnings if there is none at all. */
     @Override
-    public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return null;
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new Empty(pos, state);
+    }
+
+    public static class Empty extends BlockEntity {
+        public Empty(BlockPos pos, BlockState state) {
+            super(SmallItems.STRAW_BED_DATA.get(), pos, state);
+        }
     }
 
     @Override

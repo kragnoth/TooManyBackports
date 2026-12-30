@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -57,6 +58,7 @@ public final class SmallItems {
     public static final Map<DyeColor, DeferredItem<Item>> CUSHIONS = new EnumMap<>(DyeColor.class);
 
     static {
+        Feature.CUSHIONS.own(Identifier.fromNamespaceAndPath(TooManyBackports.MOD_ID, "cushion"));
         for (DyeColor color : DyeColor.values()) {
             CUSHIONS.put(color, item(Feature.CUSHIONS, color.getName() + "_cushion", p -> new CushionItem(p.stacksTo(16).component(CUSHION_COLOR.get(), color))));
         }
@@ -72,6 +74,11 @@ public final class SmallItems {
         ModBlocks.ITEMS.registerItem("straw_bed", p -> new BlockItem(STRAW_BED.get(), p.stacksTo(16).useBlockDescriptionPrefix()));
     }
 
+    private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+        DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, TooManyBackports.MOD_ID);
+    public static final Supplier<BlockEntityType<StrawBedBlock.Empty>> STRAW_BED_DATA =
+        BLOCK_ENTITIES.register("straw_bed", () -> new BlockEntityType<>(StrawBedBlock.Empty::new, STRAW_BED.get()));
+
     public static final DeferredItem<Item> MUSIC_DISC_BOUNCE = disc(Feature.MUSIC_DISC_BOUNCE, "bounce");
     public static final DeferredItem<Item> MUSIC_DISC_FLURRY = disc(Feature.MUSIC_DISC_FLURRY, "flurry");
 
@@ -81,6 +88,7 @@ public final class SmallItems {
     static void register(IEventBus modBus) {
         STATS.register(modBus);
         COMPONENTS.register(modBus);
+        BLOCK_ENTITIES.register(modBus);
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(() -> ((FireBlock) Blocks.FIRE).setFlammable(STRAW_BED.get(), 30, 60)));
         NeoForge.EVENT_BUS.addListener((PlayerSetSpawnEvent event) -> {
             // Forced means a command chose the spot.
